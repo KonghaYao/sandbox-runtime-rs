@@ -159,7 +159,7 @@ fn check_crl(ca: &MitmCa) {
     // LibreSSL's `openssl verify -CRLfile` (macOS system openssl) only reads
     // PEM CRLs, while OpenSSL also accepts DER. Write PEM so both work.
     {
-        use base64::{engine::general_purpose::STANDARD, Engine as _};
+        use base64::{Engine as _, engine::general_purpose::STANDARD};
         let encoded = STANDARD.encode(&ca.crl_der);
         let mut pem = String::from("-----BEGIN X509 CRL-----\n");
         for chunk in encoded.as_bytes().chunks(64) {
