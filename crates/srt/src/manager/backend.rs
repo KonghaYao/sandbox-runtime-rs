@@ -10,6 +10,17 @@ pub fn unsupported(config: &Value) -> Option<String> {
         }
     }
     let mut keys = std::collections::BTreeSet::new();
+    #[cfg(windows)]
+    for pointer in [
+        "/credentials/source",
+        "/credentials/entries",
+        "/credentials/hosts",
+        "/network/tlsTerminate/caKeyDir",
+    ] {
+        if config.pointer(pointer).is_some() {
+            keys.insert(pointer.trim_start_matches('/').replace('/', "."));
+        }
+    }
     if config
         .pointer("/git/safeDirectories")
         .and_then(Value::as_array)
@@ -168,9 +179,9 @@ pub fn run(
             return Err("Error: parent proxy environment is not supported in this build\n".into());
         }
         Some(srt_proxy::Proxy::start(config.clone()).map_err(|e| {
-            if e.kind() == std::io::ErrorKind::InvalidInput
-                && (e.to_string().starts_with("credentials.")
-                    || e.to_string().starts_with("extract pattern /"))
+            if e.to_string().starts_with("credentials.")
+                || e.kind() == std::io::ErrorKind::InvalidInput
+                    && e.to_string().starts_with("extract pattern /")
             {
                 return format!("Error: {e}\n");
             }
@@ -189,7 +200,7 @@ pub fn run(
     let external_ca = if external.is_some() {
         config
             .pointer("/network/tlsTerminate")
-            .map(srt_proxy::mitm::MitmCa::create)
+            .map(|_| srt_proxy::mitm::MitmCa::create_checked(config))
             .transpose()
             .map_err(|e| format!("Error: {e}\n"))?
     } else {
@@ -271,7 +282,9 @@ pub fn run(
             protected_read: both_spellings(
                 ca.map(|ca| {
                     [&ca.cert_path, &ca.key_path]
-                        .iter()
+                        .into_iter()
+                        .map(std::path::PathBuf::as_path)
+                        .chain(ca.key_dir())
                         .map(|p| {
                             srt_platform::macos::Entry::literal(path::normalize(
                                 &p.to_string_lossy(),
@@ -283,6 +296,16 @@ pub fn run(
                         .collect()
                 })
                 .unwrap_or_default(),
+                ListKind::Deny,
+            ),
+            protected_write: both_spellings(
+                ca.and_then(|ca| ca.key_dir())
+                    .map(|p| {
+                        vec![srt_platform::macos::Entry::literal(
+                            p.to_string_lossy().into_owned(),
+                        )]
+                    })
+                    .unwrap_or_default(),
                 ListKind::Deny,
             ),
             write_roots: entries(&writes, ListKind::Allow, home, &cwd),
@@ -330,11 +353,12 @@ pub fn run(
         })
         .collect::<BTreeMap<_, _>>();
     use base64::Engine;
-    let encoded_command = base64::engine::general_purpose::STANDARD
-        .encode(srt_core::attribution::cut_utf16(command, 100));
-    if let Some(proxy) = &proxy {
-        proxy.state.register_command(command, None);
-    }
+    let encoded_command = if let Some(proxy) = &proxy {
+        proxy.state.register_command(command, None)
+    } else {
+        base64::engine::general_purpose::STANDARD
+            .encode(srt_core::attribution::cut_utf16(command, 100))
+    };
     let mut env = generate_proxy_env(
         &ProxyEnv {
             http_port: Some(if cfg!(target_os = "linux") {
@@ -409,6 +433,9 @@ pub fn run(
             );
         }
         if let Some(ca) = ca {
+            if let Some(dir) = ca.key_dir() {
+                protected.push(dir.to_string_lossy().into_owned());
+            }
             protected.extend([
                 ca.cert_path.to_string_lossy().into_owned(),
                 ca.key_path.to_string_lossy().into_owned(),

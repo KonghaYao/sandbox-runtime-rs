@@ -29,6 +29,7 @@ pub(crate) fn command_user(user: &str) -> Option<String> {
 }
 pub struct PolicyState {
     pub(crate) credentials: std::sync::Arc<crate::credential::Credentials>,
+    pub(crate) source: std::sync::Arc<crate::source::SourcePolicy>,
     pub(crate) ca: Option<std::sync::Arc<crate::mitm::MitmCa>>,
     pub(crate) external: Option<std::sync::Arc<crate::decider::Decider>>,
     pub(crate) strip_response_headers: Vec<String>,
@@ -86,6 +87,7 @@ impl PolicyState {
     pub fn new(config: Value) -> Self {
         Self {
             credentials: std::sync::Arc::new(crate::credential::Credentials::default()),
+            source: std::sync::Arc::new(crate::source::SourcePolicy::default()),
             ca: None,
             external: None,
             strip_response_headers: Vec::new(),
@@ -96,11 +98,15 @@ impl PolicyState {
         }
     }
     pub fn accepts_tls_update(&self, config: &Value) -> bool {
-        self.config
-            .read()
-            .expect("策略锁")
-            .pointer("/network/tlsTerminate")
-            == config.pointer("/network/tlsTerminate")
+        let current = self.config.read().expect("策略锁");
+        [
+            "/network/tlsTerminate",
+            "/credentials/source",
+            "/credentials/entries",
+            "/credentials/hosts",
+        ]
+        .iter()
+        .all(|p| current.pointer(p) == config.pointer(p))
     }
     pub fn update(&self, config: Value) {
         *self.config.write().expect("策略锁") = config;
@@ -108,15 +114,20 @@ impl PolicyState {
     pub fn flag(&self, key: &str) -> bool {
         self.config.read().expect("策略锁")["network"][key] == true
     }
+    pub fn refuses_opaque_tunnels(&self) -> bool {
+        !self.source.is_empty() || self.flag("refuseOpaqueTunnels")
+    }
     pub fn register_command(&self, command: &str, command_id: Option<&str>) -> String {
         use base64::Engine;
-        let key = base64::engine::general_purpose::STANDARD.encode(
-            srt_core::attribution::cut_utf16(command_id.unwrap_or(command), 100),
+        let key =
+            base64::engine::general_purpose::STANDARD.encode(srt_core::attribution::cut_utf16(
+                &self.source.redact(command_id.unwrap_or(command)),
+                100,
+            ));
+        self.commands.lock().expect("命令锁").insert(
+            key.clone(),
+            self.source.redact(&self.credentials.redact(command)),
         );
-        self.commands
-            .lock()
-            .expect("命令锁")
-            .insert(key.clone(), self.credentials.redact(command));
         key
     }
     pub fn credential_restrictions(&self) -> &crate::credential::Credentials {
@@ -181,8 +192,8 @@ impl PolicyState {
                         })
                 })
         });
-        let command = command.map(|text| self.credentials.redact(&text));
-        let line = self.credentials.redact(&line);
+        let command = command.map(|text| self.source.redact(&self.credentials.redact(&text)));
+        let line = self.source.redact(&self.credentials.redact(&line));
         let config = self.config.read().expect("策略锁");
         if config["ignoreViolations"].as_object().is_some_and(|rules| {
             rules.iter().any(|(key, patterns)| {

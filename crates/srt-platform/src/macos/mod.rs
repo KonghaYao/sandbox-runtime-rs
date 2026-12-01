@@ -13,6 +13,7 @@ pub struct Policy {
     pub read_allows: Vec<Entry>,
     pub own_read: Vec<Entry>,
     pub protected_read: Vec<Entry>,
+    pub protected_write: Vec<Entry>,
     pub write_roots: Vec<Entry>,
     pub write_denies: Vec<Entry>,
     pub unix_sockets: Vec<String>,
@@ -87,6 +88,12 @@ impl Policy {
         if self.pty {
             profile.push_str("(allow pseudo-tty)\n(allow file-ioctl (literal \"/dev/ptmx\") (regex #\"^/dev/ttys\"))\n(allow file-read* file-write* (literal \"/dev/ptmx\") (regex #\"^/dev/ttys\"))\n");
         }
+        rules::rule(
+            &mut profile,
+            "deny",
+            "file-write*",
+            self.protected_write.iter().map(|entry| entry.filter(true)),
+        );
         profile
     }
 }

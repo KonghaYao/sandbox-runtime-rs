@@ -120,7 +120,7 @@ async fn serve_inner(
         socket.write_all(b"SSH-2.0-policy_refusal\r\n").await?;
         return socket.write_all(&ssh_disconnect(description)).await;
     }
-    if state.flag("refuseOpaqueTunnels") {
+    if state.refuses_opaque_tunnels() {
         state.record(format!(
             "deny socks-tunnel {host}:{port} (refuseOpaqueTunnels)"
         ));

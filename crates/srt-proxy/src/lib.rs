@@ -10,6 +10,7 @@ pub mod only;
 mod policy;
 pub mod sigv4;
 mod socks;
+pub mod source;
 mod substitution;
 mod tunnel;
 
@@ -35,6 +36,48 @@ pub struct Proxy {
 }
 impl Proxy {
     pub fn start(config: serde_json::Value) -> io::Result<Self> {
+        Self::start_with(config, None)
+    }
+    pub fn start_with(
+        config: serde_json::Value,
+        source: Option<source::SourcePolicy>,
+    ) -> io::Result<Self> {
+        if (config.pointer("/credentials/source").is_some()
+            || config.pointer("/network/tlsTerminate/caKeyDir").is_some())
+            && srt_core::config::validate(&config).is_err()
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "credentials.source invalid configuration",
+            ));
+        }
+        let source = match (source, config.pointer("/credentials/source")) {
+            (Some(source), _) => source,
+            (None, Some(options)) => source::read_fd(
+                options["fd"].as_i64().unwrap_or(-1) as i32,
+                &config,
+                Duration::from_millis(options["timeoutMs"].as_u64().unwrap_or(5000)),
+            )
+            .map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e))?,
+            (None, None) => source::SourcePolicy::default(),
+        };
+        if (!source.is_empty() || config.pointer("/credentials/source").is_some())
+            && !source.matches_config(&config)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "credentials.source policy/config mismatch",
+            ));
+        }
+        let mut policy = PolicyState::new(config.clone());
+        let mut credentials = credential::Credentials::build(&config, &std::env::vars().collect())
+            .map_err(|message| io::Error::new(io::ErrorKind::InvalidInput, message))?;
+        credentials.install_source_fakes(&source);
+        policy.credentials = Arc::new(credentials);
+        policy.source = Arc::new(source);
+        if config.pointer("/network/tlsTerminate").is_some() {
+            policy.ca = Some(Arc::new(mitm::MitmCa::create_checked(&config)?));
+        }
         let mut random = [0; 16];
         fs::File::open("/dev/urandom")?.read_exact(&mut random)?;
         let token = random
@@ -49,14 +92,6 @@ impl Proxy {
             .worker_threads(2)
             .enable_all()
             .build()?;
-        let mut policy = PolicyState::new(config.clone());
-        policy.credentials = Arc::new(
-            credential::Credentials::build(&config, &std::env::vars().collect())
-                .map_err(|message| io::Error::new(io::ErrorKind::InvalidInput, message))?,
-        );
-        if let Some(options) = config.pointer("/network/tlsTerminate") {
-            policy.ca = Some(Arc::new(mitm::MitmCa::create(options)?));
-        }
         let state = Arc::new(policy);
         let http_path = directory.path().join("http.sock");
         let socks_path = directory.path().join("socks.sock");

@@ -70,6 +70,19 @@ pub fn run(o: Options) -> Output {
         }
         LoadResult::Unreadable(s) | LoadResult::Invalid(s) => return refuse(&s, FILE_RULES),
     }
+    #[cfg(unix)]
+    if config
+        .pointer("/credentials/source/fd")
+        .and_then(serde_json::Value::as_i64)
+        .is_some_and(|source| {
+            o.control_fd.as_deref().and_then(|s| s.parse::<i64>().ok()) == Some(source)
+        })
+    {
+        return Output::error(
+            1,
+            "Error: credentials.source.fd must differ from --control-fd\n",
+        );
+    }
     // 只做零长度 readv 探测：不消费数据、不阻塞、不接管或关闭调用方 fd。
     #[cfg(not(unix))]
     if o.control_fd.is_some() {

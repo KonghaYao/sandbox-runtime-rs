@@ -1196,6 +1196,7 @@ dependencies = [
  "webpki-root-certs",
  "webpki-roots",
  "x509-parser",
+ "zeroize",
 ]
 
 [[package]]
