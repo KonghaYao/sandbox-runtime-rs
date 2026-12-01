@@ -10,6 +10,7 @@ pub mod only;
 mod policy;
 pub mod sigv4;
 mod socks;
+pub mod source;
 mod substitution;
 mod tunnel;
 

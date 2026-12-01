@@ -44,7 +44,24 @@ fn uuid() -> String {
         &h[20..]
     )
 }
+pub(crate) fn fake_value(len: usize) -> String {
+    let mut fake = format!("fake_value_{}", uuid());
+    const ALPHABET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_-";
+    while fake.len() < len {
+        fake.push(ALPHABET[(rand::random::<u8>() as usize) % ALPHABET.len()] as char);
+    }
+    fake
+}
 impl Credentials {
+    pub fn install_source_fakes(&mut self, source: &crate::source::SourcePolicy) {
+        self.set_env.extend(source.mask_env());
+    }
+    pub fn reals_for_host(&self, host: &str) -> Vec<&[u8]> {
+        self.for_host(host)
+            .into_iter()
+            .map(|(_, real)| real)
+            .collect()
+    }
     pub fn build(config: &Value, env: &BTreeMap<String, String>) -> Result<Self, String> {
         let mut out = Self {
             plaintext: config["credentials"]["allowPlaintextInject"] == true,
@@ -140,14 +157,7 @@ impl Credentials {
         if let Some(e) = self.entries.iter().find(|e| e.name == name) {
             return e.fake.clone();
         }
-        let fake = shaped.unwrap_or_else(|| {
-            let mut fake = format!("fake_value_{}", uuid());
-            const ALPHABET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_-";
-            while fake.len() < real.len() {
-                fake.push(ALPHABET[(rand::random::<u8>() as usize) % ALPHABET.len()] as char);
-            }
-            fake
-        });
+        let fake = shaped.unwrap_or_else(|| fake_value(real.len()));
         self.entries.push(Entry {
             name: name.into(),
             fake: fake.clone(),
