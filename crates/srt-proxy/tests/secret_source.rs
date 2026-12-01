@@ -60,9 +60,19 @@ fn tls_injection_and_echo_guard() {
         .unwrap();
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let port = listener.local_addr().unwrap().port();
+    const CASES: &[(&str, &str, &[u8], bool)] = &[
+        ("/ok", "", b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok", false),
+        ("/echo", "", b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n7\r\nfixture\r\n6\r\n-token\r\n0\r\n\r\n", true),
+        ("/ok", "bytes=0-9", b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok", false),
+        ("/range", "bytes=0-9", b"HTTP/1.1 200 OK\r\nContent-Length: 21\r\n\r\npre-fixture-token-post", true),
+        ("/range", "bytes=10-", b"HTTP/1.1 200 OK\r\nContent-Length: 21\r\n\r\npre-fixture-token-post", true),
+        ("/partial", "bytes=0-9", b"HTTP/1.1 206 Partial Content\r\nContent-Length: 10\r\n\r\npre-fixtur", true),
+        ("/partial", "bytes=10-", b"HTTP/1.1 206 Partial Content\r\nContent-Length: 11\r\n\r\ne-token-post", true),
+        ("/content-range", "", b"HTTP/1.1 200 OK\r\nContent-Range: bytes 0-9/21\r\nContent-Length: 10\r\n\r\npre-fixtur", true),
+    ];
     let worker = std::thread::spawn(move || {
         let config = Arc::new(server);
-        for echo in [false, true] {
+        for &(_, _, response, _) in CASES {
             let (socket, _) = listener.accept().unwrap();
             socket
                 .set_read_timeout(Some(Duration::from_secs(15)))
@@ -75,12 +85,9 @@ fn tls_injection_and_echo_guard() {
             assert_eq!(request.matches("authorization:").count(), 1);
             assert!(request.contains("authorization: Bearer fixture-token\r\n"));
             assert!(!request.contains("accept-encoding:") && !request.contains("client-secret"));
-            if echo {
-                tls.write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n7\r\nfixture\r\n6\r\n-token\r\n0\r\n\r\n").unwrap();
-            } else {
-                tls.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok")
-                    .unwrap();
-            }
+            assert!(!request.contains("range:"));
+            assert!(request.contains("x-other: retained\r\n"));
+            tls.write_all(response).unwrap();
             tls.flush().unwrap();
             tls.conn.send_close_notify();
             let _ = tls.flush();
@@ -137,7 +144,8 @@ fn tls_injection_and_echo_guard() {
             .with_root_certificates(roots)
             .with_no_client_auth(),
     );
-    for echo in [false, true] {
+    let mut joined = Vec::new();
+    for &(path, range, _, blocked) in CASES {
         let mut socket = TcpStream::connect(("127.0.0.1", proxy.port)).unwrap();
         socket
             .set_read_timeout(Some(Duration::from_secs(15)))
@@ -149,14 +157,22 @@ fn tls_injection_and_echo_guard() {
                 .unwrap(),
             socket,
         );
-        write!(tls, "GET / HTTP/1.1\r\nHost: ignored.example.com\r\nAuthorization: client-secret\r\nAccept-Encoding: gzip\r\nConnection: close\r\n\r\n").unwrap();
+        write!(tls, "GET {path} HTTP/1.1\r\nHost: ignored.example.com\r\nAuthorization: client-secret\r\nAccept-Encoding: gzip\r\nIf-Range: \"version\"\r\nX-Other: retained\r\n").unwrap();
+        if !range.is_empty() {
+            write!(tls, "rAnGe: {range}\r\n").unwrap();
+        }
+        tls.write_all(b"Connection: close\r\n\r\n").unwrap();
         tls.flush().unwrap();
         let response = String::from_utf8(head(&mut tls)).unwrap();
-        if echo {
+        if blocked {
             assert!(
                 response.starts_with("HTTP/1.1 502 ")
                     && response.contains("X-Proxy-Error: response_guard_blocked")
             );
+            let mut body = [0; 22];
+            tls.read_exact(&mut body).unwrap();
+            assert_eq!(&body, b"response_guard_blocked");
+            joined.extend_from_slice(&body);
         } else {
             assert!(response.starts_with("HTTP/1.1 200 "));
             let mut body = [0; 2];
@@ -167,10 +183,17 @@ fn tls_injection_and_echo_guard() {
     }
     worker.join().unwrap();
     assert!(
+        !joined
+            .windows(b"fixture-token".len())
+            .any(|w| w == b"fixture-token")
+    );
+    assert_eq!(
         proxy
             .state
             .violations()
             .iter()
-            .any(|s| s.contains("deny response-guard"))
+            .filter(|s| s.contains("deny response-guard"))
+            .count(),
+        CASES.iter().filter(|case| case.3).count()
     );
 }

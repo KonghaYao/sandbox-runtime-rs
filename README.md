@@ -845,11 +845,11 @@ macOS/Linux 的 `srt run`（默认 CLI 模式）支持独立于静态 `envVars/f
 
 只在 TLS 终止且上游证书验证成功后注入，目标取 CONNECT authority，而不是客户端 Host。静态替换之后，删除目标 header 的全部客户端值，再写入恰好一个模板值；不会替换任意 header、路径、query 或 body。mask 的 fake 只提供给子进程，不参与静态替换。建议同时启用 `requireHostMatch`。到 credential host 的明文请求在拨号前返回 403 `credential_requires_tls`。
 
-默认响应守卫删除请求 `Accept-Encoding`，先发送请求体，再在 60 秒总预算内缓冲响应；只接受 identity encoding、无 trailer、解码后正文 ≤16 MiB。扫描将转发的头与解码正文中的字面秘密（source + 同 host 静态 masked 值），包括跨 chunk 的子串。回显、压缩、超时、超限、101 或无法证明安全的 framing 一律返回固定 502，`X-Proxy-Error: response_guard_blocked`，记录脱敏 `deny response-guard`，不透传部分响应。HEAD/204/304 只扫描头。`responseGuard: "stream"` 是显式退出缓冲的选项，**工作负载可能收到秘密回显**。
+默认响应守卫仅对 guarded host 删除请求 `Accept-Encoding`、`Range` 和 `If-Range`（其它无关头保留），先发送请求体，再在 60 秒总预算内缓冲响应；只接受 identity encoding、无 trailer、解码后正文 ≤16 MiB。扫描将转发的头与解码正文中的字面秘密（source + 同 host 静态 masked 值），包括跨 chunk 的子串。上游即使仍返回 `206 Partial Content` 或任何 `Content-Range`，也一律视为不可判定；与回显、压缩、超时、超限、101 或无法证明安全的 framing 一样，返回固定 502，`X-Proxy-Error: response_guard_blocked`，记录脱敏 `deny response-guard`，不透传部分响应。HEAD/204/304 也拒绝上述部分响应标记，其余只扫描头。守卫只证明单响应内的字面字节；Range 分片被拒绝，非 Range 的跨响应拆分不在证明范围。`responseGuard: "stream"` 是显式退出响应守卫的开关，**工作负载可能收到秘密回显**。
 
 `caKeyDir` 必须是当前 euid 所有的 0700 非符号链接绝对目录（不存在则创建）；拒绝 `/`、TMPDIR、`/tmp`、`/var/tmp`、`/dev/shm` 的重叠路径、cwd/home 的祖先及 `allowWrite` 重叠根。每次运行在其下创建 0700 `srt-ca-run-*` 和 0600 `ca.key`；公开证书和 trust bundle 留在临时目录。也可显式配置 `caCertPath`+`caKeyPath`，私钥父目录须通过相同预检，私钥须为 euid 所有、0600/0400。沙箱强制拒绝该目录读写；正常退出删除运行子目录，保留父目录。崩溃残留由 supervisor 清理；磁盘不保证擦除，可选独立挂载、非上述临时根路径的 tmpfs。
 
-安全边界：`Secret` 无 Debug/Clone，帧与渲染缓冲尽力零化，日志/违规双重脱敏；不承诺清除内核 socket 缓冲、swap、core dump，或抵御宿主同 uid 的 ptrace/进程内存读取。守卫只证明 identity 字面字节不回显，不覆盖 JSON 转义、base64、URL 编码或上游主动变换；它不是通用 DLP。
+安全边界：`Secret` 无 Debug/Clone，帧与渲染缓冲尽力零化，日志/违规双重脱敏；不承诺清除内核 socket 缓冲、swap、core dump，或抵御宿主同 uid 的 ptrace/进程内存读取。守卫只证明单响应内 identity 字面字节不回显；Range 请求头被删除，206/`Content-Range` 被拒绝，其它跨响应拆分、JSON 转义、base64、URL 编码或上游主动变换不在证明范围；它不是通用 DLP，`stream` 为显式退出开关。
 
 ### Common Configuration Recipes
 
@@ -1210,7 +1210,7 @@ A standalone `srt proxy` provides request mediation only. Its host supplies work
 
 ### Security Limitations
 
-- **Supervisor secret-source 的证明边界。** 新通道只在已验证的 TLS authority 上按显式 header 注入；响应守卫只扫描 identity 字面值，不能识别编码或主动变换。`stream` 会允许回显。fd 关闭和缓冲零化不等于防御宿主同 uid 的进程内存访问、swap 或 core dump。CA 目录依赖 supervisor 所有权、权限预检和沙箱强制读写拒绝，崩溃残留仍需清理。
+- **Supervisor secret-source 的证明边界。** 新通道只在已验证的 TLS authority 上按显式 header 注入；守卫只证明单响应内的 identity 字面字节，不识别编码或主动变换。guarded host 删除 `Range`/`If-Range` 并拒绝上游 206/`Content-Range`，其它跨响应拆分不在证明范围。`stream` 为显式退出守卫的开关，会允许回显。fd 关闭和缓冲零化不等于防御宿主同 uid 的进程内存访问、swap 或 core dump。CA 目录依赖 supervisor 所有权、权限预检和沙箱强制读写拒绝，崩溃残留仍需清理。
 
 - **Domain policy is not content policy.** An allowed endpoint can receive readable data unless a separate request policy rejects it. Broad domains, shared hosting, and domain fronting can weaken assumptions about the recipient. Prefer narrow destinations and least-privilege credentials.
 - **DNS and local services need explicit policy.** Address checks cover the documented classes, not every private/NAT/gateway route. Literal grants are intentional holes; external proxies own their equivalent checks.
@@ -1220,7 +1220,7 @@ A standalone `srt proxy` provides request mediation only. Its host supplies work
 - **Protect the installed binary and helpers.** Keep `srt`, helpers, and parent directories outside writable roots. A later invocation must not execute a binary an earlier command could replace.
 - **Weaker Linux modes reduce mount-policy strength.** Nested namespaces and weakened setup flags permit operations blocked by the defaults. Independent isolation must justify their use.
 - **macOS host-service permissions are consequential.** Trustd opens an extra channel; Apple Events and Launch Services remove code-execution isolation for launched apps. Never take these permissions from attacker-controlled project settings.
-- **Windows is not a verified security boundary here.** Build/dispatch checks do not establish account, WFP, token, or ACL enforcement.
+- **Windows is not a verified security boundary here.** Build/dispatch checks do not establish account, WFP, token, or ACL enforcement. `credentials.source/entries/hosts` 和 `network.tlsTerminate.caKeyDir` 的拒绝向量仅经 Windows GNU 交叉 check/测试 no-run 编译；Windows 运行仍为 **UNVERIFIED**。
 - **Inherited resources remain capabilities.** Policy does not revoke every descriptor or service handle a caller supplies. Pass only what the workload needs.
 
 ### Known Limitations

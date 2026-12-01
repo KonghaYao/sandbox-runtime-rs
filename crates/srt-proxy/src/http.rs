@@ -1105,7 +1105,9 @@ async fn serve_inner_with_watchdog(
         let mut forward = zeroize::Zeroizing::new(forward);
         let guarded = state.source.guard(&host);
         if guarded.is_some() {
-            forward.retain(|(name, _)| name != "accept-encoding");
+            forward.retain(|(name, _)| {
+                !["accept-encoding", "range", "if-range"].contains(&name.as_str())
+            });
         }
         let injected = state
             .source
@@ -1646,7 +1648,13 @@ async fn forward_response_guarded<R: AsyncBufRead + Unpin>(
             return Err(invalid());
         }
         let code = parsed.code.ok_or_else(invalid)?;
-        if code < 100 || code == 101 {
+        if code < 100
+            || matches!(code, 101 | 206)
+            || parsed
+                .headers
+                .iter()
+                .any(|header| header.name.eq_ignore_ascii_case("content-range"))
+        {
             return Err(invalid());
         }
         if code < 200 {

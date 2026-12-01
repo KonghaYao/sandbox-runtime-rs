@@ -358,11 +358,24 @@ impl SourcePolicy {
         })
     }
     pub fn redact(&self, text: &str) -> String {
+        let mut entries: Vec<_> = self.entries.iter().collect();
+        entries.sort_by_key(|e| std::cmp::Reverse(e.value.bytes().len()));
         let mut out = text.to_owned();
-        for e in &self.entries {
-            out = out.replace(e.value.0.as_str(), "[REDACTED]");
+        let max_len = text.len().saturating_mul("[REDACTED]".len());
+        // 替换可能产生新的匹配；限制轮次和增长，未稳定时整段脱敏。
+        for _ in 0..8 {
+            let previous = out.clone();
+            for e in &entries {
+                out = out.replace(e.value.0.as_str(), "[REDACTED]");
+                if out.len() > max_len {
+                    return "[REDACTED]".into();
+                }
+            }
+            if out == previous {
+                return out;
+            }
         }
-        out
+        "[REDACTED]".into()
     }
     pub fn mask_env(&self) -> BTreeMap<String, String> {
         self.entries
@@ -458,6 +471,35 @@ mod tests {
             p.guard("api.example.com").unwrap(),
             [b"fixture-token".as_slice()]
         );
+    }
+    #[test]
+    fn redact_handles_prefixes_new_matches_and_bounded_replacement() {
+        let mut config = config();
+        config["credentials"]["entries"] = json!([
+            {"id":"short","mode":"inject","sendAs":{"header":"X-Short"}},
+            {"id":"long","mode":"inject","sendAs":{"header":"X-Long"}}
+        ]);
+        config["credentials"]["hosts"]["api.example.com"]["entries"] = json!(["short", "long"]);
+        for values in [
+            [("short", b"abc".as_slice()), ("long", b"abcdef".as_slice())],
+            [("short", b"abcdef".as_slice()), ("long", b"abc".as_slice())],
+        ] {
+            let policy = parse_frame(&encoded(&values), &config).unwrap();
+            assert_eq!(
+                policy.redact("deny abcdef.example abc"),
+                "deny [REDACTED].example [REDACTED]"
+            );
+        }
+        let policy = parse_frame(
+            &encoded(&[("short", b"abc"), ("long", b"x[REDACTED]y")]),
+            &config,
+        )
+        .unwrap();
+        assert_eq!(policy.redact("deny xabcy"), "deny [REDACTED]");
+        let policy =
+            parse_frame(&encoded(&[("short", b"["), ("long", b"unused")]), &config).unwrap();
+        assert_eq!(policy.redact("deny ["), "[REDACTED]");
+        assert_eq!(policy.redact("safe"), "safe");
     }
     #[test]
     fn rejects_bad_frames_without_value_diagnostics() {
