@@ -1,0 +1,362 @@
+{
+  "coverage": "Node/TS CLI vs Rust release CLI; no internal API",
+  "cases": [
+    {
+      "runtime": "TS",
+      "case": "extra-only",
+      "result": {
+        "status": "HTTP/1.1 502 Bad Gateway",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 123,
+        "bundle_unique": 123,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "TS",
+      "case": "node-extra",
+      "result": {
+        "status": "HTTP/1.1 200 OK",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 124,
+        "bundle_unique": 123,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "TS",
+      "case": "custom-ski",
+      "result": {
+        "status": "HTTP/1.1 200 OK",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 123,
+        "bundle_unique": 122,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "TS",
+      "case": "exclude",
+      "result": {
+        "upstream_certificate": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "TS",
+      "case": "private/default",
+      "result": {
+        "read_rc": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "BASELINE"
+    },
+    {
+      "runtime": "TS",
+      "case": "private/deny",
+      "result": {
+        "read_rc": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [],
+        "env_11": true
+      },
+      "status": "BASELINE"
+    },
+    {
+      "runtime": "TS",
+      "case": "private/allow-override",
+      "result": {
+        "read_rc": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "BASELINE"
+    },
+    {
+      "runtime": "TS",
+      "case": "private/disabled",
+      "result": {
+        "read_rc": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "BASELINE"
+    },
+    {
+      "runtime": "TS",
+      "case": "ephemeral-private",
+      "result": {
+        "read_rc": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1,
+          0
+        ],
+        "env_11": true
+      },
+      "status": "BASELINE"
+    },
+    {
+      "runtime": "TS",
+      "case": "missing-extra",
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "runtime": "Rust",
+      "case": "extra-only",
+      "result": {
+        "status": "HTTP/1.1 502 Bad Gateway",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 155,
+        "bundle_unique": 155,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "Rust",
+      "case": "node-extra",
+      "result": {
+        "status": "HTTP/1.1 200 OK",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 155,
+        "bundle_unique": 155,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "Rust",
+      "case": "custom-ski",
+      "result": {
+        "status": "HTTP/1.1 200 OK",
+        "aki_equals_ski": true,
+        "openssl_crl_check": "OK",
+        "directory_mode": "0700",
+        "tmpdir": true,
+        "bundle_certificates": 154,
+        "bundle_unique": 154,
+        "cleanup": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "Rust",
+      "case": "exclude",
+      "result": {
+        "upstream_certificate": true
+      },
+      "status": "PASS"
+    },
+    {
+      "runtime": "Rust",
+      "case": "private/default",
+      "result": {
+        "read_rc": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "HARDENED"
+    },
+    {
+      "runtime": "Rust",
+      "case": "private/deny",
+      "result": {
+        "read_rc": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "HARDENED"
+    },
+    {
+      "runtime": "Rust",
+      "case": "private/allow-override",
+      "result": {
+        "read_rc": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "HARDENED"
+    },
+    {
+      "runtime": "Rust",
+      "case": "private/disabled",
+      "result": {
+        "read_rc": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "HARDENED"
+    },
+    {
+      "runtime": "Rust",
+      "case": "ephemeral-private",
+      "result": {
+        "read_rc": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ephemeral_key_rc": [
+          1
+        ],
+        "env_11": true
+      },
+      "status": "HARDENED"
+    },
+    {
+      "runtime": "Rust",
+      "case": "missing-extra",
+      "status": "PASS",
+      "stderr": ""
+    },
+    {
+      "runtime": "Rust",
+      "case": "tmpdir-fallback",
+      "status": "PASS",
+      "parent": "/tmp",
+      "cleanup": true
+    },
+    {
+      "runtime": "TS",
+      "case": "rsa1024",
+      "status": "STRICTER",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "runtime": "Rust",
+      "case": "rsa1024",
+      "status": "STRICTER",
+      "exit": 1,
+      "stderr": "Error: Failed to start local proxy (tlsTerminate: CA RSA private key must be at least 2048 bits)\n"
+    },
+    {
+      "runtime": "TS",
+      "case": "no-crlsign",
+      "status": "STRICTER",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "runtime": "Rust",
+      "case": "no-crlsign",
+      "status": "STRICTER",
+      "exit": 1,
+      "stderr": "Error: Failed to start local proxy (tlsTerminate: CA keyUsage must include cRLSign)\n"
+    },
+    {
+      "runtime": "Rust",
+      "case": "unsupported/mitmProxy",
+      "status": "PASS",
+      "exit": 1,
+      "stderr": "Error: network.mitmProxy is not supported in this build\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    {
+      "runtime": "Rust",
+      "case": "unsupported/credentials",
+      "status": "PASS",
+      "exit": 1,
+      "stderr": "Error: credentials is not supported in this build\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    {
+      "runtime": "Rust",
+      "case": "unsupported/parentProxy",
+      "status": "PASS",
+      "exit": 1,
+      "stderr": "Error: network.parentProxy is not supported in this build\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    {
+      "runtime": "Rust",
+      "case": "unsupported/decider",
+      "status": "PASS",
+      "exit": 1,
+      "stderr": "Error: decider is not supported in this build\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    {
+      "runtime": "Rust",
+      "case": "unsupported/filterRequest",
+      "status": "PASS",
+      "exit": 1,
+      "stderr": "Error: network.filterRequest is not supported in this build\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  ]
+}

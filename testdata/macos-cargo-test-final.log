@@ -1,0 +1,281 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /Users/konghayao/code/ai/sandbox-runtime/vendor/srt-win-src/Cargo.toml
+workspace: /Users/konghayao/code/ai/sandbox-runtime/Cargo.toml
+   Compiling xtask v0.0.83 (/Users/konghayao/code/ai/sandbox-runtime/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running unittests src/main.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/c05fa2481b5ec7a5/out/srt-4974fa7a1875415b)
+
+running 3 tests
+test manager::run::tests::control_probe_preserves_channel ... ok
+test cli::parse::tests::operands ... ok
+test manager::backend::tests::safety_capabilities_are_not_silently_dropped ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli_golden.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/af7bfde0c8d6da54/out/cli_golden-c3fc2f665e49b964)
+
+running 3 tests
+test unsupported_execution_is_closed ... ok
+test home_boundaries ... ok
+test cli_golden ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/cli_regressions.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/1747e76ed6d43969/out/cli_regressions-cec1ab22fdec7d4c)
+
+running 3 tests
+test non_utf8_argv_and_home ... ok
+test node_cli_regressions ... ok
+test closed_output_streams_preserve_exit_codes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/linux_seccomp.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/4d0a5bd09a779b42/out/linux_seccomp-ca62a54d23a434b0)
+
+running 1 test
+test hidden_dispatch_is_before_cli_and_fails_closed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/macos_execution.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/cbd499cb7fd75d6a/out/macos_execution-bb15347042fbf4bb)
+
+running 2 tests
+test unsupported_capability_refuses_before_spawn ... ok
+test real_seatbelt_execution_and_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/proxy_only.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/acc8bc048910a4c5/out/proxy_only-b74f5c95a6174b0b)
+
+running 4 tests
+test proxy_argument_errors_are_before_fd_access ... ok
+test proxy_versions_never_touch_descriptors ... ok
+test startup_errors_have_oracle_exit_codes ... ok
+test debug_both_entries_and_default_silence ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/unsupported_config.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/d02686aee3e1e4c6/out/unsupported_config-d0e7ec2da3bc232c)
+
+running 1 test
+test unsupported_keys_are_sorted_and_do_not_claim_default_fallback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_dispatch.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt/23dc4c3dfd0a9e7f/out/windows_dispatch-204649bdd2904141)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-core/1685006761778b64/out/srt_core-9fdf88e1f31d6216)
+
+running 16 tests
+test config::loader::tests::errno_vectors ... ok
+test attribution::tests::sanitizing_vectors ... ok
+test env::tests::minimal_env ... ok
+test quote::tests::shell_vectors ... ok
+test path::tests::boundary_vectors ... ok
+test domain::tests::domain_vectors ... ok
+test env::tests::proxy_env_vectors ... ok
+test address::tests::range_vectors ... ok
+test path_entries::tests::literal_entry_vectors ... ok
+test path::tests::normalization_vectors ... ok
+test util::real_path::tests::partial_and_link_errors ... ok
+test config::loader::tests::classifications ... ok
+test path_entries::tests::dual_name_and_pattern ... ok
+test config::loader::tests::json_boundaries_remain_fail_closed ... ok
+test glob::tests::syntax_vectors ... ok
+test defaults::tests::convenience_paths_respect_denies ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/config_vectors.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-core/d72cc8717a1e912b/out/config_vectors-27089f3ddf0cfb54)
+
+running 2 tests
+test invalid_extract_patterns_remain_rejected ... ok
+test config_vectors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/rule_vectors.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-core/6488868d8f8ffc4e/out/rule_vectors-40d2d3ec46f3178d)
+
+running 1 test
+test rule_vectors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-platform/2dd3b5a6a823b4cb/out/srt_platform-0b1118ef8fc4add1)
+
+running 2 tests
+test macos::rules::tests::no_empty_filtered_rules ... ok
+test macos::rules::tests::mandatory_anchor_is_literal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-platform/33f148950a75db5b/out/windows-7290b24ddc0c83f5)
+
+running 12 tests
+test management_profile_arguments_are_separate_from_elevated_install ... ok
+test environment_merge_is_case_insensitive_and_proxy_names_are_canonical ... ok
+test windows_path_normalization_is_host_independent ... ok
+test exit_and_structured_error_mapping ... ok
+test wfp_exit_zero_is_not_proof ... ok
+test path_entries_refuse_globs_but_preserve_literals_and_missing_denies ... ok
+test port_ranges_are_bounded_and_ordered ... ok
+test backend_never_falls_back ... ok
+test unsupported_session_features_fail_closed ... ok
+test profile_status_requires_known_current_record ... ok
+test exec_argv_keeps_command_bytes_off_host_shell ... ok
+test loopback_env_and_length_limits ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/a146f392297714c2/out/srt_proxy-147b4323aa5b0aa7)
+
+running 17 tests
+test budget::tests::shared_limit_and_release ... ok
+test decider::tests::verdict_limits ... ok
+test decider::tests::body_reservations_are_bounded_and_released ... ok
+test http::tests::replay_releases_storage_and_budget_before_next_request ... ok
+test sigv4::tests::encoding_is_not_form_encoding ... ok
+test credential::tests::jwt_no_match_diagnostics_distinguish_invalid_tokens_and_missing_claims ... ok
+test policy::tests::guard_and_carveouts ... ok
+test tunnel::tests::idle_and_stall_boundaries ... ok
+test decider::tests::strict_json ... ok
+test policy::tests::matching_updates_and_store ... ok
+test decider::tests::hello_fragmentation_and_unsolicited_verdict_fail_closed ... ok
+test credential::tests::duplicates_and_host_gate ... ok
+test http::tests::inspection_budget_exhaustion_returns_503_without_body_read ... ok
+test decider::tests::global_budget_includes_body_reservations_and_blocked_queue ... ok
+test substitution::tests::streaming_split_at_every_offset ... ok
+test http::tests::streaming_sigv4_denial_does_not_record_or_annotate_a_violation ... ok
+test http::tests::injected_newline_returns_bad_gateway_without_forwarding ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.99s
+
+     Running tests/attribution.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/b99b1b4eb95b00aa/out/attribution-8f03a1f46613c19e)
+
+running 2 tests
+test command_key_replaces_a_truncated_utf16_surrogate ... ok
+test concurrent_commands_and_socks_keep_attribution_separate ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/credentials.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/c261e8d0c35d0c69/out/credentials-5771d15762d5b452)
+
+running 5 tests
+test mask_deny_missing_and_length_padding ... ok
+test jwt_claims_keep_header_and_non_secret_claims_but_not_signature ... ok
+test extract_no_match_policies_and_optional_group ... ok
+test file_mask_denial_and_no_match_semantics ... ok
+test structured_capture_reuses_sentinel_and_preserves_other_spans ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mitm.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/5ae221d114b4f0fe/out/mitm-6fabb9c1366c8e1b)
+
+running 2 tests
+test invalid_ca_pairs_fail_closed ... ok
+test ca_properties_bundle_crl_cache_and_cleanup ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.34s
+
+     Running tests/phase3_regressions.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/c8f837e57b23f065/out/phase3_regressions-11149fb87c96d4a8)
+
+running 7 tests
+test require_host_match_still_rejects_http11_without_host ... ok
+test connect_loopback_guard_uses_denial_phrase ... ok
+test http10_decodes_chunks_and_allows_missing_host ... ok
+test connection_close_tokens_and_proxy_connection ... ok
+test invalid_status_never_reaches_client ... ok
+test upstream_information_is_not_forwarded ... ok
+test real_ifaddrs_local_address_denied_on_http_connect_and_socks ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/protocol.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/eeac44b7c1fedaf4/out/protocol-31bb71f6b857ca70)
+
+running 5 tests
+test request_head_handles_short_reads_and_leaves_body ... ok
+test mux_backend_failure_and_cleanup ... ok
+test malformed_upstream_is_502 ... ok
+test http_trailer_and_raw_byte_order ... ok
+test upstream_failure_is_502_and_update_is_immediate ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/tls_protocol.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-proxy/50dafeb71ff4ce9d/out/tls_protocol-f0ab39ac5a16765d)
+
+running 2 tests
+
+running 1 test
+test crl_limit_timeout_and_proxy_cleanup ... ok
+test verified_tls_keepalive_and_half_close ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.94s
+
+
+running 1 test
+test verified_tls_keepalive_and_half_close ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 5.72s
+
+test verified_tls_keepalive_and_half_close ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.68s
+
+     Running unittests src/lib.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-win/3b3447f66a885593/out/srt_win-ee02cd69f4963790)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-win/3762ed6273d1603d/out/srt_win-7566783bb00b4f86)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/persistent_grant_access_check.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-win/7ba8a7c52a555266/out/persistent_grant_access_check-224b9a98832afe70)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sd_access_check_matrix.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/srt-win/2f50ea62d3d37827/out/sd_access_check_matrix-804115cb71808191)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/Users/konghayao/.cargo/targets/sandbox-runtime-0e548bb2/debug/build/xtask/b349ca7bd8cb577e/out/xtask-82883215771e6e9c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests srt_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests srt_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests srt_proxy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests srt_win
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

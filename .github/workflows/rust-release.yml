@@ -1,0 +1,98 @@
+name: Rust Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release (for example v0.0.83)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rust-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    name: release (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            target: aarch64-apple-darwin
+            asset: srt-aarch64-apple-darwin.tar.gz
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            asset: srt-x86_64-unknown-linux-gnu.tar.gz
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            asset: srt-aarch64-unknown-linux-gnu.tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: srt-x86_64-pc-windows-msvc.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ runner.os }}-${{ runner.arch }}-release
+
+      - name: Show toolchain
+        run: rustup show
+
+      # Native runners only: no --target cross-compilation.
+      - name: Build release binary
+        run: cargo build -p srt --release --locked
+
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset="${{ matrix.asset }}"
+          mkdir -p dist
+          cp target/release/srt dist/srt
+          cp LICENSE README.md dist/
+          tar -czf "$asset" -C dist srt LICENSE README.md
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum "$asset" > "SHA256SUMS-$asset"
+          else
+            shasum -a 256 "$asset" > "SHA256SUMS-$asset"
+          fi
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $asset = "${{ matrix.asset }}"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/srt.exe dist/srt.exe
+          Copy-Item LICENSE, README.md dist/
+          Push-Location dist
+          Compress-Archive -Path srt.exe, LICENSE, README.md -DestinationPath "..\$asset" -Force
+          Pop-Location
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $asset).Hash.ToLower()
+          "$hash  $asset" | Out-File -Encoding ascii "SHA256SUMS-$asset"
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: |
+            ${{ matrix.asset }}
+            SHA256SUMS-${{ matrix.asset }}
+          fail_on_unmatched_files: true

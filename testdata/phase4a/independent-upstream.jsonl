@@ -1,0 +1,72 @@
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /node HTTP/1.1\r\nhost: localhost:50028\r\nConnection: keep-alive", "body": ""}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /node HTTP/1.1\r\nhost: localhost:50028\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "POST /echo?x=1 HTTP/1.1\r\nhost: localhost:50028\r\ncontent-length: 7\r\nConnection: keep-alive", "body": "data123"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /two HTTP/1.1\r\nhost: localhost:50028\r\nConnection: keep-alive", "body": ""}
+{"alpn": "http/1.1", "head": "GET /excluded HTTP/1.1\r\nHost: localhost:50028\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /custom HTTP/1.1\r\nhost: localhost:50028\r\nConnection: keep-alive", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "POST /echo?x=1 HTTP/1.1\r\nhost: localhost:50028\r\ncontent-length: 7\r\nConnection: close", "body": "data123"}
+{"alpn": null, "head": "GET /two HTTP/1.1\r\nhost: localhost:50028\r\nConnection: close", "body": ""}
+{"alpn": "http/1.1", "head": "GET /excluded HTTP/1.1\r\nHost: localhost:50028\r\nConnection: close", "body": ""}
+{"alpn": null, "head": "GET /custom HTTP/1.1\r\nhost: localhost:50028\r\nConnection: close", "body": ""}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:50028\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: keep-alive", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:50028\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:50028\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:50028\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: keep-alive", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:50028\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:50028\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:50028\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:50028\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:50028\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /node HTTP/1.1\r\nhost: localhost:51795\r\nConnection: keep-alive", "body": ""}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /node HTTP/1.1\r\nhost: localhost:51795\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "POST /echo?x=1 HTTP/1.1\r\nhost: localhost:51795\r\ncontent-length: 7\r\nConnection: keep-alive", "body": "data123"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /two HTTP/1.1\r\nhost: localhost:51795\r\nConnection: keep-alive", "body": ""}
+{"alpn": "http/1.1", "head": "GET /excluded HTTP/1.1\r\nHost: localhost:51795\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /custom HTTP/1.1\r\nhost: localhost:51795\r\nConnection: keep-alive", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "POST /echo?x=1 HTTP/1.1\r\nhost: localhost:51795\r\ncontent-length: 7\r\nConnection: close", "body": "data123"}
+{"alpn": null, "head": "GET /two HTTP/1.1\r\nhost: localhost:51795\r\nConnection: close", "body": ""}
+{"alpn": "http/1.1", "head": "GET /excluded HTTP/1.1\r\nHost: localhost:51795\r\nConnection: close", "body": ""}
+{"alpn": null, "head": "GET /custom HTTP/1.1\r\nhost: localhost:51795\r\nConnection: close", "body": ""}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:51795\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: keep-alive", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:51795\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:51795\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"error": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)"}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:51795\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: keep-alive", "body": ""}
+{"alpn": null, "head": "GET /sb HTTP/1.1\r\nhost: localhost:51795\r\nuser-agent: curl/8.7.1\r\naccept: */*\r\nConnection: close", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:51795\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:51795\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:51795\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}
+{"alpn": "http/1.1", "head": "GET /ex HTTP/1.1\r\nHost: localhost:51795\r\nUser-Agent: curl/8.7.1\r\nAccept: */*", "body": ""}

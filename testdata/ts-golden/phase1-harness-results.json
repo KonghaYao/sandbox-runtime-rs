@@ -1,0 +1,3809 @@
+[
+  {
+    "name": "version-long",
+    "args": [
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-short",
+    "args": [
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-after-operand",
+    "args": [
+      "foo",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-before-operand",
+    "args": [
+      "--version",
+      "foo"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-after-opts",
+    "args": [
+      "-s",
+      "/nope",
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-combined-dV",
+    "args": [
+      "-dV"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-combined-Vd",
+    "args": [
+      "-Vd"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-combined-Vc",
+    "args": [
+      "-Vc"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-with-settings-missing",
+    "args": [
+      "--settings",
+      "/nope",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-long",
+    "args": [
+      "--help"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-short",
+    "args": [
+      "-h"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-after-operand",
+    "args": [
+      "foo",
+      "--help"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-before-operand",
+    "args": [
+      "--help",
+      "foo"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-combined-dh",
+    "args": [
+      "-dh",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-combined-hd",
+    "args": [
+      "-hd",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-with-settings-missing",
+    "args": [
+      "-s",
+      "/nope",
+      "--help"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-vs-version",
+    "args": [
+      "-h",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "no-args",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "debug-no-command",
+    "args": [
+      "-d"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-53294-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55610\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-54086-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55652\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    }
+  },
+  {
+    "name": "debug-long-no-command",
+    "args": [
+      "--debug"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-53297-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55611\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-54089-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55653\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    }
+  },
+  {
+    "name": "debug-with-missing-settings",
+    "args": [
+      "-d",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "empty-c-no-command",
+    "args": [
+      "-c",
+      ""
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "empty-c-with-missing-settings",
+    "args": [
+      "-c",
+      "",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "empty-settings-no-command",
+    "args": [
+      "-s",
+      ""
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "empty-settings-eq-no-command",
+    "args": [
+      "--settings="
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "dup-debug",
+    "args": [
+      "-d",
+      "-d"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-53368-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55615\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\n[SandboxDebug] Initializing sandbox...\n[SandboxDebug] mux: HTTP backend listening on /tmp/srt-mux-54092-0.sock\n[SandboxDebug] Mux proxy (HTTP+SOCKS) listening on localhost:55654\n[SandboxDebug] [java-proxy-agent] srt-proxy-agent.jar not found; JVMs in the sandbox will not be pointed at the proxy (run `npm run build:java-agent`)\n[SandboxDebug] Network infrastructure initialized\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at $HOME/.srt-settings.json, using default config\nError: No command specified. Use -c <command> or provide command arguments.\n"
+    }
+  },
+  {
+    "name": "dup-settings-last-missing",
+    "args": [
+      "-s",
+      "/a",
+      "--settings",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "dup-c-settings-missing",
+    "args": [
+      "-c",
+      "a",
+      "-c",
+      "b",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-settings-short",
+    "args": [
+      "-s"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-settings-long",
+    "args": [
+      "--settings"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-c",
+    "args": [
+      "-c"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-control-fd",
+    "args": [
+      "--control-fd"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument missing\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-settings-before-version",
+    "args": [
+      "-s",
+      "--version"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --version does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --version does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-c-before-version",
+    "args": [
+      "-c",
+      "--version",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "missing-control-before-version",
+    "args": [
+      "--control-fd",
+      "--version"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '--version' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '--version' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "c-value-looks-like-help",
+    "args": [
+      "-c",
+      "--help",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-value-looks-like-version",
+    "args": [
+      "-s",
+      "--version",
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "operand-then-settings-missing",
+    "args": [
+      "foo",
+      "--settings",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "operand-then-c",
+    "args": [
+      "foo",
+      "-c",
+      "echo hi",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "operand-then-debug",
+    "args": [
+      "foo",
+      "-d",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "unknown-before-settings",
+    "args": [
+      "--foo",
+      "bar",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "unknown-after-settings",
+    "args": [
+      "-s",
+      "/nope",
+      "--foo",
+      "bar"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "single-dash-operand",
+    "args": [
+      "-",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "dashdash-no-command",
+    "args": [
+      "--"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "dashdash-then-options",
+    "args": [
+      "--settings",
+      "/nope",
+      "--",
+      "-c",
+      "x"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "attached-c",
+    "args": [
+      "-cecho hi",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "attached-s",
+    "args": [
+      "-s/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "attached-debug-c",
+    "args": [
+      "-dc",
+      "cmd",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "attached-debug-only",
+    "args": [
+      "-dfoo",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "combined-dc-missing",
+    "args": [
+      "-dc"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-eq",
+    "args": [
+      "--settings=/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "debug-eq-true",
+    "args": [
+      "--debug=true",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "debug-eq-false",
+    "args": [
+      "--debug=false",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "c-after-dashdash-settings",
+    "args": [
+      "-s",
+      "/nope",
+      "--",
+      "-c"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-0",
+    "args": [
+      "--control-fd",
+      "3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-1",
+    "args": [
+      "--control-fd",
+      "20",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-2",
+    "args": [
+      "--control-fd",
+      "2",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-3",
+    "args": [
+      "--control-fd",
+      "-1",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '-1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '-1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-4",
+    "args": [
+      "--control-fd",
+      "abc",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-5",
+    "args": [
+      "--control-fd",
+      "0x10",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0x10' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0x10' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-6",
+    "args": [
+      "--control-fd",
+      "3e0",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3e0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3e0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-7",
+    "args": [
+      "--control-fd",
+      "",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-8",
+    "args": [
+      "--control-fd",
+      "+3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '+3' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '+3' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-9",
+    "args": [
+      "--control-fd",
+      "03",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-10",
+    "args": [
+      "--control-fd",
+      "3 ",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3 ' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3 ' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-11",
+    "args": [
+      "--control-fd",
+      " 3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument ' 3' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument ' 3' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-12",
+    "args": [
+      "--control-fd",
+      "3.0",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3.0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3.0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-13",
+    "args": [
+      "--control-fd",
+      "999999999999999999999999",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-eq-3",
+    "args": [
+      "--control-fd=3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-eq-abc",
+    "args": [
+      "--control-fd=abc"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-3-closed",
+    "args": [
+      "--control-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 3 is not usable: ENXIO: no such device or address, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 3 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 3 is not usable: ENXIO: no such device or address, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 3 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "name": "control-fd-20-closed",
+    "args": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-3-open-missing-settings",
+    "args": [
+      "--control-fd",
+      "3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-fd-20-open-missing-settings",
+    "args": [
+      "--control-fd",
+      "20",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-nonexistent",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-directory",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-empty",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-whitespace",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-bom-json",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unrecognized token '\ufeff'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: expected value at line 1 column 1\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-trailing-comma",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Property name must be a string literal\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: trailing comma at line 1 column 15\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-comment",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unrecognized token '/'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: key must be a string at line 1 column 3\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-single-quotes",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Single quotes (') are not allowed in JSON\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: key must be a string at line 1 column 2\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-nan",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unexpected identifier \"NaN\"\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: expected value at line 1 column 12\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-truncated",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unexpected EOF\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: EOF while parsing a list at line 1 column 30\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-bare",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unexpected identifier \"hello\"\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: expected value at line 1 column 1\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-control-char",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Unterminated string\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: control character (\\u0000-\\u001F) found while parsing a string at line 1 column 7\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-json-multiple-errors",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Property name must be a string literal\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: trailing comma at line 1 column 59\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "DIFF",
+    "norm_status": "PASS",
+    "ts_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    }
+  },
+  {
+    "name": "settings-schema-empty-object",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-schema-network-empty",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-schema-null",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-schema-array",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 (root): Expected object, received array\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config \u2014 (root): Expected object, received array\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-schema-unknown-root",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-valid-no-command",
+    "args": [
+      "-s",
+      "$FILE"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-default-missing",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-default-empty",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-default-whitespace",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-default-directory",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-default-valid-no-command",
+    "args": [],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-no-args",
+    "args": [
+      "proxy"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version",
+    "args": [
+      "proxy",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version-after-listen",
+    "args": [
+      "proxy",
+      "--listen",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version-as-decider",
+    "args": [
+      "proxy",
+      "--decider-fd",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version-after-dashdash",
+    "args": [
+      "proxy",
+      "--",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "srt-proxy 0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "srt-proxy 0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-short-V",
+    "args": [
+      "proxy",
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version-eq",
+    "args": [
+      "proxy",
+      "--version=1"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--version=1'\n(Did you mean --version?)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--version=1'\n(Did you mean --version?)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-help",
+    "args": [
+      "proxy",
+      "--help"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt-proxy [options]\n\nRun only the HTTP proxy, deciding every request through an external decider on\ninherited fds.\n\nOptions:\n  --listen-fd <fd>                   accept connections on this inherited\n                                     listening socket\n  --listen <host:port>               listen on this loopback address instead\n                                     (development); a non-loopback address\n                                     needs --listen-any-interface\n  --listen-any-interface             let --listen bind a non-loopback address:\n                                     the listener is unauthenticated and\n                                     reachable from other hosts\n  --decider-fd <fd>                  bidirectional decider stream (a socket)\n  --decider-in <fd>                  decider -> proxy stream (with\n                                     --decider-out)\n  --decider-out <fd>                 proxy -> decider stream (with\n                                     --decider-in)\n  --lifeline-fd <fd>                 shut down when this stream ends\n  --ca-fd <fd>                       read the TLS-termination CA (key and\n                                     certificate PEM) from this fd\n  --strip-response-header <name...>  response headers never passed back\n  --plaintext-header-set             let allow verdicts set headers on\n                                     plain-HTTP requests (cleartext)\n  -d, --debug                        enable debug logging\n  --version                          print \"srt-proxy <version>\" and exit;\n                                     every other option is ignored\n  -h, --help                         display help for command\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt-proxy [options]\n\nRun only the HTTP proxy, deciding every request through an external decider on\ninherited fds.\n\nOptions:\n  --listen-fd <fd>                   accept connections on this inherited\n                                     listening socket\n  --listen <host:port>               listen on this loopback address instead\n                                     (development); a non-loopback address\n                                     needs --listen-any-interface\n  --listen-any-interface             let --listen bind a non-loopback address:\n                                     the listener is unauthenticated and\n                                     reachable from other hosts\n  --decider-fd <fd>                  bidirectional decider stream (a socket)\n  --decider-in <fd>                  decider -> proxy stream (with\n                                     --decider-out)\n  --decider-out <fd>                 proxy -> decider stream (with\n                                     --decider-in)\n  --lifeline-fd <fd>                 shut down when this stream ends\n  --ca-fd <fd>                       read the TLS-termination CA (key and\n                                     certificate PEM) from this fd\n  --strip-response-header <name...>  response headers never passed back\n  --plaintext-header-set             let allow verdicts set headers on\n                                     plain-HTTP requests (cleartext)\n  -d, --debug                        enable debug logging\n  --version                          print \"srt-proxy <version>\" and exit;\n                                     every other option is ignored\n  -h, --help                         display help for command\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-help-short",
+    "args": [
+      "proxy",
+      "-h"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt-proxy [options]\n\nRun only the HTTP proxy, deciding every request through an external decider on\ninherited fds.\n\nOptions:\n  --listen-fd <fd>                   accept connections on this inherited\n                                     listening socket\n  --listen <host:port>               listen on this loopback address instead\n                                     (development); a non-loopback address\n                                     needs --listen-any-interface\n  --listen-any-interface             let --listen bind a non-loopback address:\n                                     the listener is unauthenticated and\n                                     reachable from other hosts\n  --decider-fd <fd>                  bidirectional decider stream (a socket)\n  --decider-in <fd>                  decider -> proxy stream (with\n                                     --decider-out)\n  --decider-out <fd>                 proxy -> decider stream (with\n                                     --decider-in)\n  --lifeline-fd <fd>                 shut down when this stream ends\n  --ca-fd <fd>                       read the TLS-termination CA (key and\n                                     certificate PEM) from this fd\n  --strip-response-header <name...>  response headers never passed back\n  --plaintext-header-set             let allow verdicts set headers on\n                                     plain-HTTP requests (cleartext)\n  -d, --debug                        enable debug logging\n  --version                          print \"srt-proxy <version>\" and exit;\n                                     every other option is ignored\n  -h, --help                         display help for command\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt-proxy [options]\n\nRun only the HTTP proxy, deciding every request through an external decider on\ninherited fds.\n\nOptions:\n  --listen-fd <fd>                   accept connections on this inherited\n                                     listening socket\n  --listen <host:port>               listen on this loopback address instead\n                                     (development); a non-loopback address\n                                     needs --listen-any-interface\n  --listen-any-interface             let --listen bind a non-loopback address:\n                                     the listener is unauthenticated and\n                                     reachable from other hosts\n  --decider-fd <fd>                  bidirectional decider stream (a socket)\n  --decider-in <fd>                  decider -> proxy stream (with\n                                     --decider-out)\n  --decider-out <fd>                 proxy -> decider stream (with\n                                     --decider-in)\n  --lifeline-fd <fd>                 shut down when this stream ends\n  --ca-fd <fd>                       read the TLS-termination CA (key and\n                                     certificate PEM) from this fd\n  --strip-response-header <name...>  response headers never passed back\n  --plaintext-header-set             let allow verdicts set headers on\n                                     plain-HTTP requests (cleartext)\n  -d, --debug                        enable debug logging\n  --version                          print \"srt-proxy <version>\" and exit;\n                                     every other option is ignored\n  -h, --help                         display help for command\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-help-and-version",
+    "args": [
+      "proxy",
+      "-h",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-unknown",
+    "args": [
+      "proxy",
+      "--foo"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--foo'\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--foo'\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-operand-only",
+    "args": [
+      "proxy",
+      "foo"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-dashdash-operand",
+    "args": [
+      "proxy",
+      "--",
+      "foo"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-missing-value",
+    "args": [
+      "proxy",
+      "--listen"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen <host:port>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen <host:port>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-fd-missing-value",
+    "args": [
+      "proxy",
+      "--listen-fd"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen-fd <fd>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen-fd <fd>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-decider-fd-missing-value",
+    "args": [
+      "proxy",
+      "--decider-fd"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--decider-fd <fd>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--decider-fd <fd>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-ca-fd-missing-value",
+    "args": [
+      "proxy",
+      "--ca-fd"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--ca-fd <fd>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--ca-fd <fd>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-empty",
+    "args": [
+      "proxy",
+      "--listen",
+      "",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-no-colon",
+    "args": [
+      "proxy",
+      "--listen",
+      "127.0.0.1",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-empty-host",
+    "args": [
+      "proxy",
+      "--listen",
+      ":0",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \":0\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \":0\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-port-high",
+    "args": [
+      "proxy",
+      "--listen",
+      "127.0.0.1:65536",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:65536\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:65536\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-port-alpha",
+    "args": [
+      "proxy",
+      "--listen",
+      "127.0.0.1:abc",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:abc\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:abc\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-port-plus",
+    "args": [
+      "proxy",
+      "--listen",
+      "127.0.0.1:+1",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:+1\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"127.0.0.1:+1\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-nonloopback",
+    "args": [
+      "proxy",
+      "--listen",
+      "0.0.0.0:0",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \"0.0.0.0:0\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \"0.0.0.0:0\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-any-flag",
+    "args": [
+      "proxy",
+      "--listen-any-interface"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-loopback-closed-fd",
+    "args": [
+      "proxy",
+      "--listen",
+      "127.0.0.1:0",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    }
+  },
+  {
+    "name": "proxy-listen-loopback-ipv6-closed-fd",
+    "args": [
+      "proxy",
+      "--listen",
+      "[::1]:0",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    }
+  },
+  {
+    "name": "proxy-listen-localhost-closed-fd",
+    "args": [
+      "proxy",
+      "--listen",
+      "localhost:0",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    }
+  },
+  {
+    "name": "proxy-listen-nonloopback-any-closed-fd",
+    "args": [
+      "proxy",
+      "--listen",
+      "0.0.0.0:0",
+      "--listen-any-interface",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: warning: --listen-any-interface: the listener on 0.0.0.0:0 is reachable from other hosts and is unauthenticated\nsrt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    },
+    "status": "DIFF",
+    "norm_status": "DIFF",
+    "ts_norm": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: warning: --listen-any-interface: the listener on 0.0.0.0:0 is reachable from other hosts and is unauthenticated\nsrt proxy: decider unavailable: write error: EINVAL: invalid argument, kqueue\n"
+    },
+    "rs_norm": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: proxy execution is not available in this build\n"
+    }
+  },
+  {
+    "name": "proxy-decider-abc",
+    "args": [
+      "proxy",
+      "--decider-fd",
+      "abc"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-decider-in-missing-out",
+    "args": [
+      "proxy",
+      "--decider-in",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-outside-version",
+    "args": [
+      "--version",
+      "proxy"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-outside-help",
+    "args": [
+      "--help",
+      "proxy"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-versio",
+    "args": [
+      "--versio",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-hel",
+    "args": [
+      "--hel",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-setings",
+    "args": [
+      "--setings",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-debu",
+    "args": [
+      "--debu",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-control",
+    "args": [
+      "--control-f",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-case",
+    "args": [
+      "--Settings",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "suggest-short-z",
+    "args": [
+      "-z",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-eq",
+    "args": [
+      "--version=1",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-eq",
+    "args": [
+      "--help=1",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-h-attached",
+    "args": [
+      "-hfoo",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-V-attached",
+    "args": [
+      "-Vfoo"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-V-eq",
+    "args": [
+      "-V=1"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-s-eq",
+    "args": [
+      "-s=/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: =/nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: =/nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-d-eq",
+    "args": [
+      "-d=true",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-c-eq",
+    "args": [
+      "-c=foo",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-c-attached2",
+    "args": [
+      "-cfoo",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-empty-then-missing",
+    "args": [
+      "--settings=",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-missing-then-empty",
+    "args": [
+      "--settings=/nope",
+      "-s",
+      ""
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-repeat-last-valid",
+    "args": [
+      "--control-fd",
+      "2",
+      "--control-fd",
+      "3",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-repeat-last-invalid",
+    "args": [
+      "--control-fd",
+      "3",
+      "--control-fd",
+      "2"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-eq-repeat",
+    "args": [
+      "--control-fd=3",
+      "--control-fd=abc"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument 'abc' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "unknown-eq",
+    "args": [
+      "--foo=bar",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "unknown-after-known",
+    "args": [
+      "-s",
+      "/nope",
+      "--foo=bar"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "upper-D",
+    "args": [
+      "-D",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-version-order-1",
+    "args": [
+      "--help",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-version-order-2",
+    "args": [
+      "--version",
+      "--help"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-version-order-3",
+    "args": [
+      "-h",
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "help-version-order-4",
+    "args": [
+      "-V",
+      "-h"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "version-operand-help",
+    "args": [
+      "--help",
+      "foo",
+      "--version"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "dup-version",
+    "args": [
+      "-V",
+      "-V"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-suggest-listen",
+    "args": [
+      "proxy",
+      "--listn"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--listn'\n(Did you mean --listen?)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--listn'\n(Did you mean --listen?)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-suggest-decider",
+    "args": [
+      "proxy",
+      "--decider-f"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--decider-f'\n(Did you mean --decider-fd?)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--decider-f'\n(Did you mean --decider-fd?)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-suggest-version",
+    "args": [
+      "proxy",
+      "--versio"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--versio'\n(Did you mean --version?)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--versio'\n(Did you mean --version?)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-version-mid",
+    "args": [
+      "proxy",
+      "--listen",
+      "x",
+      "--version",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-vv",
+    "args": [
+      "proxy",
+      "-VV"
+    ],
+    "ts": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rs": {
+      "rc": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-strip-no-value",
+    "args": [
+      "proxy",
+      "--strip-response-header"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--strip-response-header <name...>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--strip-response-header <name...>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-strip-values",
+    "args": [
+      "proxy",
+      "--strip-response-header",
+      "a",
+      "b",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-strip-eq",
+    "args": [
+      "proxy",
+      "--strip-response-header=a",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-fd-negative",
+    "args": [
+      "proxy",
+      "--listen-fd",
+      "-1"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-fd-alpha",
+    "args": [
+      "proxy",
+      "--listen-fd",
+      "abc"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-plaintext-eq",
+    "args": [
+      "proxy",
+      "--plaintext-header-set=false"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--plaintext-header-set=false'\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--plaintext-header-set=false'\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-lifeline-missing",
+    "args": [
+      "proxy",
+      "--lifeline-fd"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--lifeline-fd <fd>' argument missing\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "error: option '--lifeline-fd <fd>' argument missing\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-listen-eq-empty",
+    "args": [
+      "proxy",
+      "--listen=",
+      "--decider-fd",
+      "3"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"\")\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"\")\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "proxy-decider-in-out-no-listen",
+    "args": [
+      "proxy",
+      "--decider-in",
+      "3",
+      "--decider-out",
+      "4"
+    ],
+    "ts": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "rs": {
+      "rc": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-s-h",
+    "args": [
+      "-sh"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: h does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: h does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-ds",
+    "args": [
+      "-ds/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "short-s-dashdash",
+    "args": [
+      "-s",
+      "--"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -- does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -- does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-dashdash",
+    "args": [
+      "--settings",
+      "--"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -- does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -- does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-value-d",
+    "args": [
+      "-s",
+      "-d"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -d does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -d does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "settings-value-V",
+    "args": [
+      "-s",
+      "-V"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -V does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: -V does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "c-value-V-settings",
+    "args": [
+      "-c",
+      "-V",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-value-help",
+    "args": [
+      "--control-fd",
+      "--help",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '--help' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '--help' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "control-value-V",
+    "args": [
+      "--control-fd",
+      "-V",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '-V' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '-V' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  },
+  {
+    "name": "c-value-dashdash",
+    "args": [
+      "-c",
+      "--",
+      "-s",
+      "/nope"
+    ],
+    "ts": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rs": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Error: /nope does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "status": "PASS",
+    "norm_status": "PASS"
+  }
+]

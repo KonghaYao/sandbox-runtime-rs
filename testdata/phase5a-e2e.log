@@ -1,0 +1,114 @@
+PASS hello
+PASS allowWrite existing file
+PASS allowWrite create file
+PASS allowWrite outside
+PASS denyWrite file
+PASS denyWrite directory
+PASS denyWrite duplicate
+DIFF denyWrite canonical duplicate
+{
+  "name": "denyWrite canonical duplicate",
+  "status": "DIFF",
+  "severity": "P2",
+  "rs": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "seccomp not available - unix socket access not restricted\nError: Cannot safely pin symlinked write deny in Phase 5a: /tmp/srt-5a-case-d5c_sf39/write/deny-link\n",
+    "startup_failure": true
+  },
+  "ts": {
+    "code": 1,
+    "stdout": "__SRT_STARTED__\n",
+    "stderr": "/usr/bin/bash: line 21: /tmp/srt-5a-case-xxzj7ijp/write/deny-link: Read-only file system\n"
+  },
+  "repro": {
+    "filesystem": {
+      "denyWrite": [
+        "{root}/write/blocked",
+        "{root}/write/deny-link"
+      ]
+    },
+    "command": "echo no > {root}/write/deny-link",
+    "cwd_write": false
+  },
+  "reason": "writable \u540d\u79f0\u5185\u7684 symlink deny \u76ee\u524d fail-closed\uff1b\u672a\u5b9e\u73b0 TS \u7684 symlink placeholder \u5206\u652f\u3002"
+}
+PASS denyRead file empty
+PASS denyRead directory hidden
+PASS denyRead allowRead carveout
+PASS denyRead exact allowRead
+DIFF denyRead wins same allowWrite
+{
+  "name": "denyRead wins same allowWrite",
+  "status": "DIFF",
+  "severity": "P2",
+  "rs": {
+    "code": 0,
+    "stdout": "__SRT_STARTED__\n",
+    "stderr": "seccomp not available - unix socket access not restricted\n"
+  },
+  "ts": {
+    "code": 1,
+    "stdout": "__SRT_STARTED__\n",
+    "stderr": ""
+  },
+  "repro": {
+    "filesystem": {
+      "denyRead": [
+        "{root}/write/secret"
+      ],
+      "allowWrite": [
+        "{root}/write/secret"
+      ]
+    },
+    "command": "test ! -e {root}/write/secret/hidden",
+    "cwd_write": false
+  },
+  "reason": "\u6709\u610f\u6309\u7528\u6237\u8981\u6c42\u4fdd\u6301 denyRead \u4f18\u5148\uff1bTS \u4f1a\u91cd\u65b0\u6062\u590d\u540c\u76ee\u6807 allowWrite\u3002"
+}
+PASS denyRead root reopen runtime
+PASS mandatory hooks
+PASS mandatory git config
+PASS allowGitConfig
+PASS mandatory bashrc
+PASS mandatory mcp
+PASS mandatory vscode
+PASS mandatory commands
+PASS nested config
+PASS nested missing hooks
+PASS symlink write escape
+PASS explicit symlink allow dropped
+PASS literal glob dir
+PASS spelled glob dir
+PASS default dev paths
+PASS default convenience
+PASS disabled fs
+PASS missing allow dropped
+PASS missing deny stub
+PASS missing deny ancestor stub
+PASS ancestor pinned
+PASS command exit status
+PASS root writable deny
+PASS root writable ancestor pinned
+PASS denyWrite preserves denyRead
+PASS denyWrite preserves allowRead
+PASS convenience deny removal
+PASS denyWrite inside read tmpfs
+PASS allowRead carveout readonly
+PASS dependency missing bwrap
+PASS dependency missing socat
+PASS dependency missing rg
+PASS explicit dependency bwrapPath
+PASS explicit dependency socatPath
+PASS bwrap old version warning
+PASS uid0 no CAP_SETFCAP
+PASS proxy allow curl
+PASS proxy deny curl
+PASS direct blocked
+PASS socks curl
+PASS proxy env
+PASS external distinct proxy ports
+PASS TS argv mount semantics
+PASS cleanup exit
+PASS cleanup signal
+TOTAL 58 PASS 56 DIFF 2

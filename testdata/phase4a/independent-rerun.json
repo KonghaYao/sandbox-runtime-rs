@@ -1,0 +1,484 @@
+{
+  "CRL": "PASS (previous FAIL)",
+  "extra-only-upstream": "PASS (previous FAIL)",
+  "private-key": "PASS (previous FAIL)",
+  "scripts_unchanged_sha256": {
+    "node_oracle.py": "303d0d50dd00aaed4e0279d28612dc19be73bdcb75de75b2f8df75ad37de6c11",
+    "e2e.py": "9f28c66ace9193d2332295de8efe600c6f2ae8883c2536924ea916cb9fa61dc5",
+    "limits.py": "3de0cbb620c0d90a52713bcee6cda269f9d8c227f096989cadd87854b18e46c9",
+    "sandbox_run.py": "fa3686c28a4fe6baf3d92910b074bb72ae104590561ecf6fc912713acedc0b2b",
+    "lifecycle.py": "07eb8393920ff117c45b69765ae284522dc7e8c947510ca9ce3f4a34ec0e9cc1",
+    "lib.py": "d54cce392ed77f78fee0ad62eda37531f68e3ce933adc93c888d07bd053fbdf3",
+    "upstream.py": "d4b4a0be0e1b41c0e31768ba8962a42be30597e8dfa0fb19cfec4a93cc06cd1f"
+  },
+  "coverage": "\u539f\u72ec\u7acb\u811a\u672c\u4f7f\u7528 CLI\uff1bcombined/11 env/TMPDIR \u7531 fixes-cli.json \u8865\u5145",
+  "runs": {
+    "node_oracle.py": {
+      "exit": 0,
+      "stdout": "== extra-only-node\n'HTTP/1.1 502 Bad Gateway\\r\\nContent-Type: text/plain\\r\\nDate: Mon, 30 Nov 2026 13:17:12 GMT\\r\\nConnection: close\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\nb\\r\\nBad Gateway\\r\\n0\\r\\n\\r\\n'\n== node-extra-node\n'HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 28\\r\\nDate: Mon, 30 Nov 2026 13:17:13 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /node HTTP/1.1|'\n== extra-only-rust\n'HTTP/1.1 502 Bad Gateway\\r\\nContent-Type: text/plain\\r\\nDate: Mon, 30 Nov 2026 13:17:13 GMT\\r\\nConnection: close\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\nb\\r\\nBad Gateway\\r\\n0\\r\\n\\r\\n'\n== node-extra-rust\n'HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 28\\r\\nDate: Mon, 30 Nov 2026 13:17:13 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /node HTTP/1.1|'\n== crlcheck-node\n{'code': 0, 'stdout': '/tmp/srt-verify-phase4a/nleaf-node.pem: OK', 'stderr': ''}\n== crlcheck-rust\n{'code': 0, 'stdout': '/tmp/srt-verify-phase4a/nleaf-rust.pem: OK', 'stderr': ''}\n== missing-node\n{'code': 1, 'stderr': 'Error: tlsTerminate.caCertPath: cannot read /tmp/srt-verify-phase4a/pki2/absent.crt (ENOENT)\\n'}\n== missing-rust\n{'code': 1, 'stderr': 'Error: Failed to start local proxy (tlsTerminate: cannot read caCertPath: No such file or directory (os error 2))\\n'}\n",
+      "stderr": ""
+    },
+    "e2e.py": {
+      "exit": 0,
+      "stdout": "{\n \"terminated-ts\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"alpn\": \"http/1.1\",\n  \"leaf\": {\n   \"subject\": \"CN=localhost\",\n   \"issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n   \"san\": \"DNS:localhost\",\n   \"eku\": \"TLS Web Server Authentication\",\n   \"ku\": \"Digital Signature, Key Encipherment\",\n   \"bc\": \"CA:FALSE\",\n   \"dates\": [\n    [\n     \"Not After\",\n     \"Mar  8 13:17:14 2027 GMT\"\n    ]\n   ],\n   \"sha256\": \"F90C13738F73BB814183DB0B45EF26C5903E4A5442618682AE82492458B9601A\"\n  },\n  \"leaf_sha256\": \"F90C13738F73BB814183DB0B45EF26C5903E4A5442618682AE82492458B9601A\",\n  \"leaf_verify_ca\": \"/tmp/srt-verify-phase4a/leaf-e2e-ts.pem: OK\",\n  \"response\": \"HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 40\\r\\nDate: Mon, 30 Nov 2026 13:17:14 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|POST /echo?x=1 HTTP/1.1|data123\",\n  \"response2\": \"HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 27\\r\\nDate: Mon, 30 Nov 2026 13:17:14 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /two HTTP/1.1|\",\n  \"denied_connect\": \"HTTP/1.1 403 host is not on the allow list\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: blocked-by-allowlist\\r\\n\\r\\n\",\n  \"upstream_log_tail\": [\n   \"{\\\"alpn\\\": null, \\\"head\\\": \\\"GET /combined HTTP/1.1\\\\r\\\\nhost: localhost:59613\\\\r\\\\nuser-agent: curl/8.7.1\\\\r\\\\naccept: */*\\\\r\\\\nConnection: keep-alive\\\", \\\"body\\\": \\\"\\\"}\",\n   \"{\\\"alpn\\\": \\\"http/1.1\\\", \\\"head\\\": \\\"GET /combined HTTP/1.1\\\\r\\\\nhost: localhost:59613\\\\r\\\\nuser-agent: curl/8.7.1\\\\r\\\\naccept: */*\\\\r\\\\nConnection: close\\\", \\\"body\\\": \\\"\\\"}\"\n  ]\n },\n \"excluded-ts\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"alpn\": \"http/1.1\",\n  \"leaf\": {\n   \"subject\": \"CN=localhost\",\n   \"issuer\": \"CN=verify upstream CA, O=verify\",\n   \"san\": \"DNS:localhost, IP Address:127.0.0.1\",\n   \"eku\": \"TLS Web Server Authentication\",\n   \"ku\": \"Digital Signature, Key Encipherment\",\n   \"bc\": \"CA:FALSE\",\n   \"dates\": [\n    [\n     \"Not After\",\n     \"Dec 20 12:41:34 2026 GMT\"\n    ]\n   ],\n   \"sha256\": \"2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881\"\n  },\n  \"leaf_is_upstream\": true,\n  \"leaf_fingerprint_sha256\": \"2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881\",\n  \"response\": \"HTTP/1.1 200 OK\\r\\nContent-Type: text/plain\\r\\nContent-Length: 32\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /excluded HTTP/1.1|\"\n },\n \"custom-ts\": {\n  \"cert_mode\": \"0o644\",\n  \"key_mode\": \"0o600\",\n  \"ca_dir_contents\": [\n   \"trust-bundle.crt\"\n  ],\n  \"bundle_first_is_custom\": true,\n  \"bundle_has_private\": false,\n  \"bundle_certs\": 123,\n  \"alpn\": \"http/1.1\",\n  \"leaf\": {\n   \"subject\": \"CN=localhost\",\n   \"issuer\": \"CN=verify custom CA, O=verify-custom\",\n   \"san\": \"DNS:localhost\",\n   \"eku\": \"TLS Web Server Authentication\",\n   \"ku\": \"Digital Signature, Key Encipherment\",\n   \"bc\": \"CA:FALSE\",\n   \"dates\": [\n    [\n     \"Not After\",\n     \"Dec 30 13:17:14 2026 GMT\"\n    ]\n   ],\n   \"sha256\": \"4F7E2C9E450499E14D928132C08CCCB4886DD2A7540D81DFC7114015075B7CCD\"\n  },\n  \"leaf_issuer_ok\": true,\n  \"response\": \"HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 30\\r\\nDate: Mon, 30 Nov 2026 13:17:14 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /custom HTTP/1.1|\"\n },\n \"untrusted-ts\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"leaf_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"response\": \"HTTP/1.1 502 Bad Gateway\\r\\nContent-Type: text/plain\\r\\nDate: Mon, 30 Nov 2026 13:17:14 GMT\\r\\nConnection: close\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\nb\\r\\nBad Gateway\\r\\n0\\r\\n\\r\\n\"\n },\n \"extra-only-upstream-ts\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"leaf_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"response\": \"HTTP/1.1 502 Bad Gateway\\r\\nContent-Type: text/plain\\r\\nDate: Mon, 30 Nov 2026 13:17:14 GMT\\r\\nConnection: close\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\nb\\r\\nBad Gateway\\r\\n0\\r\\n\\r\\n\"\n },\n \"terminated-rust\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"alpn\": \"http/1.1\",\n  \"leaf\": {\n   \"subject\": \"CN=localhost\",\n   \"issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n   \"san\": \"DNS:localhost\",\n   \"eku\": \"TLS Web Server Authentication\",\n   \"ku\": \"Digital Signature, Key Encipherment\",\n   \"bc\": \"CA:FALSE\",\n   \"dates\": [\n    [\n     \"Not After\",\n     \"Mar  8 13:17:15 2027 GMT\"\n    ]\n   ],\n   \"sha256\": \"00CD3B98825C1E75F9035242AD681DE411B77499B619DA9E9CA8760B1F4E90F7\"\n  },\n  \"leaf_sha256\": \"00CD3B98825C1E75F9035242AD681DE411B77499B619DA9E9CA8760B1F4E90F7\",\n  \"leaf_verify_ca\": \"/tmp/srt-verify-phase4a/leaf-e2e-rust.pem: OK\",\n  \"response\": \"HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 40\\r\\nDate: Mon, 30 Nov 2026 13:17:15 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|POST /echo?x=1 HTTP/1.1|data123\",\n  \"response2\": \"HTTP/1.1 200 OK\\r\\ncontent-type: text/plain\\r\\ncontent-length: 27\\r\\nDate: Mon, 30 Nov 2026 13:17:15 GMT\\r\\nConnection: close\\r\\n\\r\\nUPSTREAM|GET /two HTTP/1.1|\",\n  \"denied_connect\": \"HTTP/1.1 403 host is not on the allow list\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: blocked-by-allowlist\\r\\n\\r\\n\",\n  \"upstream_log_tail\": [\n   \"{\\\"alpn\\\": null, \\\"head\\\": \\\"GET /combined HTTP/1.1\\\\r\\\\nhost: localhost:59613\\\\r\\\\nuser-agent: curl/8.7.1\\\\r\\\\naccept: */*\\\\r\\\\nConnection: keep-alive\\\", \\\"body\\\": \\\"\\\"}\",\n   \"{\\\"alpn\\\": \\\"http/1.1\\\", \\\"head\\\": \\\"GET /combined HTTP/1.1\\\\r\\\\nhost: localhost:59613\\\\r\\\\nuser-agent: curl/8.7.1\\\\r\\\\naccept: */*\\\\r\\\\nConnection: close\\\", \\\"body\\\": \\\"\\\"}\"\n  ]\n },\n \"excluded-rust\": {\n  \"connect_head\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"alpn\": \"http/1.1\",\n  \"leaf\": {\n   \"subject\": \"CN=localhost\",\n   \"issuer\": \"CN=verify upstream CA, O=verify\",\n   \"san\": \"DNS:localhost, IP Address:127.0.0.1\",\n   \"eku\": \"TLS Web Server Authentication\",\n   \"ku\": \"Digital Signature, Key Encipherment\",\n   \"bc\": \"CA:FALSE\",\n   \"dates\": [\n    [\n     \"Not After\",\n     \"Dec 20 12:41:34 2026 GMT\"\n    ]\n   ],\n   \"sha256\": \"2FFC731F19454F039EFB64D726D45D20BD396F0A9E5\n",
+      "stderr": ""
+    },
+    "limits.py": {
+      "exit": 0,
+      "stdout": "{\n \"limits-ts\": {\n  \"first\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"second\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\n|BODY:too many TLS-terminated tunnels at once\",\n  \"second_raw\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\ntoo many TLS-terminated tunnels at once\",\n  \"first_state\": \"EOF\",\n  \"third_after_close\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"non_tls_second\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\ntoo many TLS-terminated tunnels at once\"\n },\n \"timeout-ts\": {\n  \"elapsed_ms\": 201,\n  \"recv\": \"b''\",\n  \"after_timeout\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"partial_elapsed_ms\": 201,\n  \"partial_recv\": \"b''\"\n },\n \"excluded_slot-ts\": {\n  \"excluded_connect\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"terminated_connect\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"terminated_second\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\"\n },\n \"crl-ts\": {\n  \"origin_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"origin_len\": 447,\n  \"origin_openssl\": \"\",\n  \"origin_parse_ok\": true,\n  \"origin_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"origin_revoked\": true,\n  \"origin_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"origin-query_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"origin-query_len\": 447,\n  \"origin-query_openssl\": \"\",\n  \"origin-query_parse_ok\": true,\n  \"origin-query_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"origin-query_revoked\": true,\n  \"origin-query_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"absolute_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"absolute_len\": 447,\n  \"absolute_openssl\": \"\",\n  \"absolute_parse_ok\": true,\n  \"absolute_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"absolute_revoked\": true,\n  \"absolute_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"bogus_auth_status\": \"HTTP/1.1 200 OK\",\n  \"post_status\": \"HTTP/1.1 407 Proxy Authentication Required\"\n },\n \"limits-rust\": {\n  \"first\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"second\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\n|BODY:too many TLS-terminated tunnels at once\",\n  \"second_raw\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\ntoo many TLS-terminated tunnels at once\",\n  \"first_state\": \"EOF\",\n  \"third_after_close\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"non_tls_second\": \"HTTP/1.1 503 Service Unavailable\\r\\nContent-Type: text/plain\\r\\nX-Proxy-Error: too-many-tunnels\\r\\nConnection: close\\r\\n\\r\\ntoo many TLS-terminated tunnels at once\"\n },\n \"timeout-rust\": {\n  \"elapsed_ms\": 203,\n  \"recv\": \"b''\",\n  \"after_timeout\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"partial_elapsed_ms\": 203,\n  \"partial_recv\": \"b''\"\n },\n \"excluded_slot-rust\": {\n  \"excluded_connect\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"terminated_connect\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\",\n  \"terminated_second\": \"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\"\n },\n \"crl-rust\": {\n  \"origin_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"origin_len\": 447,\n  \"origin_openssl\": \"\",\n  \"origin_parse_ok\": true,\n  \"origin_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"origin_revoked\": true,\n  \"origin_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"origin-query_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"origin-query_len\": 447,\n  \"origin-query_openssl\": \"\",\n  \"origin-query_parse_ok\": true,\n  \"origin-query_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"origin-query_revoked\": true,\n  \"origin-query_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"absolute_head\": \"HTTP/1.1 200 OK\\r\\nContent-Type: application/pkix-crl\\r\\nContent-Length: 447\\r\\nDate: <DATE>\\nConnection: close\",\n  \"absolute_len\": 447,\n  \"absolute_openssl\": \"\",\n  \"absolute_parse_ok\": true,\n  \"absolute_issuer\": \"CN=sandbox-runtime ephemeral CA, O=sandbox-runtime\",\n  \"absolute_revoked\": true,\n  \"absolute_verify\": [\n   0,\n   \"verify OK\"\n  ],\n  \"bogus_auth_status\": \"HTTP/1.1 200 OK\",\n  \"post_status\": \"HTTP/1.1 407 Proxy Authentication Required\"\n }\n}\n",
+      "stderr": ""
+    },
+    "sandbox_run.py": {
+      "exit": 0,
+      "stdout": "== default-ts code 0\nBUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=0\nCUSTOM_CERT=0\nCUSTOM_KEY=0\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== default-rust code 0\nBUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=0\nCUSTOM_KEY=0\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== denytmp-ts code 0\nBUNDLE=1\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=000\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== denytmp-rust code 0\nBUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== customdeny-ts code 0\nBUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=0\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== customdeny-rust code 0\nBUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n\nERR \n== excluded-ts code 0\nCURL=200\nISS=1\n\nERR \n== excluded-rust code 0\nCURL=200\nISS=1\n\nERR \n",
+      "stderr": ""
+    },
+    "lifecycle.py": {
+      "exit": 0,
+      "stdout": "{\n \"before\": [],\n \"ts\": {\n  \"runs\": [\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=CD:4C:5A:A0:28:B0:6D:58:2F:5B:5C:39:4F:EC:24:95:97:F8:DB:94\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   },\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=25:AA:B1:B7:D4:95:BA:A0:08:11:11:45:16:AE:AC:6A:EF:D7:7E:CE\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   },\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=96:A3:9D:7B:A1:43:E8:2C:9F:13:DC:E6:26:2D:0E:46:8D:6C:18:37\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   }\n  ],\n  \"unique_fp\": 3,\n  \"dirs_after_all\": []\n },\n \"rust\": {\n  \"runs\": [\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=84:EE:0F:94:8E:FB:7C:D1:F7:7E:DF:13:12:57:BB:38:99:85:3A:18\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   },\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=FC:2E:88:38:F9:EA:1F:FE:4B:15:9F:8D:E1:BC:E6:CB:15:4E:C2:DE\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   },\n   {\n    \"code\": 0,\n    \"stdout\": \"sha1 Fingerprint=FE:23:EB:25:B9:D8:89:48:81:41:98:B1:B5:63:9F:66:AB:19:51:9A\",\n    \"stderr\": \"\",\n    \"dirs_after\": []\n   }\n  ],\n  \"unique_fp\": 3,\n  \"dirs_after_all\": []\n },\n \"sigterm-ts\": {\n  \"code\": 0,\n  \"ca_dir_exists\": false,\n  \"port_connect\": 61,\n  \"sleepers\": \"\",\n  \"dirs\": []\n },\n \"sigterm-rust\": {\n  \"code\": 0,\n  \"ca_dir_exists\": false,\n  \"port_connect\": 61,\n  \"sleepers\": \"\",\n  \"dirs\": []\n },\n \"spawnfail-ts\": {\n  \"code\": 127,\n  \"stdout\": \"\",\n  \"stderr\": \"/bin/bash: /definitely/not/a/binary: No such file or directory\\n\",\n  \"dirs\": []\n },\n \"spawnfail-rust\": {\n  \"code\": 127,\n  \"stdout\": \"\",\n  \"stderr\": \"/bin/bash: /definitely/not/a/binary: No such file or directory\\n\",\n  \"dirs\": []\n },\n \"after\": []\n}\n",
+      "stderr": ""
+    }
+  },
+  "results": {
+    "node_oracle": {
+      "extra-only-node": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:12 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n",
+      "node-extra-node": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 28\r\nDate: Mon, 30 Nov 2026 13:17:13 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /node HTTP/1.1|",
+      "extra-only-rust": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:13 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n",
+      "node-extra-rust": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 28\r\nDate: Mon, 30 Nov 2026 13:17:13 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /node HTTP/1.1|",
+      "crlcheck-node": {
+        "code": 0,
+        "stdout": "/tmp/srt-verify-phase4a/nleaf-node.pem: OK",
+        "stderr": ""
+      },
+      "crlcheck-rust": {
+        "code": 0,
+        "stdout": "/tmp/srt-verify-phase4a/nleaf-rust.pem: OK",
+        "stderr": ""
+      },
+      "missing-node": {
+        "code": 1,
+        "stderr": "Error: tlsTerminate.caCertPath: cannot read /tmp/srt-verify-phase4a/pki2/absent.crt (ENOENT)\n"
+      },
+      "missing-rust": {
+        "code": 1,
+        "stderr": "Error: Failed to start local proxy (tlsTerminate: cannot read caCertPath: No such file or directory (os error 2))\n"
+      }
+    },
+    "e2e": {
+      "terminated-ts": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+          "san": "DNS:localhost",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Mar  8 13:17:14 2027 GMT"
+            ]
+          ],
+          "sha256": "F90C13738F73BB814183DB0B45EF26C5903E4A5442618682AE82492458B9601A"
+        },
+        "leaf_sha256": "F90C13738F73BB814183DB0B45EF26C5903E4A5442618682AE82492458B9601A",
+        "leaf_verify_ca": "/tmp/srt-verify-phase4a/leaf-e2e-ts.pem: OK",
+        "response": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 40\r\nDate: Mon, 30 Nov 2026 13:17:14 GMT\r\nConnection: close\r\n\r\nUPSTREAM|POST /echo?x=1 HTTP/1.1|data123",
+        "response2": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 27\r\nDate: Mon, 30 Nov 2026 13:17:14 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /two HTTP/1.1|",
+        "denied_connect": "HTTP/1.1 403 host is not on the allow list\r\nContent-Type: text/plain\r\nX-Proxy-Error: blocked-by-allowlist\r\n\r\n",
+        "upstream_log_tail": [
+          "{\"alpn\": null, \"head\": \"GET /combined HTTP/1.1\\r\\nhost: localhost:59613\\r\\nuser-agent: curl/8.7.1\\r\\naccept: */*\\r\\nConnection: keep-alive\", \"body\": \"\"}",
+          "{\"alpn\": \"http/1.1\", \"head\": \"GET /combined HTTP/1.1\\r\\nhost: localhost:59613\\r\\nuser-agent: curl/8.7.1\\r\\naccept: */*\\r\\nConnection: close\", \"body\": \"\"}"
+        ]
+      },
+      "excluded-ts": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=verify upstream CA, O=verify",
+          "san": "DNS:localhost, IP Address:127.0.0.1",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Dec 20 12:41:34 2026 GMT"
+            ]
+          ],
+          "sha256": "2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881"
+        },
+        "leaf_is_upstream": true,
+        "leaf_fingerprint_sha256": "2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881",
+        "response": "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 32\r\nConnection: close\r\n\r\nUPSTREAM|GET /excluded HTTP/1.1|"
+      },
+      "custom-ts": {
+        "cert_mode": "0o644",
+        "key_mode": "0o600",
+        "ca_dir_contents": [
+          "trust-bundle.crt"
+        ],
+        "bundle_first_is_custom": true,
+        "bundle_has_private": false,
+        "bundle_certs": 123,
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=verify custom CA, O=verify-custom",
+          "san": "DNS:localhost",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Dec 30 13:17:14 2026 GMT"
+            ]
+          ],
+          "sha256": "4F7E2C9E450499E14D928132C08CCCB4886DD2A7540D81DFC7114015075B7CCD"
+        },
+        "leaf_issuer_ok": true,
+        "response": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 30\r\nDate: Mon, 30 Nov 2026 13:17:14 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /custom HTTP/1.1|"
+      },
+      "untrusted-ts": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "leaf_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "response": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:14 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n"
+      },
+      "extra-only-upstream-ts": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "leaf_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "response": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:14 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n"
+      },
+      "terminated-rust": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+          "san": "DNS:localhost",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Mar  8 13:17:15 2027 GMT"
+            ]
+          ],
+          "sha256": "00CD3B98825C1E75F9035242AD681DE411B77499B619DA9E9CA8760B1F4E90F7"
+        },
+        "leaf_sha256": "00CD3B98825C1E75F9035242AD681DE411B77499B619DA9E9CA8760B1F4E90F7",
+        "leaf_verify_ca": "/tmp/srt-verify-phase4a/leaf-e2e-rust.pem: OK",
+        "response": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 40\r\nDate: Mon, 30 Nov 2026 13:17:15 GMT\r\nConnection: close\r\n\r\nUPSTREAM|POST /echo?x=1 HTTP/1.1|data123",
+        "response2": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 27\r\nDate: Mon, 30 Nov 2026 13:17:15 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /two HTTP/1.1|",
+        "denied_connect": "HTTP/1.1 403 host is not on the allow list\r\nContent-Type: text/plain\r\nX-Proxy-Error: blocked-by-allowlist\r\n\r\n",
+        "upstream_log_tail": [
+          "{\"alpn\": null, \"head\": \"GET /combined HTTP/1.1\\r\\nhost: localhost:59613\\r\\nuser-agent: curl/8.7.1\\r\\naccept: */*\\r\\nConnection: keep-alive\", \"body\": \"\"}",
+          "{\"alpn\": \"http/1.1\", \"head\": \"GET /combined HTTP/1.1\\r\\nhost: localhost:59613\\r\\nuser-agent: curl/8.7.1\\r\\naccept: */*\\r\\nConnection: close\", \"body\": \"\"}"
+        ]
+      },
+      "excluded-rust": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=verify upstream CA, O=verify",
+          "san": "DNS:localhost, IP Address:127.0.0.1",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Dec 20 12:41:34 2026 GMT"
+            ]
+          ],
+          "sha256": "2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881"
+        },
+        "leaf_is_upstream": true,
+        "leaf_fingerprint_sha256": "2FFC731F19454F039EFB64D726D45D20BD396F0A9E50EFDA94D234BC3ED56881",
+        "response": "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 32\r\nConnection: close\r\n\r\nUPSTREAM|GET /excluded HTTP/1.1|"
+      },
+      "custom-rust": {
+        "cert_mode": "0o644",
+        "key_mode": "0o600",
+        "ca_dir_contents": [
+          "trust-bundle.crt"
+        ],
+        "bundle_first_is_custom": true,
+        "bundle_has_private": false,
+        "bundle_certs": 155,
+        "alpn": "http/1.1",
+        "leaf": {
+          "subject": "CN=localhost",
+          "issuer": "CN=verify custom CA, O=verify-custom",
+          "san": "DNS:localhost",
+          "eku": "TLS Web Server Authentication",
+          "ku": "Digital Signature, Key Encipherment",
+          "bc": "CA:FALSE",
+          "dates": [
+            [
+              "Not After",
+              "Dec 30 13:17:15 2026 GMT"
+            ]
+          ],
+          "sha256": "E0FDC60E7AACB16CFC5E34D8488130A3BD71D9A9DC35D95EF344AB21F7E72BAC"
+        },
+        "leaf_issuer_ok": true,
+        "response": "HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 30\r\nDate: Mon, 30 Nov 2026 13:17:15 GMT\r\nConnection: close\r\n\r\nUPSTREAM|GET /custom HTTP/1.1|"
+      },
+      "untrusted-rust": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "leaf_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "response": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:15 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n"
+      },
+      "extra-only-upstream-rust": {
+        "connect_head": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "leaf_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "response": "HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nDate: Mon, 30 Nov 2026 13:17:15 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nb\r\nBad Gateway\r\n0\r\n\r\n"
+      }
+    },
+    "limits": {
+      "limits-ts": {
+        "first": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "second": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\n|BODY:too many TLS-terminated tunnels at once",
+        "second_raw": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\ntoo many TLS-terminated tunnels at once",
+        "first_state": "EOF",
+        "third_after_close": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "non_tls_second": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\ntoo many TLS-terminated tunnels at once"
+      },
+      "timeout-ts": {
+        "elapsed_ms": 201,
+        "recv": "b''",
+        "after_timeout": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "partial_elapsed_ms": 201,
+        "partial_recv": "b''"
+      },
+      "excluded_slot-ts": {
+        "excluded_connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "terminated_connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "terminated_second": "HTTP/1.1 200 Connection Established\r\n\r\n"
+      },
+      "crl-ts": {
+        "origin_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "origin_len": 447,
+        "origin_openssl": "",
+        "origin_parse_ok": true,
+        "origin_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "origin_revoked": true,
+        "origin_verify": [
+          0,
+          "verify OK"
+        ],
+        "origin-query_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "origin-query_len": 447,
+        "origin-query_openssl": "",
+        "origin-query_parse_ok": true,
+        "origin-query_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "origin-query_revoked": true,
+        "origin-query_verify": [
+          0,
+          "verify OK"
+        ],
+        "absolute_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "absolute_len": 447,
+        "absolute_openssl": "",
+        "absolute_parse_ok": true,
+        "absolute_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "absolute_revoked": true,
+        "absolute_verify": [
+          0,
+          "verify OK"
+        ],
+        "bogus_auth_status": "HTTP/1.1 200 OK",
+        "post_status": "HTTP/1.1 407 Proxy Authentication Required"
+      },
+      "limits-rust": {
+        "first": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "second": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\n|BODY:too many TLS-terminated tunnels at once",
+        "second_raw": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\ntoo many TLS-terminated tunnels at once",
+        "first_state": "EOF",
+        "third_after_close": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "non_tls_second": "HTTP/1.1 503 Service Unavailable\r\nContent-Type: text/plain\r\nX-Proxy-Error: too-many-tunnels\r\nConnection: close\r\n\r\ntoo many TLS-terminated tunnels at once"
+      },
+      "timeout-rust": {
+        "elapsed_ms": 203,
+        "recv": "b''",
+        "after_timeout": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "partial_elapsed_ms": 203,
+        "partial_recv": "b''"
+      },
+      "excluded_slot-rust": {
+        "excluded_connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "terminated_connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "terminated_second": "HTTP/1.1 200 Connection Established\r\n\r\n"
+      },
+      "crl-rust": {
+        "origin_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "origin_len": 447,
+        "origin_openssl": "",
+        "origin_parse_ok": true,
+        "origin_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "origin_revoked": true,
+        "origin_verify": [
+          0,
+          "verify OK"
+        ],
+        "origin-query_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "origin-query_len": 447,
+        "origin-query_openssl": "",
+        "origin-query_parse_ok": true,
+        "origin-query_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "origin-query_revoked": true,
+        "origin-query_verify": [
+          0,
+          "verify OK"
+        ],
+        "absolute_head": "HTTP/1.1 200 OK\r\nContent-Type: application/pkix-crl\r\nContent-Length: 447\r\nDate: <DATE>\nConnection: close",
+        "absolute_len": 447,
+        "absolute_openssl": "",
+        "absolute_parse_ok": true,
+        "absolute_issuer": "CN=sandbox-runtime ephemeral CA, O=sandbox-runtime",
+        "absolute_revoked": true,
+        "absolute_verify": [
+          0,
+          "verify OK"
+        ],
+        "bogus_auth_status": "HTTP/1.1 200 OK",
+        "post_status": "HTTP/1.1 407 Proxy Authentication Required"
+      }
+    },
+    "sandbox": {
+      "default-ts": {
+        "code": 0,
+        "stdout": "BUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=0\nCUSTOM_CERT=0\nCUSTOM_KEY=0\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 254
+      },
+      "default-rust": {
+        "code": 0,
+        "stdout": "BUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=0\nCUSTOM_KEY=0\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 187
+      },
+      "denytmp-ts": {
+        "code": 0,
+        "stdout": "BUNDLE=1\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=000\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 216
+      },
+      "denytmp-rust": {
+        "code": 0,
+        "stdout": "BUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 250
+      },
+      "customdeny-ts": {
+        "code": 0,
+        "stdout": "BUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=0\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 225
+      },
+      "customdeny-rust": {
+        "code": 0,
+        "stdout": "BUNDLE=0\nDERIVED_KEY=1\nGLOB_KEY=1\nCUSTOM_CERT=1\nCUSTOM_KEY=1\nCURL=200\nCRL_ORIGIN=200\nCRL_ABS=200\nCRL_PARSE=1\nDENIED=000\n",
+        "stderr": "",
+        "ms": 135
+      },
+      "excluded-ts": {
+        "code": 0,
+        "stdout": "CURL=200\nISS=1\n",
+        "stderr": "",
+        "ms": 153
+      },
+      "excluded-rust": {
+        "code": 0,
+        "stdout": "CURL=200\nISS=1\n",
+        "stderr": "",
+        "ms": 117
+      }
+    },
+    "lifecycle": {
+      "before": [],
+      "ts": {
+        "runs": [
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=CD:4C:5A:A0:28:B0:6D:58:2F:5B:5C:39:4F:EC:24:95:97:F8:DB:94",
+            "stderr": "",
+            "dirs_after": []
+          },
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=25:AA:B1:B7:D4:95:BA:A0:08:11:11:45:16:AE:AC:6A:EF:D7:7E:CE",
+            "stderr": "",
+            "dirs_after": []
+          },
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=96:A3:9D:7B:A1:43:E8:2C:9F:13:DC:E6:26:2D:0E:46:8D:6C:18:37",
+            "stderr": "",
+            "dirs_after": []
+          }
+        ],
+        "unique_fp": 3,
+        "dirs_after_all": []
+      },
+      "rust": {
+        "runs": [
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=84:EE:0F:94:8E:FB:7C:D1:F7:7E:DF:13:12:57:BB:38:99:85:3A:18",
+            "stderr": "",
+            "dirs_after": []
+          },
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=FC:2E:88:38:F9:EA:1F:FE:4B:15:9F:8D:E1:BC:E6:CB:15:4E:C2:DE",
+            "stderr": "",
+            "dirs_after": []
+          },
+          {
+            "code": 0,
+            "stdout": "sha1 Fingerprint=FE:23:EB:25:B9:D8:89:48:81:41:98:B1:B5:63:9F:66:AB:19:51:9A",
+            "stderr": "",
+            "dirs_after": []
+          }
+        ],
+        "unique_fp": 3,
+        "dirs_after_all": []
+      },
+      "sigterm-ts": {
+        "code": 0,
+        "ca_dir_exists": false,
+        "port_connect": 61,
+        "sleepers": "",
+        "dirs": []
+      },
+      "sigterm-rust": {
+        "code": 0,
+        "ca_dir_exists": false,
+        "port_connect": 61,
+        "sleepers": "",
+        "dirs": []
+      },
+      "spawnfail-ts": {
+        "code": 127,
+        "stdout": "",
+        "stderr": "/bin/bash: /definitely/not/a/binary: No such file or directory\n",
+        "dirs": []
+      },
+      "spawnfail-rust": {
+        "code": 127,
+        "stdout": "",
+        "stderr": "/bin/bash: /definitely/not/a/binary: No such file or directory\n",
+        "dirs": []
+      },
+      "after": []
+    }
+  }
+}

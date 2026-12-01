@@ -1,0 +1,51 @@
+[SAME] 01 hello rs=0 ts=0
+[SAME] 02 exit code rs=23 ts=23
+[SAME] 03 allowWrite existing file rs=0 ts=0
+[SAME] 04 allowWrite create file rs=0 ts=0
+[SAME] 05 allowWrite outside denied rs=1 ts=1
+[SAME] 06 denyWrite file rs=1 ts=1
+[SAME] 07 denyWrite file read semantics rs=0 ts=0
+[SAME] 08 denyWrite dir rs=1 ts=1
+[SAME] 09 denyRead file rs=0 ts=0
+[SAME] 10 denyRead dir hidden rs=0 ts=0
+[SAME] 11 denyRead allowRead carveout rs=0 ts=0
+[SAME] 12 denyRead exact allowRead rs=0 ts=0
+[DIFF] 13 denyRead root reopen rs=0 ts=1 stderr-diff
+[SAME] 14 mandatory git hooks rs=1 ts=1
+[SAME] 15 mandatory git config rs=1 ts=1
+[SAME] 16 allowGitConfig rs=0 ts=0
+[SAME] 17 mandatory bashrc rs=1 ts=1
+[SAME] 18 mandatory mcp rs=1 ts=1
+[SAME] 19 mandatory vscode rs=1 ts=1
+[SAME] 20 mandatory commands rs=1 ts=1
+[SAME] 21 mandatory agents rs=1 ts=1
+[SAME] 22 mandatory nested git config default depth rs=0 ts=0
+[SAME] 23 mandatory nested git config depth1 rs=0 ts=0
+[SAME] 24 mandatory nested git config depth5 rs=1 ts=1
+[SAME] 25 symlink write escape rs=1 ts=1
+[SAME] 26 symlink relative write escape rs=1 ts=1
+[SAME] 27 allowWrite symlink dropped rs=1 ts=1
+[SAME] 28 denyRead via symlink rs=1 ts=1
+[SAME] 29 denyRead via absolute symlink rs=1 ts=1
+[SAME] 30 denyRead via relative symlink rs=1 ts=1
+[DIFF] 31 DIFF1 writable symlink deny launch-time rs=1 ts=1 stderr-diff
+[DIFF] 32 DIFF2 denyRead vs same allowWrite rs=0 ts=1
+[SAME] 33 denyRead symlink name under allowWrite rs=1 ts=1 stderr-diff
+[SAME] 34 allowRead carveout readonly rs=1 ts=1
+[SAME] 35 literal glob dir rs=0 ts=0
+[SAME] 36 spelled glob dir rs=0 ts=0
+[DIFF] 37 denyRead glob fail-closed rs=1 ts=1 stderr-diff
+[DIFF] 38 denyWrite glob fail-closed rs=1 ts=0 stderr-diff
+[SAME] 39 default dev paths rs=0 ts=0
+[SAME] 40 fs disabled rs=0 ts=0
+[SAME] 41 missing allow dropped rs=1 ts=1
+[SAME] 42 missing deny stub rs=1 ts=1 stderr-diff
+[SAME] 43 missing deny ancestor stub rs=1 ts=1
+[SAME] 44 ancestor pinned rs=1 ts=1
+[SAME] 45 root writable deny rs=1 ts=1
+[SAME] 46 root writable ancestor pinned rs=1 ts=1
+[SAME] 47 default convenience allowed rs=0 ts=0
+[SAME] 48 convenience deny removed rs=0 ts=0
+[SAME] 49 bind read-only carveout rs=1 ts=1
+[SAME] 50 stdio passthrough rs=0 ts=0
+WROTE /verify/results-fs.json cases 50 same 45 stderr_same 44

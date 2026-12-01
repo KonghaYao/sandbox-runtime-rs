@@ -1,0 +1,253 @@
+[
+  {
+    "argv": [
+      "proxy",
+      "-s",
+      "/x"
+    ],
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "-c",
+      "echo",
+      "hi"
+    ],
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "-"
+    ],
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    }
+  },
+  {
+    "argv": [
+      "--",
+      "proxy"
+    ],
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    }
+  },
+  {
+    "argv": [
+      "--",
+      "proxy",
+      "--version"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "srt-proxy 0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "-x",
+      "--",
+      "--help"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "-x",
+      "--",
+      "-h"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "windows-install",
+      "--version"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "windows-install",
+      "-h"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "Usage: srt windows-install [options]\n\nWindows: provision the `srt-sandbox` user account + install WFP filters (one\nUAC prompt), then make your user profile readable to sandboxed commands, except\nfor credential stores (no elevation; minutes on a large profile the first\ntime). No logout needed. Run it again after upgrading sandbox-runtime when a\ncommand asks for it, or to bring the profile read grant up to date: it upgrades\nthe existing install in place.\n\nOptions:\n  --sublayer-guid <guid>      WFP sublayer GUID\n  --proxy-port-range <lo-hi>  loopback PERMIT port range (e.g. 60080-60089)\n  --allow-loopback            let sandboxed commands connect to any localhost\n                              port (default: off); must match\n                              network.allowLocalBinding\n  --sandbox-user <name>       name for the sandbox user account (default:\n                              srt-sandbox)\n  --force                     replace an existing install with different config\n  --profile-exclude <path>    a path inside your profile to keep unreadable in\n                              addition to the built-in exclusions (repeatable)\n                              (default: [])\n  --profile-include <path>    a directory inside your profile to make readable\n                              in addition to the built-in list of per-user tool\n                              directories (repeatable) (default: [])\n  --skip-profile-grant        install the account and the filters only;\n                              sandboxed commands then read nothing in your\n                              profile (use this on a computer other people have\n                              accounts on)\n  -h, --help                  display help for command\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "windows-install",
+      "--control-fd",
+      "2"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    }
+  },
+  {
+    "argv": [
+      "windows-uninstall",
+      "--version"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "windows-uninstall",
+      "-h"
+    ],
+    "ts": {
+      "code": 0,
+      "stdout": "Usage: srt windows-uninstall [options]\n\nWindows: remove WFP filters + the `srt-sandbox` account (one UAC prompt).\n\nOptions:\n  --sublayer-guid <guid>  WFP sublayer GUID\n  -h, --help              display help for command\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "windows-uninstall",
+      "--control-fd",
+      "2"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    }
+  },
+  {
+    "argv": [
+      "windows-install",
+      "-x"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: unknown option '-x'\n"
+    }
+  },
+  {
+    "argv": [
+      "windows-install",
+      "--sublayer-guid"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--sublayer-guid <guid>' argument missing\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "2147483648"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 2147483648 is not usable: The value of \"fd\" is out of range. It must be >= 0 && <= 2147483647. Received 2147483648. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "4294967296"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 4294967296 is not usable: The value of \"fd\" is out of range. It must be >= 0 && <= 2147483647. Received 4294967296. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "999999999999999999999999"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 1e+24 is not usable: The value of \"fd\" is out of range. It must be >= 0 && <= 2147483647. Received 1e+24. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "1000000000000000000000"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 1e+21 is not usable: The value of \"fd\" is out of range. It must be >= 0 && <= 2147483647. Received 1e+21. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "0002147483647"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 2147483647 is not usable: EBADF: bad file descriptor, read. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd Infinity is not usable: The value of \"fd\" is out of range. It must be an integer. Received Infinity. Refusing to run the command without the control channel it asks for.\n"
+    }
+  }
+]

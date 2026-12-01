@@ -1,0 +1,362 @@
+[
+  {
+    "argv": [
+      "proxy",
+      "--version"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "-V"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "-VV"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "--help",
+      "--version"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "-h",
+      "-V"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "--help",
+      "foo",
+      "--version"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "-h",
+      "--",
+      "--version"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "--help",
+      "proxy"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end \u2014 see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "--",
+      "--version"
+    ],
+    "ts": {
+      "exit": 0,
+      "stdout": "srt-proxy 0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "exit": 0,
+      "stdout": "srt-proxy 0.0.83\n",
+      "stderr": ""
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "0"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "1"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    }
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "2"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "--listn"
+    ],
+    "ts": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--listn'\n(Did you mean --listen?)\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--listn'\n(Did you mean --listen?)\n"
+    }
+  },
+  {
+    "argv": [
+      "proxy",
+      "--lisetn"
+    ],
+    "ts": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--lisetn'\n(Did you mean --listen?)\n"
+    },
+    "rust": {
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: unknown option '--lisetn'\n(Did you mean --listen?)\n"
+    }
+  },
+  {
+    "HOME": null,
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /Users/konghayao/.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /Users/konghayao/.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "HOME": "",
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /Users/konghayao/.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /Users/konghayao/.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "HOME": "/",
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at /.srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "HOME": ".",
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at .srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[SandboxDebug] No config found at .srt-settings.json, using default config\nError: --control-fd 20 is not usable: EBADF: bad file descriptor, readv. Refusing to run the command without the control channel it asks for.\n"
+    }
+  },
+  {
+    "domain": "allowedDomains",
+    "argv": [
+      "-s",
+      "$FIXTURE/settings.json"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    }
+  },
+  {
+    "domain": "deniedDomains",
+    "argv": [
+      "-s",
+      "$FIXTURE/settings.json"
+    ],
+    "ts": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    },
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+    }
+  },
+  {
+    "name": "fail-closed",
+    "argv": [
+      "-s",
+      "$FIXTURE/settings.json",
+      "-c",
+      "echo CHILD; touch '$FIXTURE/child-marker'"
+    ],
+    "rust": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Error: sandbox execution is not available in this build\n"
+    },
+    "markerExists": false
+  }
+]

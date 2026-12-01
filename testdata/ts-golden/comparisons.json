@@ -1,0 +1,350 @@
+[
+  {
+    "argv": [
+      "--version"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-V"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "echo",
+      "--version"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-c"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-c <command>' argument missing\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-s"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--settings"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '-s, --settings <path>' argument missing\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--control-fd"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument missing\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument missing\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "2"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "3e0"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3e0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '3e0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--control-fd",
+      "0x10"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0x10' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "error: option '--control-fd <fd>' argument '0x10' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "--settings",
+      "/nonexistent",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: /nonexistent does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: /nonexistent does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "{}",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "{\"network\":{}}",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "directory",
+    "ts": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "rust": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "proxy"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "rust": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "proxy",
+      "--listen"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen <host:port>' argument missing\n"
+    },
+    "rust": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "error: option '--listen <host:port>' argument missing\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "proxy",
+      "--decider-fd",
+      "3",
+      "--listen",
+      "0.0.0.0:80"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \"0.0.0.0:80\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "rust": {
+      "code": 2,
+      "stdout": "",
+      "stderr": "srt proxy: --listen \"0.0.0.0:80\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+    },
+    "equal": true
+  },
+  {
+    "argv": [
+      "proxy",
+      "--version"
+    ],
+    "fixture": "missing",
+    "ts": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "rust": {
+      "code": 0,
+      "stdout": "0.0.83\n",
+      "stderr": ""
+    },
+    "equal": true
+  }
+]

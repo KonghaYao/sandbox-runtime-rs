@@ -1,0 +1,35 @@
+--- toolchain ---
+info: syncing channel updates for 1.98.1-aarch64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: downloading 2 components
+rustc 1.98.1 (48a229cea 2026-09-01)
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+--- build ---
+   Compiling syn v3.0.10
+   Compiling clap_builder v4.6.10
+   Compiling bitflags v2.13.2
+   Compiling fallible-iterator v0.3.0
+   Compiling url v2.4.1
+   Compiling libsqlite3-sys v0.30.1
+   Compiling regress v0.10.5
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling serde_derive v1.0.229
+   Compiling clap_derive v4.6.9
+   Compiling hashbrown v0.14.5
+   Compiling windows-core v0.62.2
+   Compiling hashlink v0.9.1
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling windows-future v0.3.2
+   Compiling windows v0.62.2
+   Compiling clap v4.6.10
+   Compiling srt-core v0.0.83 (/work/crates/srt-core)
+   Compiling srt-platform v0.0.83 (/work/crates/srt-platform)
+   Compiling rusqlite v0.32.1
+   Compiling srt-win v0.0.1 (/work/vendor/srt-win-src)
+   Compiling srt v0.0.83 (/work/crates/srt)
+    Finished `release` profile [optimized] target(s) in 33.40s
+BUILD_PIPE_EXIT=0
+-rwxr-xr-x 2 root root 9825469 Nov 30 20:20 target/x86_64-pc-windows-gnu/release/srt.exe
+target/x86_64-pc-windows-gnu/release/srt.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows, 10 sections

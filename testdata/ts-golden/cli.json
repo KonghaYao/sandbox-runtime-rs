@@ -1,0 +1,1579 @@
+[
+  {
+    "name": "missing: --version",
+    "argv": [
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -V",
+    "argv": [
+      "-V"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --help",
+    "argv": [
+      "--help"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end — see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -h",
+    "argv": [
+      "-h"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end — see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: echo --version",
+    "argv": [
+      "echo",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -dV",
+    "argv": [
+      "-dV"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -Vd",
+    "argv": [
+      "-Vd"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --unknown --version",
+    "argv": [
+      "--unknown",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -s $SETTINGS -- --version -c",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--",
+      "--version",
+      "-c"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -c",
+    "argv": [
+      "-c"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-c <command>' argument missing\n"
+  },
+  {
+    "name": "missing: -s",
+    "argv": [
+      "-s"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-s, --settings <path>' argument missing\n"
+  },
+  {
+    "name": "missing: --settings",
+    "argv": [
+      "--settings"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-s, --settings <path>' argument missing\n"
+  },
+  {
+    "name": "missing: --control-fd",
+    "argv": [
+      "--control-fd"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument missing\n"
+  },
+  {
+    "name": "missing: -c echo hi --settings",
+    "argv": [
+      "-c",
+      "echo hi",
+      "--settings"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-s, --settings <path>' argument missing\n"
+  },
+  {
+    "name": "missing: echo -c",
+    "argv": [
+      "echo",
+      "-c"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-c <command>' argument missing\n"
+  },
+  {
+    "name": "missing: -dc",
+    "argv": [
+      "-dc"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-c <command>' argument missing\n"
+  },
+  {
+    "name": "missing: --control-fd=2",
+    "argv": [
+      "--control-fd=2"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd -1",
+    "argv": [
+      "--control-fd",
+      "-1"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '-1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd 3e0",
+    "argv": [
+      "--control-fd",
+      "3e0"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '3e0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd  3 ",
+    "argv": [
+      "--control-fd",
+      " 3 "
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument ' 3 ' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd 0x10",
+    "argv": [
+      "--control-fd",
+      "0x10"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '0x10' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd ",
+    "argv": [
+      "--control-fd",
+      ""
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd NaN",
+    "argv": [
+      "--control-fd",
+      "NaN"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument 'NaN' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd 2 --version",
+    "argv": [
+      "--control-fd",
+      "2",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --settings --version",
+    "argv": [
+      "--settings",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: --version does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: proxy --version",
+    "argv": [
+      "proxy",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy --help --version",
+    "argv": [
+      "proxy",
+      "--help",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy --ca-fd --version",
+    "argv": [
+      "proxy",
+      "--ca-fd",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy -- --version",
+    "argv": [
+      "proxy",
+      "--",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "srt-proxy 0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy --garbage --version",
+    "argv": [
+      "proxy",
+      "--garbage",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy --ca-fd 999999 --version",
+    "argv": [
+      "proxy",
+      "--ca-fd",
+      "999999",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy",
+    "argv": [
+      "proxy"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+  },
+  {
+    "name": "missing: proxy --listen",
+    "argv": [
+      "proxy",
+      "--listen"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: option '--listen <host:port>' argument missing\n"
+  },
+  {
+    "name": "missing: proxy --decider-fd",
+    "argv": [
+      "proxy",
+      "--decider-fd"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: option '--decider-fd <fd>' argument missing\n"
+  },
+  {
+    "name": "missing: proxy --unknown",
+    "argv": [
+      "proxy",
+      "--unknown"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '--unknown'\n"
+  },
+  {
+    "name": "missing: proxy oops",
+    "argv": [
+      "proxy",
+      "oops"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+  },
+  {
+    "name": "missing: proxy --decider-fd 3",
+    "argv": [
+      "proxy",
+      "--decider-fd",
+      "3"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: --listen-fd (or --listen for development) is required\n"
+  },
+  {
+    "name": "missing: proxy --decider-fd 3 --listen bad",
+    "argv": [
+      "proxy",
+      "--decider-fd",
+      "3",
+      "--listen",
+      "bad"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"bad\")\n"
+  },
+  {
+    "name": "missing: proxy --decider-fd 3 --listen host:65536",
+    "argv": [
+      "proxy",
+      "--decider-fd",
+      "3",
+      "--listen",
+      "host:65536"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: --listen needs <host:port> with a port from 0 to 65535 (got \"host:65536\")\n"
+  },
+  {
+    "name": "missing: proxy --decider-fd 3 --listen 0.0.0.0:80",
+    "argv": [
+      "proxy",
+      "--decider-fd",
+      "3",
+      "--listen",
+      "0.0.0.0:80"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: --listen \"0.0.0.0:80\" is not a loopback address (127.0.0.0/8, [::1] or localhost); pass --listen-any-interface to bind it anyway\n"
+  },
+  {
+    "name": "missing: proxy --decider-in 3",
+    "argv": [
+      "proxy",
+      "--decider-in",
+      "3"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "srt proxy: a decider is required (--decider-fd, or --decider-in and --decider-out)\n"
+  },
+  {
+    "name": "missing: proxy --help",
+    "argv": [
+      "proxy",
+      "--help"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "Usage: srt-proxy [options]\n\nRun only the HTTP proxy, deciding every request through an external decider on\ninherited fds.\n\nOptions:\n  --listen-fd <fd>                   accept connections on this inherited\n                                     listening socket\n  --listen <host:port>               listen on this loopback address instead\n                                     (development); a non-loopback address\n                                     needs --listen-any-interface\n  --listen-any-interface             let --listen bind a non-loopback address:\n                                     the listener is unauthenticated and\n                                     reachable from other hosts\n  --decider-fd <fd>                  bidirectional decider stream (a socket)\n  --decider-in <fd>                  decider -> proxy stream (with\n                                     --decider-out)\n  --decider-out <fd>                 proxy -> decider stream (with\n                                     --decider-in)\n  --lifeline-fd <fd>                 shut down when this stream ends\n  --ca-fd <fd>                       read the TLS-termination CA (key and\n                                     certificate PEM) from this fd\n  --strip-response-header <name...>  response headers never passed back\n  --plaintext-header-set             let allow verdicts set headers on\n                                     plain-HTTP requests (cleartext)\n  -d, --debug                        enable debug logging\n  --version                          print \"srt-proxy <version>\" and exit;\n                                     every other option is ignored\n  -h, --help                         display help for command\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "empty: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "empty",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "empty: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "empty",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "empty: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "empty",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "empty: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "empty",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "whitespace: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "whitespace",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "whitespace: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "whitespace",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "whitespace: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "whitespace",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "whitespace: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "whitespace",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "invalid: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "invalid",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n",
+    "normalization": "json-syntax-message",
+    "rawStderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Expected '}'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "invalid: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "invalid",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n",
+    "normalization": "json-syntax-message",
+    "rawStderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Expected '}'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "invalid: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "invalid",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n",
+    "normalization": "json-syntax-message",
+    "rawStderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Expected '}'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "invalid: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "invalid",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is not valid JSON: <JSON syntax error>\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n",
+    "normalization": "json-syntax-message",
+    "rawStderr": "Error: $SETTINGS is not valid JSON: JSON Parse error: Expected '}'\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "schema: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "schema",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "schema: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "schema",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "schema: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "schema",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "schema: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "schema",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "network: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "network",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "network: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "network",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "network: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "network",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "network: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "network",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network.allowedDomains: Required; network.deniedDomains: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "root: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "root",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "root: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "root",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "root: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "root",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "root: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "root",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — (root): Expected object, received null\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "directory: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "directory",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "directory: -s $SETTINGS echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "hi"
+    ],
+    "fixture": "directory",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "directory: echo --settings=$SETTINGS --unknown -- -d",
+    "argv": [
+      "echo",
+      "--settings=$SETTINGS",
+      "--unknown",
+      "--",
+      "-d"
+    ],
+    "fixture": "directory",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "directory: -d --settings $SETTINGS -c echo hi",
+    "argv": [
+      "-d",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "directory",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS could not be read (EISDIR).\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS",
+    "argv": [
+      "-s",
+      "$SETTINGS"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -d",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-d"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -c ",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-c",
+      ""
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --settings=",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--settings="
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: No command specified. Use -c <command> or provide command arguments.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --settings $SETTINGS -- --version",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--settings",
+      "$SETTINGS",
+      "--",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --unknown proxy --version",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--unknown",
+      "proxy",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -s $SETTINGS --version=foo",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--version=foo"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -hV",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-hV"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -dV",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-dV"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -s $SETTINGS -sé",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-sé"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: é does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -💩",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-💩"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS echo -dcfoo",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "-dcfoo"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --unknown=x -s$SETTINGS x",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--unknown=x",
+      "-s$SETTINGS",
+      "x"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --control-fd=0003 -s $SETTINGS",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--control-fd=0003",
+      "-s",
+      "$SETTINGS"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -s$SETTINGS --control-fd 3",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-s$SETTINGS",
+      "--control-fd",
+      "3"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --debug=true -s $SETTINGS",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--debug=true",
+      "-s",
+      "$SETTINGS"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --settings $SETTINGS -c --version",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS echo --unknown -d",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "echo",
+      "--unknown",
+      "-d"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -c echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS -- -c echo hi",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not exist.\nRefusing to run with the built-in defaults, which would drop the rules --settings asked for.\n"
+  },
+  {
+    "name": "missing: -s $SETTINGS --settings= --version",
+    "argv": [
+      "-s",
+      "$SETTINGS",
+      "--settings=",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "schema: --settings $SETTINGS -c echo hi",
+    "argv": [
+      "--settings",
+      "$SETTINGS",
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "schema",
+    "env": {
+      "DEBUG": "1"
+    },
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "missing: -c",
+    "argv": [
+      "-c"
+    ],
+    "fixture": "missing",
+    "env": {
+      "SRT_DEBUG": "true"
+    },
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-c <command>' argument missing\n"
+  },
+  {
+    "name": "missing: --version -s",
+    "argv": [
+      "--version",
+      "-s"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --version --control-fd 2",
+    "argv": [
+      "--version",
+      "--control-fd",
+      "2"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy -- -V",
+    "argv": [
+      "proxy",
+      "--",
+      "-V"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '-V'\n"
+  },
+  {
+    "name": "missing: --help --version",
+    "argv": [
+      "--help",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -h -V",
+    "argv": [
+      "-h",
+      "-V"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --help foo --version",
+    "argv": [
+      "--help",
+      "foo",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: -h -- --version",
+    "argv": [
+      "-h",
+      "--",
+      "--version"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end — see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --help proxy",
+    "argv": [
+      "--help",
+      "proxy"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "Usage: srt [options] [command] [command...]\n\nRun commands in a sandbox with network and filesystem restrictions\n\nArguments:\n  command                      command to run in the sandbox\n\nOptions:\n  -V, --version                output the version number\n  -d, --debug                  enable debug logging\n  -s, --settings <path>        path to config file (default:\n                               ~/.srt-settings.json)\n  -c <command>                 run command string directly (like sh -c), no\n                               escaping applied\n  --control-fd <fd>            read config updates from an inherited file\n                               descriptor >= 3 (JSON lines protocol; give srt a\n                               dedicated read-only end — see the README)\n  -h, --help                   display help for command\n\nCommands:\n  windows-install [options]    Windows: provision the `srt-sandbox` user\n                               account + install WFP filters (one UAC prompt),\n                               then make your user profile readable to\n                               sandboxed commands, except for credential stores\n                               (no elevation; minutes on a large profile the\n                               first time). No logout needed. Run it again\n                               after upgrading sandbox-runtime when a command\n                               asks for it, or to bring the profile read grant\n                               up to date: it upgrades the existing install in\n                               place.\n  windows-uninstall [options]  Windows: remove WFP filters + the `srt-sandbox`\n                               account (one UAC prompt).\n  proxy [args...]              Run only the HTTP proxy, deciding every request\n                               through an external decider on inherited fds.\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: --help -s",
+    "argv": [
+      "--help",
+      "-s"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '-s, --settings <path>' argument missing\n"
+  },
+  {
+    "name": "missing: proxy -V",
+    "argv": [
+      "proxy",
+      "-V"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy -VV",
+    "argv": [
+      "proxy",
+      "-VV"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "missing: proxy --listn",
+    "argv": [
+      "proxy",
+      "--listn"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '--listn'\n(Did you mean --listen?)\n"
+  },
+  {
+    "name": "missing: proxy --lisetn",
+    "argv": [
+      "proxy",
+      "--lisetn"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '--lisetn'\n(Did you mean --listen?)\n"
+  },
+  {
+    "name": "missing: proxy --decider",
+    "argv": [
+      "proxy",
+      "--decider"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '--decider'\n(Did you mean one of --decider-fd, --decider-in?)\n"
+  },
+  {
+    "name": "missing: proxy --hlep",
+    "argv": [
+      "proxy",
+      "--hlep"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 2,
+    "stdout": "",
+    "stderr": "error: unknown option '--hlep'\n(Did you mean --help?)\n"
+  },
+  {
+    "name": "missing: --control-fd 20",
+    "argv": [
+      "--control-fd",
+      "20"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: --control-fd 20 is not usable: EBADF: bad file descriptor, read. Refusing to run the command without the control channel it asks for.\n"
+  },
+  {
+    "name": "missing: --control-fd 0",
+    "argv": [
+      "--control-fd",
+      "0"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '0' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd 1",
+    "argv": [
+      "--control-fd",
+      "1"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '1' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "missing: --control-fd 2",
+    "argv": [
+      "--control-fd",
+      "2"
+    ],
+    "fixture": "missing",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "error: option '--control-fd <fd>' argument '2' is invalid. must be an integer file descriptor >= 3 (0-2 are stdin, stdout and stderr).\n"
+  },
+  {
+    "name": "defaultEmpty: --version",
+    "argv": [
+      "--version"
+    ],
+    "fixture": "defaultEmpty",
+    "env": {},
+    "code": 0,
+    "stdout": "0.0.83\n",
+    "stderr": ""
+  },
+  {
+    "name": "defaultEmpty: -c echo hi",
+    "argv": [
+      "-c",
+      "echo hi"
+    ],
+    "fixture": "defaultEmpty",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS is empty. Delete it, or put a config in it.\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  },
+  {
+    "name": "defaultSchema: echo hi",
+    "argv": [
+      "echo",
+      "hi"
+    ],
+    "fixture": "defaultSchema",
+    "env": {},
+    "code": 1,
+    "stdout": "",
+    "stderr": "Error: $SETTINGS does not hold a valid config — network: Required; filesystem: Required\nRefusing to run with the built-in defaults, which would drop this file's rules (its denyRead, allowRead and credential entries included).\n"
+  }
+]

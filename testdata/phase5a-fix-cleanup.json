@@ -1,0 +1,59 @@
+[
+ {
+  "name": "cleanup normal exit",
+  "ok": true,
+  "detail": {
+   "code": 0,
+   "stdout": "READY\n",
+   "stderr": "seccomp not available - unix socket access not restricted\n",
+   "new_procs": {},
+   "new_tmp": [],
+   "placeholder_exists": false
+  }
+ },
+ {
+  "name": "cleanup SIGTERM",
+  "ok": true,
+  "detail": {
+   "ready": "READY\n",
+   "code": 0,
+   "stdout": "",
+   "stderr": "seccomp not available - unix socket access not restricted\n",
+   "new_procs": {},
+   "new_tmp": []
+  }
+ },
+ {
+  "name": "cleanup SIGINT",
+  "ok": true,
+  "detail": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "seccomp not available - unix socket access not restricted\n",
+   "new_procs": {},
+   "new_tmp": []
+  }
+ },
+ {
+  "name": "cleanup mount-plan refusal",
+  "ok": true,
+  "detail": {
+   "code": 1,
+   "stdout": "",
+   "stderr": "seccomp not available - unix socket access not restricted\nError: Linux deny glob expansion is not implemented in Phase 5a: **/.env\n",
+   "new_procs": {},
+   "new_tmp": []
+  }
+ },
+ {
+  "name": "cleanup bwrap exec failure",
+  "ok": true,
+  "detail": {
+   "code": 42,
+   "stdout": "",
+   "stderr": "seccomp not available - unix socket access not restricted\n",
+   "new_procs": {},
+   "new_tmp": []
+  }
+ }
+]

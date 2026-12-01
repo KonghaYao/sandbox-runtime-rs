@@ -1,0 +1,26 @@
+[
+  {
+    "name": "lone-high-surrogate",
+    "raw": "{\"network\":{\"allowedDomains\":[\"*.example.com:443\"],\"deniedDomains\":[\"x.\\ud800\"]},\"filesystem\":{\"denyRead\":[],\"allowWrite\":[],\"denyWrite\":[]}}",
+    "rustAccepts": false,
+    "tsAccepts": true
+  },
+  {
+    "name": "lone-low-surrogate",
+    "raw": "{\"network\":{\"allowedDomains\":[\"*.example.com:443\"],\"deniedDomains\":[\"x.\\udfff\"]},\"filesystem\":{\"denyRead\":[],\"allowWrite\":[],\"denyWrite\":[]}}",
+    "rustAccepts": false,
+    "tsAccepts": true
+  },
+  {
+    "name": "deep-200",
+    "raw": "{\"network\":{\"allowedDomains\":[\"*.example.com:443\"],\"deniedDomains\":[]},\"filesystem\":{\"denyRead\":[],\"allowWrite\":[],\"denyWrite\":[]},\"extra\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+    "rustAccepts": false,
+    "tsAccepts": true
+  },
+  {
+    "name": "overflow-number",
+    "raw": "{\"network\":{\"allowedDomains\":[\"*.example.com:443\"],\"deniedDomains\":[1e400]},\"filesystem\":{\"denyRead\":[],\"allowWrite\":[],\"denyWrite\":[]}}",
+    "rustAccepts": false,
+    "tsAccepts": false
+  }
+]

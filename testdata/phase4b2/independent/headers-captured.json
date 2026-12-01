@@ -1,0 +1,331 @@
+[
+  {
+    "case": "header/path-8193",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n19\r\nrequest target too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n19\r\nrequest target too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/host-8193",
+    "result": "FAIL",
+    "detail": {
+      "same": true,
+      "fails": [
+        "TS: status 'HTTP/1.1 421 Misdirected Request\\r\\nContent-Type: text/plain\\r\\n'",
+        "TS: missing bad_request",
+        "Rust: status 'HTTP/1.1 421 Misdirected Request\\r\\nContent-Type: text/plain\\r\\n'",
+        "Rust: missing bad_request"
+      ],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/no-host",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n27\r\nHTTP/1.1 request without a Host header\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n27\r\nHTTP/1.1 request without a Host header\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/host-mismatch",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/non-ascii-host",
+    "result": "FAIL",
+    "detail": {
+      "same": false,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nX-Deny-Reason: bad_request\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n17\r\ninvalid request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/189-values-plus-connection",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": "\u0000\u0000\u000b4{\"t\":\"req\",\"id\":1,\"method\":\"GET\",\"host\":\"127.0.0.1\",\"port\":<port>,\"hostHeader\":\"127.0.0.1:<port>\",\"path\":\"/a\",\"headers\":{\"x-h0\":[\"v\"],\"x-h1\":[\"v\"],\"x-h2\":[\"v\"],\"x-h3\":[\"v\"],\"x-h4\":[\"v\"],\"x-h5\":[\"v\"],\"x-h6\":[\"v\"],\"x-h7\":[\"v\"],\"x-h8\":[\"v\"],\"x-h9\":[\"v\"],\"x-h10\":[\"v\"],\"x-h11\":[\"v\"],\"x-h12\":[\"v\"],\"x-h13\":[\"v\"],\"x-h14\":[\"v\"],\"x-h15\":[\"v\"],\"x-h16\":[\"v\"],\"x-h17\":[\"v\"],\"x-h18\":[\"v\"],\"x-h19\":[\"v\"],\"x-h20\":[\"v\"],\"x-h21\":[\"v\"],\"x-h22\":[\"v\"],\"x-h23\":[\"v\"],\"x-h24\":[\"v\"],\"x-h25\":[\"v\"],\"x-h26\":[\"v\"],\"x-h27\":[\"v\"],\"x-h28\":[\"v\"],\"x-h29\":[\"v\"],\"x-h30\":[\"v\"],\"x-h31\":[\"v\"],\"x-h32\":[\"v\"],\"x-h33\":[\"v\"],\"x-h34\":[\"v\"],\"x-h35\":[\"v\"],\"x-h36\":[\"v\"],\"x-h37\":[\"v\"],\"x-h38\":[\"v\"],\"x-h39\":[\"v\"],\"x-h40\":[\"v\"],\"x-h41\":[\"v\"],\"x-h42\":[\"v\"],\"x-h43\":[\"v\"],\"x-h44\":[\"v\"],\"x-h45\":[\"v\"],\"x-h46\":[\"v\"],\"x-h47\":[\"v\"],\"x-h48\":[\"v\"],\"x-h49\":[\"v\"],\"x-h50\":[\"v\"],\"x-h51\":[\"v\"],\"x-h52\":[\"v\"],\"x-h53\":[\"v\"],\"x-h54\":[\"v\"],\"x-h55\":[\"v\"],\"x-h56\":[\"v\"],\"x-h57\":[\"v\"],\"x-h58\":[\"v\"],\"x-h59\":[\"v\"],\"x-h60\":[\"v\"],\"x-h61\":[\"v\"],\"x-h62\":[\"v\"],\"x-h63\":[\"v\"],\"x-h64\":[\"v\"],\"x-h65\":[\"v\"],\"x-h66\":[\"v\"],\"x-h67\":[\"v\"],\"x-h68\":[\"v\"],\"x-h69\":[\"v\"],\"x-h70\":[\"v\"],\"x-h71\":[\"v\"],\"x-h72\":[\"v\"],\"x-h73\":[\"v\"],\"x-h74\":[\"v\"],\"x-h75\":[\"v\"],\"x-h76\":[\"v\"],\"x-h77\":[\"v\"],\"x-h78\":[\"v\"],\"x-h79\":[\"v\"],\"x-h80\":[\"v\"],\"x-h81\":[\"v\"],\"x-h82\":[\"v\"],\"x-h83\":[\"v\"],\"x-h84\":[\"v\"],\"x-h85\":[\"v\"],\"x-h86\":[\"v\"],\"x-h87\":[\"v\"],\"x-h88\":[\"v\"],\"x-h89\":[\"v\"],\"x-h90\":[\"v\"],\"x-h91\":[\"v\"],\"x-h92\":[\"v\"],\"x-h93\":[\"v\"],\"x-h94\":[\"v\"],\"x-h95\":[\"v\"],\"x-h96\":[\"v\"],\"x-h97\":[\"v\"],\"x-h98\":[\"v\"],\"x-h99\":[\"v\"],\"x-h100\":[\"v\"],\"x-h101\":[\"v\"],\"x-h102\":[\"v\"],\"x-h103\":[\"v\"],\"x-h104\":[\"v\"],\"x-h105\":[\"v\"],\"x-h106\":[\"v\"],\"x-h107\":[\"v\"],\"x-h108\":[\"v\"],\"x-h109\":[\"v\"],\"x-h110\":[\"v\"],\"x-h111\":[\"v\"],\"x-h112\":[\"v\"],\"x-h113\":[\"v\"],\"x-h114\":[\"v\"],\"x-h115\":[\"v\"],\"x-h116\":[\"v\"],\"x-h117\":[\"v\"],\"x-h118\":[\"v\"],\"x-h119\":[\"v\"],\"x-h120\":[\"v\"],\"x-h121\":[\"v\"],\"x-h122\":[\"v\"],\"x-h123\":[\"v\"],\"x-h124\":[\"v\"],\"x-h125\":[\"v\"],\"x-h126\":[\"v\"],\"x-h127\":[\"v\"],\"x-h128\":[\"v\"],\"x-h129\":[\"v\"],\"x-h130\":[\"v\"],\"x-h131\":[\"v\"],\"x-h132\":[\"v\"],\"x-h133\":[\"v\"],\"x-h134\":[\"v\"],\"x-h135\":[\"v\"],\"x-h136\":[\"v\"],\"x-h137\":[\"v\"],\"x-h138\":[\"v\"],\"x-h139\":[\"v\"],\"x-h140\":[\"v\"],\"x-h141\":[\"v\"],\"x-h142\":[\"v\"],\"x-h143\":[\"v\"],\"x-h144\":[\"v\"],\"x-h145\":[\"v\"],\"x-h146\":[\"v\"],\"x-h147\":[\"v\"],\"x-h148\":[\"v\"],\"x-h149\":[\"v\"],\"x-h150\":[\"v\"],\"x-h151\":[\"v\"],\"x-h152\":[\"v\"],\"x-h153\":[\"v\"],\"x-h154\":[\"v\"],\"x-h155\":[\"v\"],\"x-h156\":[\"v\"],\"x-h157\":[\"v\"],\"x-h158\":[\"v\"],\"x-h159\":[\"v\"],\"x-h160\":[\"v\"],\"x-h161\":[\"v\"],\"x-h162\":[\"v\"],\"x-h163\":[\"v\"],\"x-h164\":[\"v\"],\"x-h165\":[\"v\"],\"x-h166\":[\"v\"],\"x-h167\":[\"v\"],\"x-h168\":[\"v\"],\"x-h169\":[\"v\"],\"x-h170\":[\"v\"],\"x-h171\":[\"v\"],\"x-h172\":[\"v\"],\"x-h173\":[\"v\"],\"x-h174\":[\"v\"],\"x-h175\":[\"v\"],\"x-h176\":[\"v\"],\"x-h177\":[\"v\"],\"x-h178\":[\"v\"],\"x-h179\":[\"v\"],\"x-h180\":[\"v\"],\"x-h181\":[\"v\"],\"x-h182\":[\"v\"],\"x-h183\":[\"v\"],\"x-h184\":[\"v\"],\"x-h185\":[\"v\"],\"x-h186\":[\"v\"],\"x-h187\":[\"v\"],\"x-h188\":[\"v\"],\"connection\":[\"close\"]}}",
+        "response": "HTTP/1.1 200 OK\r\ncontent-length: 2\r\nx-keep: yes\r\nset-cookie: hidden\r\ndate: <date>\r\nConnection: close\r\n\r\nOK",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 1,
+        "asked": true
+      },
+      "Rust": {
+        "frame": "\u0000\u0000\u000b4{\"t\":\"req\",\"id\":1,\"method\":\"GET\",\"host\":\"127.0.0.1\",\"port\":<port>,\"hostHeader\":\"127.0.0.1:<port>\",\"path\":\"/a\",\"headers\":{\"x-h0\":[\"v\"],\"x-h1\":[\"v\"],\"x-h2\":[\"v\"],\"x-h3\":[\"v\"],\"x-h4\":[\"v\"],\"x-h5\":[\"v\"],\"x-h6\":[\"v\"],\"x-h7\":[\"v\"],\"x-h8\":[\"v\"],\"x-h9\":[\"v\"],\"x-h10\":[\"v\"],\"x-h11\":[\"v\"],\"x-h12\":[\"v\"],\"x-h13\":[\"v\"],\"x-h14\":[\"v\"],\"x-h15\":[\"v\"],\"x-h16\":[\"v\"],\"x-h17\":[\"v\"],\"x-h18\":[\"v\"],\"x-h19\":[\"v\"],\"x-h20\":[\"v\"],\"x-h21\":[\"v\"],\"x-h22\":[\"v\"],\"x-h23\":[\"v\"],\"x-h24\":[\"v\"],\"x-h25\":[\"v\"],\"x-h26\":[\"v\"],\"x-h27\":[\"v\"],\"x-h28\":[\"v\"],\"x-h29\":[\"v\"],\"x-h30\":[\"v\"],\"x-h31\":[\"v\"],\"x-h32\":[\"v\"],\"x-h33\":[\"v\"],\"x-h34\":[\"v\"],\"x-h35\":[\"v\"],\"x-h36\":[\"v\"],\"x-h37\":[\"v\"],\"x-h38\":[\"v\"],\"x-h39\":[\"v\"],\"x-h40\":[\"v\"],\"x-h41\":[\"v\"],\"x-h42\":[\"v\"],\"x-h43\":[\"v\"],\"x-h44\":[\"v\"],\"x-h45\":[\"v\"],\"x-h46\":[\"v\"],\"x-h47\":[\"v\"],\"x-h48\":[\"v\"],\"x-h49\":[\"v\"],\"x-h50\":[\"v\"],\"x-h51\":[\"v\"],\"x-h52\":[\"v\"],\"x-h53\":[\"v\"],\"x-h54\":[\"v\"],\"x-h55\":[\"v\"],\"x-h56\":[\"v\"],\"x-h57\":[\"v\"],\"x-h58\":[\"v\"],\"x-h59\":[\"v\"],\"x-h60\":[\"v\"],\"x-h61\":[\"v\"],\"x-h62\":[\"v\"],\"x-h63\":[\"v\"],\"x-h64\":[\"v\"],\"x-h65\":[\"v\"],\"x-h66\":[\"v\"],\"x-h67\":[\"v\"],\"x-h68\":[\"v\"],\"x-h69\":[\"v\"],\"x-h70\":[\"v\"],\"x-h71\":[\"v\"],\"x-h72\":[\"v\"],\"x-h73\":[\"v\"],\"x-h74\":[\"v\"],\"x-h75\":[\"v\"],\"x-h76\":[\"v\"],\"x-h77\":[\"v\"],\"x-h78\":[\"v\"],\"x-h79\":[\"v\"],\"x-h80\":[\"v\"],\"x-h81\":[\"v\"],\"x-h82\":[\"v\"],\"x-h83\":[\"v\"],\"x-h84\":[\"v\"],\"x-h85\":[\"v\"],\"x-h86\":[\"v\"],\"x-h87\":[\"v\"],\"x-h88\":[\"v\"],\"x-h89\":[\"v\"],\"x-h90\":[\"v\"],\"x-h91\":[\"v\"],\"x-h92\":[\"v\"],\"x-h93\":[\"v\"],\"x-h94\":[\"v\"],\"x-h95\":[\"v\"],\"x-h96\":[\"v\"],\"x-h97\":[\"v\"],\"x-h98\":[\"v\"],\"x-h99\":[\"v\"],\"x-h100\":[\"v\"],\"x-h101\":[\"v\"],\"x-h102\":[\"v\"],\"x-h103\":[\"v\"],\"x-h104\":[\"v\"],\"x-h105\":[\"v\"],\"x-h106\":[\"v\"],\"x-h107\":[\"v\"],\"x-h108\":[\"v\"],\"x-h109\":[\"v\"],\"x-h110\":[\"v\"],\"x-h111\":[\"v\"],\"x-h112\":[\"v\"],\"x-h113\":[\"v\"],\"x-h114\":[\"v\"],\"x-h115\":[\"v\"],\"x-h116\":[\"v\"],\"x-h117\":[\"v\"],\"x-h118\":[\"v\"],\"x-h119\":[\"v\"],\"x-h120\":[\"v\"],\"x-h121\":[\"v\"],\"x-h122\":[\"v\"],\"x-h123\":[\"v\"],\"x-h124\":[\"v\"],\"x-h125\":[\"v\"],\"x-h126\":[\"v\"],\"x-h127\":[\"v\"],\"x-h128\":[\"v\"],\"x-h129\":[\"v\"],\"x-h130\":[\"v\"],\"x-h131\":[\"v\"],\"x-h132\":[\"v\"],\"x-h133\":[\"v\"],\"x-h134\":[\"v\"],\"x-h135\":[\"v\"],\"x-h136\":[\"v\"],\"x-h137\":[\"v\"],\"x-h138\":[\"v\"],\"x-h139\":[\"v\"],\"x-h140\":[\"v\"],\"x-h141\":[\"v\"],\"x-h142\":[\"v\"],\"x-h143\":[\"v\"],\"x-h144\":[\"v\"],\"x-h145\":[\"v\"],\"x-h146\":[\"v\"],\"x-h147\":[\"v\"],\"x-h148\":[\"v\"],\"x-h149\":[\"v\"],\"x-h150\":[\"v\"],\"x-h151\":[\"v\"],\"x-h152\":[\"v\"],\"x-h153\":[\"v\"],\"x-h154\":[\"v\"],\"x-h155\":[\"v\"],\"x-h156\":[\"v\"],\"x-h157\":[\"v\"],\"x-h158\":[\"v\"],\"x-h159\":[\"v\"],\"x-h160\":[\"v\"],\"x-h161\":[\"v\"],\"x-h162\":[\"v\"],\"x-h163\":[\"v\"],\"x-h164\":[\"v\"],\"x-h165\":[\"v\"],\"x-h166\":[\"v\"],\"x-h167\":[\"v\"],\"x-h168\":[\"v\"],\"x-h169\":[\"v\"],\"x-h170\":[\"v\"],\"x-h171\":[\"v\"],\"x-h172\":[\"v\"],\"x-h173\":[\"v\"],\"x-h174\":[\"v\"],\"x-h175\":[\"v\"],\"x-h176\":[\"v\"],\"x-h177\":[\"v\"],\"x-h178\":[\"v\"],\"x-h179\":[\"v\"],\"x-h180\":[\"v\"],\"x-h181\":[\"v\"],\"x-h182\":[\"v\"],\"x-h183\":[\"v\"],\"x-h184\":[\"v\"],\"x-h185\":[\"v\"],\"x-h186\":[\"v\"],\"x-h187\":[\"v\"],\"x-h188\":[\"v\"],\"connection\":[\"close\"]}}",
+        "response": "HTTP/1.1 200 OK\r\ncontent-length: 2\r\nx-keep: yes\r\nset-cookie: hidden\r\ndate: <date>\r\nConnection: close\r\n\r\nOK",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 1,
+        "asked": true
+      }
+    }
+  },
+  {
+    "case": "header/190-values-plus-connection",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n1a\r\nrequest headers too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n1a\r\nrequest headers too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/64KiB-value",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n1a\r\nrequest headers too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n1a\r\nrequest headers too large\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/host-not-allowed",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain\r\nX-Deny-Reason: host_not_allowed\r\n\r\nConnection blocked by network allowlist",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain\r\nX-Deny-Reason: host_not_allowed\r\n\r\nConnection blocked by network allowlist",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  },
+  {
+    "case": "header/inner-host-mismatch",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "decider_asked": false,
+        "origin_accepted": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ]
+      },
+      "Rust": {
+        "connect": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "response": "HTTP/1.1 421 Misdirected Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: misdirected\r\ndate: <date>\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n2e\r\nHost header does not match the request target\n\r\n0\r\n\r\n",
+        "exit": 0,
+        "decider_asked": false,
+        "origin_accepted": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ]
+      }
+    }
+  },
+  {
+    "case": "header/connect-host-mismatch-obs",
+    "result": "PASS",
+    "detail": {
+      "same": true,
+      "fails": [],
+      "TS": {
+        "response": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "exit": 0
+      },
+      "Rust": {
+        "response": "HTTP/1.1 200 Connection Established\r\n\r\n",
+        "exit": 0
+      }
+    }
+  },
+  {
+    "case": "header/head-over-2MiB",
+    "result": "FAIL",
+    "detail": {
+      "same": false,
+      "fails": [],
+      "TS": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nX-Deny-Reason: bad_request\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      },
+      "Rust": {
+        "frame": null,
+        "response": "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain\r\nX-Deny-Reason: bad_request\r\n\r\n",
+        "exit": 0,
+        "stopped": [
+          "srt proxy: stopped (lifeline closed)"
+        ],
+        "origin_accepted": 0,
+        "asked": false
+      }
+    }
+  }
+]

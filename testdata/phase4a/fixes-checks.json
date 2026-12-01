@@ -1,0 +1,32 @@
+{
+  "root": "/Users/konghayao/code/ai/sandbox-runtime",
+  "lock_sha256_before": "93daf6c60519f29f1c38c349967e762f7143633fd395b1619b4779f316b353b5",
+  "lock_sha256_after": "93daf6c60519f29f1c38c349967e762f7143633fd395b1619b4779f316b353b5",
+  "checks": [
+    {
+      "command": "cargo fmt --check",
+      "exit": 0
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exit": 0
+    },
+    {
+      "command": "cargo test --workspace",
+      "exit": 0,
+      "including_isolated_subprocess_tests": {
+        "passed": 51,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    {
+      "command": "cargo build -p srt --release --locked",
+      "exit": 0
+    },
+    {
+      "command": "cargo build -p srt-proxy --example mitm_fixture --locked",
+      "exit": 0
+    }
+  ]
+}

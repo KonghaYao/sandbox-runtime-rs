@@ -1,0 +1,87 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: build & test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-14        # Apple Silicon arm64
+          - ubuntu-24.04    # x86_64
+          - ubuntu-24.04-arm # arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ runner.os }}-${{ runner.arch }}
+
+      # rust-toolchain.toml pins 1.98.1; rustup installs it on demand.
+      - name: Show toolchain
+        run: rustup show
+
+      - name: Install Linux sandbox dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap socat ripgrep
+          # Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor,
+          # which bwrap needs to run the sandbox tests.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Release build
+        run: cargo build -p srt --release --locked
+
+  # Windows has no runtime acceptance suite in CI: the job builds the binary
+  # and compiles the test targets without running them. Any failure here is a
+  # real failure and must stay visible.
+  windows:
+    name: windows build (x86_64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ runner.os }}-${{ runner.arch }}
+
+      - name: Show toolchain
+        run: rustup show
+
+      - name: Release build
+        run: cargo build -p srt --release --locked
+
+      # `srt-proxy` and `crates/srt/tests/proxy_only.rs` are Unix-only
+      # (std::os::unix, nix), so a full `--workspace --no-run` cannot compile
+      # on Windows. Compile every Windows-capable target instead; nothing runs.
+      - name: Compile tests (no run; Windows runtime is UNVERIFIED)
+        run: |
+          cargo test -p srt-core -p srt-platform -p xtask --no-run --locked
+          cargo test -p srt --bins --test windows_dispatch --test cli_golden --test cli_regressions --test unsupported_config --test linux_seccomp --no-run --locked

@@ -1,0 +1,35 @@
+{
+  "verdict": "PARTIAL",
+  "p1": "PASS",
+  "linux": {
+    "release_locked": "PASS",
+    "fmt": "PASS",
+    "clippy_all_targets_deny_warnings": "PASS",
+    "workspace_serial_unique_tests_passed": 65,
+    "workspace_default_last_run": "FAIL: http_trailer_and_raw_byte_order (pre-existing parallel instability)",
+    "final_tempfile_targeted_test": "PASS"
+  },
+  "macos": {
+    "release_locked": "PASS (pre-existing rust-objcopy strip warning)",
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "workspace_unique_tests_passed": 63
+  },
+  "implementation_harness": {"cases": 76, "PASS": 67, "DIFF": 9},
+  "independent_fs_matrix": {"cases": 50, "code_stdout_tree_same": 45, "stderr_same": 44, "p1_case_07": "SAME"},
+  "independent_cleanup": {"cases": 5, "PASS": 5},
+  "sigint": {
+    "rust": {"exit": 0, "stdout": "READY\n", "approx_seconds": 0.002, "cleanup": "PASS"},
+    "bun_1_4_2": {"exit": 0, "stdout": "READY\nDONE\n", "approx_seconds": 3.013},
+    "node_24_22_3": {"exit": 0, "stdout": "READY\nDONE\n", "approx_seconds": 3.021},
+    "decision": "Retain prompt process-group termination as the user-permitted security exception"
+  },
+  "remaining": [
+    "deny glob expansion remains fail-closed",
+    "complex symlink/nameLocation and unmakeable mount handling remain incomplete",
+    "full ancestor pin matrix and detailed long-argument wording remain incomplete",
+    "read-deny/allow-write precedence remains stricter than TS",
+    "missing regular placeholders intentionally differ from TS nodev character devices",
+    "SIGINT process-group termination intentionally differs from TS"
+  ]
+}

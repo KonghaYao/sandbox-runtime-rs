@@ -1,0 +1,2176 @@
+{
+  "summary": {
+    "PASS": 86,
+    "DIFF": 6
+  },
+  "cases": [
+    {
+      "name": "default hello",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "hello\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "hello\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "seccomp empty object",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "AF_VSOCK",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "socket int upper bits",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "AF_INET",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "AF_INET6",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "python AF_UNIX exception",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/socket.py\", line 232, in __init__\n    _socket.socket.__init__(self, family, type, proto, fileno)\nPermissionError: [Errno 1] Operation not permitted\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/lib/python3.11/socket.py\", line 232, in __init__\n    _socket.socket.__init__(self, family, type, proto, fileno)\nPermissionError: [Errno 1] Operation not permitted\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "io_uring_setup",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "io_uring_enter",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "io_uring_register",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "setns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "mount",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "umount2",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "pivot_root",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "open_tree",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "move_mount",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fsopen",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fsconfig",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fsmount",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fspick",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "mount_setattr",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "open_tree_attr",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare 0x10000000",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare 0x20000",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare 0x10020011",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "clone 0x10000000",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "clone 0x20000",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "clone 0x10020011",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare empty mount ns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare utility -U",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unshare utility -m",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "clone3 ENOSYS",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "ENOSYS\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "ENOSYS\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "pthread fallback",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "proc only PID1 + worker",
+      "status": "DIFF",
+      "valid": false,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "ps no outer bwrap/socat",
+      "status": "DIFF",
+      "valid": false,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "HELPER\nHELPER\nbash\nbash\nbash\nbash\nbwrap\nps\nsed\nsocat\nsocat\nsort\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "HELPER\nHELPER\nbash\nbash\nbash\nbash\nbwrap\nps\nsed\nsocat\nsocat\nsort\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "environment removed",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "ENV-CLEAN\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "ENV-CLEAN\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "file effects",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "data\n",
+        "stderr": "",
+        "tree": {
+          "write/result": "6667b2d1aab6a00caa5aee5af8ad9f1465e567abf1c209d15727d57b3e8f6e5f"
+        }
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "data\n",
+        "stderr": "",
+        "tree": {
+          "write/result": "6667b2d1aab6a00caa5aee5af8ad9f1465e567abf1c209d15727d57b3e8f6e5f"
+        }
+      }
+    },
+    {
+      "name": "exit 37",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 37,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 37,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "worker SIGTERM",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 143,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 143,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "worker SIGKILL",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 137,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 137,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "unix socketpair remains allowed",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "PAIR-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "PAIR-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "allowAllUnixSockets",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "allowAll threads",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "allowAll exit 37",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 37,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 37,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "allowAll SIGTERM",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 143,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 143,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=False unix",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=False proc",
+      "status": "DIFF",
+      "valid": false,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=False userns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=False threads",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=False filters",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=True unix",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=True proc",
+      "status": "DIFF",
+      "valid": false,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/work/testdata/phase5b-probe.py\", line 47, in <module>\n    assert sorted(int(path.name) for path in processes) == [1, 2], processes\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [PosixPath('/proc/1'), PosixPath('/proc/2'), PosixPath('/proc/3'), PosixPath('/proc/4'), PosixPath('/proc/5'), PosixPath('/proc/6'), PosixPath('/proc/7'), PosixPath('/proc/8'), PosixPath('/proc/9')]\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=True userns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=True threads",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=False nested=True filters",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "1\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "1\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=False unix",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=False proc",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "PROC-ISOLATED\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "PROC-ISOLATED\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=False userns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=False threads",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=False filters",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=True unix",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=True proc",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "PROC-ISOLATED\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "PROC-ISOLATED\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=True userns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=True threads",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "THREADS-OK\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "weaker=True nested=True filters",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "1\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "1\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "allowAll no helper filters",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "0\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "0\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external helper multicall=False",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external helper multicall=True",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "BASH_ENV cannot enable nested userns",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fail-closed unshare",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: unshare(CLONE_NEWPID|CLONE_NEWNS): Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: unshare(CLONE_NEWPID|CLONE_NEWNS): Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fail-closed mount",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: mount(MS_PRIVATE): Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: mount(MS_PRIVATE): Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fail-closed dumpable",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_SET_DUMPABLE): Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_SET_DUMPABLE): Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fail-closed ambient",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_CAP_AMBIENT_CLEAR_ALL): Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_CAP_AMBIENT_CLEAR_ALL): Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "fail-closed seccomp",
+      "status": "DIFF",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": false,
+        "tree": true
+      },
+      "reason": "seccomp 故障保留 Rust 父子就绪握手，调用标签和父进程失败诊断与 C 不同",
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_SET_SECCOMP): Permission denied\napply-seccomp: parent setup failed: failed to fill whole buffer\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: prctl(PR_SET_SECCOMP, stub): Permission denied\napply-seccomp: prctl(PR_SET_SECCOMP, namespaces): Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "observer explicitly unsupported",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": "TS/C 已支持；本阶段获准后置，显式失败而非占位放行",
+      "rs": {
+        "code": 1,
+        "stdout": "",
+        "stderr": "apply-seccomp: SRT_OBSERVE_SOCK / USER_NOTIF observation is not supported in this build\n",
+        "tree": {}
+      },
+      "ts": null
+    },
+    {
+      "name": "external missing multicall=False",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      }
+    },
+    {
+      "name": "external noexec multicall=False",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 126,
+        "stdout": "",
+        "stderr": "/usr/bin/bash: line 21: /tmp/srt-5b-external-viryogx4/noexec: Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 126,
+        "stdout": "",
+        "stderr": "/usr/bin/bash: line 21: /tmp/srt-5b-external-viryogx4/noexec: Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external fake multicall=False",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 7,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 7,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external normal multicall=False",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      }
+    },
+    {
+      "name": "external missing multicall=True",
+      "status": "DIFF",
+      "valid": true,
+      "comparisons": {
+        "code": false,
+        "stdout": false,
+        "stderr": false,
+        "tree": false
+      },
+      "reason": "用户要求缺失 multicall 同样回退内置 helper；TS 使用原路径并 rc127，Rust rc0 + EPERM，二者都不允许无过滤执行",
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      },
+      "ts": {
+        "code": 127,
+        "stdout": "",
+        "stderr": "/usr/bin/bash: line 21: /tmp/srt-5b-external-viryogx4/missing: No such file or directory\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external noexec multicall=True",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 126,
+        "stdout": "",
+        "stderr": "/usr/bin/bash: line 21: /tmp/srt-5b-external-viryogx4/noexec: Permission denied\n",
+        "tree": {}
+      },
+      "ts": {
+        "code": 126,
+        "stdout": "",
+        "stderr": "/usr/bin/bash: line 21: /tmp/srt-5b-external-viryogx4/noexec: Permission denied\n",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external fake multicall=True",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 7,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 7,
+        "stdout": "",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "external normal multicall=True",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "EPERM\n",
+        "stderr": "",
+        "tree": {
+          "write/target-executed": "f4472a14b6160e58b35bfeb710d23d240ab59402cc84bc7b5a579c7373849295"
+        }
+      }
+    },
+    {
+      "name": "HTTP socat bridge",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "proxy-ok\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "proxy-ok\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "SOCKS socat bridge",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "proxy-ok\n",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "proxy-ok\n",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "proxy denied",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {
+        "code": true,
+        "stdout": true,
+        "stderr": true,
+        "tree": true
+      },
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "403",
+        "stderr": "",
+        "tree": {}
+      },
+      "ts": {
+        "code": 0,
+        "stdout": "403",
+        "stderr": "",
+        "tree": {}
+      }
+    },
+    {
+      "name": "cleanup allowAll=False signal=None",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    },
+    {
+      "name": "cleanup allowAll=False signal=15",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    },
+    {
+      "name": "cleanup allowAll=False signal=2",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    },
+    {
+      "name": "cleanup allowAll=True signal=None",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    },
+    {
+      "name": "cleanup allowAll=True signal=15",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    },
+    {
+      "name": "cleanup allowAll=True signal=2",
+      "status": "PASS",
+      "valid": true,
+      "comparisons": {},
+      "reason": null,
+      "rs": {
+        "code": 0,
+        "stdout": "READY\n",
+        "stderr": "",
+        "tree": {
+          "leaked": []
+        }
+      },
+      "ts": null
+    }
+  ]
+}

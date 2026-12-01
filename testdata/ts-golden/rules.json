@@ -1,0 +1,3344 @@
+[
+  {
+    "kind": "address",
+    "range": "::/0",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": true
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": true
+      },
+      {
+        "host": "2001:db8::1",
+        "result": true
+      },
+      {
+        "host": "192.0.2.1",
+        "result": true
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "fc00::/0",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": true
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": true
+      },
+      {
+        "host": "2001:db8::1",
+        "result": true
+      },
+      {
+        "host": "192.0.2.1",
+        "result": true
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::/80",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": true
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": true
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::/81",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": false
+      },
+      {
+        "host": "::a01:203",
+        "result": true
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::/96",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": false
+      },
+      {
+        "host": "::a01:203",
+        "result": true
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::1",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": false
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": true
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "10.0.0.0/8",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": false
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::ffff:10.0.0.0/104",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": false
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "0.0.0.0/0",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": false
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": true
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "::ffff:0.0.0.0/96",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": true
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": true
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": false
+      },
+      {
+        "host": "fc00::1",
+        "result": false
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": true
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "address",
+    "range": "fc00::/7",
+    "matches": [
+      {
+        "host": "10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:10.1.2.3",
+        "result": false
+      },
+      {
+        "host": "::ffff:a01:203",
+        "result": false
+      },
+      {
+        "host": "::a01:203",
+        "result": false
+      },
+      {
+        "host": "::1",
+        "result": false
+      },
+      {
+        "host": "fc00::1",
+        "result": true
+      },
+      {
+        "host": "2001:db8::1",
+        "result": false
+      },
+      {
+        "host": "192.0.2.1",
+        "result": false
+      },
+      {
+        "host": "::ffff:192.0.2.1",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "*.ts",
+    "regex": "^[^/]*\\.ts$",
+    "denyRegex": "^[^/]*\\.ts(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": true
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "**/*.ts",
+    "regex": "^(.*/)?[^/]*\\.ts$",
+    "denyRegex": "^(.*/)?[^/]*\\.ts(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": true
+      },
+      {
+        "name": "x/a.ts",
+        "result": true
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "**/**/",
+    "regex": "^(.*/)?$",
+    "denyRegex": "^(.*/)?(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": true
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "***/*",
+    "regex": "^.*$",
+    "denyRegex": "^.*(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": true
+      },
+      {
+        "name": "x/a.ts",
+        "result": true
+      },
+      {
+        "name": "a💩",
+        "result": true
+      },
+      {
+        "name": "a\\\\x",
+        "result": true
+      },
+      {
+        "name": "[user-id]",
+        "result": true
+      },
+      {
+        "name": "/",
+        "result": true
+      },
+      {
+        "name": "secret/key",
+        "result": true
+      },
+      {
+        "name": "x💩",
+        "result": true
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[user-id]",
+    "regex": "^\\[user-id\\]$",
+    "denyRegex": "^\\[user-id\\](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": true
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[+-9]",
+    "regex": "^[\\+-9]$",
+    "denyRegex": "^[\\+-9](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": true
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[!a]",
+    "regex": "^[!a]$",
+    "denyRegex": "^[!a](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "a?",
+    "regex": "^a[^/]$",
+    "denyRegex": "^a[^/](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "a??",
+    "regex": "^a[^/][^/]$",
+    "denyRegex": "^a[^/][^/](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": true
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "a\\\\*",
+    "regex": "^a\\\\\\\\[^/]*$",
+    "denyRegex": "^a\\\\\\\\[^/]*(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": true
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[",
+    "regex": "^\\[$",
+    "denyRegex": "^\\[(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[]",
+    "regex": "^\\[\\]$",
+    "denyRegex": "^\\[\\](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "x[^]",
+    "regex": "^x[\\^]$",
+    "denyRegex": "^x[\\^](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "x[💩]",
+    "regex": "^x[💩]$",
+    "denyRegex": "^x[💩](/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "[z-a]*",
+    "regex": "^\\[z-a\\][^/]*$",
+    "denyRegex": "^\\[z-a\\][^/]*(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": false
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "glob",
+    "pattern": "**/secret/**",
+    "regex": "^(.*/)?secret/.*$",
+    "denyRegex": "^(.*/)?secret/.*(/.*)?$",
+    "matches": [
+      {
+        "name": "a.ts",
+        "result": false
+      },
+      {
+        "name": "x/a.ts",
+        "result": false
+      },
+      {
+        "name": "a💩",
+        "result": false
+      },
+      {
+        "name": "a\\\\x",
+        "result": false
+      },
+      {
+        "name": "[user-id]",
+        "result": false
+      },
+      {
+        "name": "/",
+        "result": false
+      },
+      {
+        "name": "secret/key",
+        "result": true
+      },
+      {
+        "name": "x💩",
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]",
+    "split": {
+      "hostPattern": "example.com"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]:443",
+    "split": {
+      "hostPattern": "example.com",
+      "port": 443
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[EXAMPLE.com.]",
+    "split": {
+      "hostPattern": "example.com"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "example.com.",
+    "split": {
+      "hostPattern": "example.com."
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "example.com.:443",
+    "split": {
+      "hostPattern": "example.com.",
+      "port": 443
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]:0",
+    "split": {
+      "hostPattern": "[example.com.]:0"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]:0443",
+    "split": {
+      "hostPattern": "[example.com.]:0443"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]:65535",
+    "split": {
+      "hostPattern": "example.com",
+      "port": 65535
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[example.com.]:65536",
+    "split": {
+      "hostPattern": "[example.com.]:65536"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "example.com:443",
+    "split": {
+      "hostPattern": "example.com",
+      "port": 443
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "*.example.com",
+    "split": {
+      "hostPattern": "*.example.com"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[::1]:443",
+    "split": {
+      "hostPattern": "::1",
+      "port": 443
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "[::ffff:127.0.0.1]",
+    "split": {
+      "hostPattern": "127.0.0.1"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "*.com",
+    "split": {
+      "hostPattern": "*.com"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": true
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "*:22",
+    "split": {
+      "hostPattern": "*",
+      "port": 22
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": true
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "domain",
+    "pattern": "evil.com:0",
+    "split": {
+      "hostPattern": "evil.com:0"
+    },
+    "matches": [
+      {
+        "host": "example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "EXAMPLE.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "example.com.",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "api.example.com",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 65535,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 22,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 443,
+        "result": false
+      },
+      {
+        "host": "::1",
+        "port": 65535,
+        "result": false
+      }
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": null,
+    "ca": null,
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": null,
+    "ca": null,
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": null,
+    "ca": "/ca",
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": null,
+    "ca": "/ca",
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": 1080,
+    "ca": null,
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "ALL_PROXY=socks5h://localhost:1080",
+      "all_proxy=socks5h://localhost:1080",
+      "GRPC_PROXY=socks5h://localhost:1080",
+      "grpc_proxy=socks5h://localhost:1080",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:1080",
+      "DOCKER_HTTPS_PROXY=http://localhost:1080"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": 1080,
+    "ca": null,
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "ALL_PROXY=socks5h://localhost:1080",
+      "all_proxy=socks5h://localhost:1080",
+      "GRPC_PROXY=socks5h://localhost:1080",
+      "grpc_proxy=socks5h://localhost:1080",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:1080",
+      "DOCKER_HTTPS_PROXY=http://localhost:1080"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": 1080,
+    "ca": "/ca",
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "ALL_PROXY=socks5h://localhost:1080",
+      "all_proxy=socks5h://localhost:1080",
+      "GRPC_PROXY=socks5h://localhost:1080",
+      "grpc_proxy=socks5h://localhost:1080",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:1080",
+      "DOCKER_HTTPS_PROXY=http://localhost:1080"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": null,
+    "socks": 1080,
+    "ca": "/ca",
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "ALL_PROXY=socks5h://localhost:1080",
+      "all_proxy=socks5h://localhost:1080",
+      "GRPC_PROXY=socks5h://localhost:1080",
+      "grpc_proxy=socks5h://localhost:1080",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:1080",
+      "DOCKER_HTTPS_PROXY=http://localhost:1080"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": null,
+    "ca": null,
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": null,
+    "ca": null,
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": null,
+    "ca": "/ca",
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": null,
+    "ca": "/ca",
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": 1080,
+    "ca": null,
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:3128",
+      "DOCKER_HTTPS_PROXY=http://localhost:3128",
+      "CLOUDSDK_PROXY_TYPE=http",
+      "CLOUDSDK_PROXY_ADDRESS=localhost",
+      "CLOUDSDK_PROXY_PORT=3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": 1080,
+    "ca": null,
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:3128",
+      "DOCKER_HTTPS_PROXY=http://localhost:3128",
+      "CLOUDSDK_PROXY_TYPE=http",
+      "CLOUDSDK_PROXY_ADDRESS=localhost",
+      "CLOUDSDK_PROXY_PORT=3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": 1080,
+    "ca": "/ca",
+    "skip": false,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "TMPDIR=/tmp/claude",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:3128",
+      "DOCKER_HTTPS_PROXY=http://localhost:3128",
+      "CLOUDSDK_PROXY_TYPE=http",
+      "CLOUDSDK_PROXY_ADDRESS=localhost",
+      "CLOUDSDK_PROXY_PORT=3128"
+    ]
+  },
+  {
+    "kind": "env",
+    "http": 3128,
+    "socks": 1080,
+    "ca": "/ca",
+    "skip": true,
+    "platform": "macos",
+    "output": [
+      "SANDBOX_RUNTIME=1",
+      "NODE_EXTRA_CA_CERTS=/ca",
+      "SSL_CERT_FILE=/ca",
+      "CURL_CA_BUNDLE=/ca",
+      "REQUESTS_CA_BUNDLE=/ca",
+      "PIP_CERT=/ca",
+      "GIT_SSL_CAINFO=/ca",
+      "AWS_CA_BUNDLE=/ca",
+      "CARGO_HTTP_CAINFO=/ca",
+      "DENO_CERT=/ca",
+      "CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE=/ca",
+      "NIX_SSL_CERT_FILE=/ca",
+      "NO_PROXY=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "no_proxy=localhost,127.0.0.1,::1,169.254.0.0/16,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16",
+      "HTTP_PROXY=http://localhost:3128",
+      "HTTPS_PROXY=http://localhost:3128",
+      "http_proxy=http://localhost:3128",
+      "https_proxy=http://localhost:3128",
+      "ALL_PROXY=http://localhost:3128",
+      "all_proxy=http://localhost:3128",
+      "GRPC_PROXY=http://localhost:3128",
+      "grpc_proxy=http://localhost:3128",
+      "GIT_SSH_COMMAND=ssh -o ControlMaster=no -o ControlPath=none -o ProxyCommand='nc -X 5 -x localhost:1080 %h %p'",
+      "FTP_PROXY=socks5h://localhost:1080",
+      "ftp_proxy=socks5h://localhost:1080",
+      "RSYNC_PROXY=localhost:1080",
+      "DOCKER_HTTP_PROXY=http://localhost:3128",
+      "DOCKER_HTTPS_PROXY=http://localhost:3128",
+      "CLOUDSDK_PROXY_TYPE=http",
+      "CLOUDSDK_PROXY_ADDRESS=localhost",
+      "CLOUDSDK_PROXY_PORT=3128"
+    ]
+  },
+  {
+    "kind": "quote",
+    "args": [],
+    "output": ""
+  },
+  {
+    "kind": "quote",
+    "args": [
+      "echo",
+      "hi"
+    ],
+    "output": "echo hi"
+  },
+  {
+    "kind": "quote",
+    "args": [
+      "",
+      "a b"
+    ],
+    "output": "'' 'a b'"
+  },
+  {
+    "kind": "quote",
+    "args": [
+      "a'b!"
+    ],
+    "output": "'a'\"'\"'b!'"
+  },
+  {
+    "kind": "quote",
+    "args": [
+      "=ls",
+      "A=x"
+    ],
+    "output": "'=ls' A=x"
+  },
+  {
+    "kind": "quote",
+    "args": [
+      "$(id)",
+      "x\\\\y"
+    ],
+    "output": "'$(id)' 'x\\\\y'"
+  },
+  {
+    "kind": "boundary",
+    "original": "/a/b/",
+    "resolved": "/a/b",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "x",
+    "resolved": "/x",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "",
+    "resolved": "",
+    "output": false
+  },
+  {
+    "kind": "boundary",
+    "original": "",
+    "resolved": "/",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "/a//b/../c/",
+    "resolved": "/a/c",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "/tmp/x",
+    "resolved": "/private/tmp/x",
+    "output": false
+  },
+  {
+    "kind": "boundary",
+    "original": "/a/b",
+    "resolved": "/a",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "/a/b",
+    "resolved": "/a/b/c",
+    "output": false
+  },
+  {
+    "kind": "boundary",
+    "original": "/a/b",
+    "resolved": "/else/where",
+    "output": true
+  },
+  {
+    "kind": "boundary",
+    "original": "/tmp/x",
+    "resolved": "/private/tmp",
+    "output": true
+  },
+  {
+    "kind": "defaults",
+    "rules": null,
+    "home": "/nonexistent/srt-golden-home",
+    "cwd": "$CWD",
+    "output": [
+      "/dev/stdout",
+      "/dev/stderr",
+      "/dev/null",
+      "/dev/tty",
+      "/dev/dtracehelper",
+      "/dev/autofs_nowait",
+      "/tmp/claude",
+      "/private/tmp/claude",
+      "/nonexistent/srt-golden-home/.npm/_logs",
+      "/nonexistent/srt-golden-home/.claude/debug"
+    ]
+  },
+  {
+    "kind": "defaults",
+    "rules": {
+      "denyRead": [
+        "~/.npm/**"
+      ]
+    },
+    "home": "/nonexistent/srt-golden-home",
+    "cwd": "$CWD",
+    "output": [
+      "/dev/stdout",
+      "/dev/stderr",
+      "/dev/null",
+      "/dev/tty",
+      "/dev/dtracehelper",
+      "/dev/autofs_nowait",
+      "/tmp/claude",
+      "/private/tmp/claude",
+      "/nonexistent/srt-golden-home/.claude/debug"
+    ]
+  },
+  {
+    "kind": "defaults",
+    "rules": {
+      "denyRead": [
+        "~/.claude"
+      ],
+      "allowRead": [
+        "~/.claude/debug"
+      ]
+    },
+    "home": "/nonexistent/srt-golden-home",
+    "cwd": "$CWD",
+    "output": [
+      "/dev/stdout",
+      "/dev/stderr",
+      "/dev/null",
+      "/dev/tty",
+      "/dev/dtracehelper",
+      "/dev/autofs_nowait",
+      "/tmp/claude",
+      "/private/tmp/claude",
+      "/nonexistent/srt-golden-home/.npm/_logs",
+      "/nonexistent/srt-golden-home/.claude/debug"
+    ]
+  },
+  {
+    "kind": "defaults",
+    "rules": {
+      "denyRead": [
+        "**/.claude"
+      ]
+    },
+    "home": "/nonexistent/srt-golden-home",
+    "cwd": "$CWD",
+    "output": [
+      "/dev/stdout",
+      "/dev/stderr",
+      "/dev/null",
+      "/dev/tty",
+      "/dev/dtracehelper",
+      "/dev/autofs_nowait",
+      "/tmp/claude",
+      "/private/tmp/claude",
+      "/nonexistent/srt-golden-home/.npm/_logs",
+      "/nonexistent/srt-golden-home/.claude/debug"
+    ]
+  },
+  {
+    "kind": "defaults",
+    "rules": {
+      "denyRead": [
+        {
+          "path": "~/.npm",
+          "literal": true
+        }
+      ]
+    },
+    "home": "/nonexistent/srt-golden-home",
+    "cwd": "$CWD",
+    "output": [
+      "/dev/stdout",
+      "/dev/stderr",
+      "/dev/null",
+      "/dev/tty",
+      "/dev/dtracehelper",
+      "/dev/autofs_nowait",
+      "/tmp/claude",
+      "/private/tmp/claude",
+      "/nonexistent/srt-golden-home/.claude/debug"
+    ]
+  }
+]
