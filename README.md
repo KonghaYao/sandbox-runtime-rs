@@ -30,7 +30,7 @@ Release assets are named `srt-<target>.tar.gz` / `srt-<target>.zip` so that `ubi
 | `aarch64-unknown-linux-gnu` | `srt-aarch64-unknown-linux-gnu.tar.gz` |
 | `x86_64-pc-windows-msvc` | `srt-x86_64-pc-windows-msvc.zip` |
 
-Every asset is published alongside a `SHA256SUMS-<asset>` checksum file.
+Every asset is published alongside a `<asset>.sha256` checksum file.
 
 ### Build from source
 
