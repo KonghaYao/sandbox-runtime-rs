@@ -85,10 +85,43 @@ fn credential(file: bool) -> Schema {
     fields.push(("injectHosts", optional(array(checked(Check::Domain)))));
     object(fields)
 }
+fn source_entry() -> Schema {
+    Schema::Object(
+        vec![
+            ("id", min_string()),
+            ("mode", enumeration(&["inject", "mask"])),
+            ("envVar", optional(checked(Check::EnvName))),
+            (
+                "sendAs",
+                Schema::Object(
+                    vec![
+                        ("header", min_string()),
+                        ("template", optional(min_string())),
+                    ],
+                    true,
+                ),
+            ),
+        ],
+        true,
+    )
+}
+fn host_rule() -> Schema {
+    Schema::Object(
+        vec![
+            ("entries", Schema::Array(Box::new(min_string()), 1)),
+            (
+                "responseGuard",
+                optional(enumeration(&["buffer-or-502", "stream"])),
+            ),
+        ],
+        true,
+    )
+}
 fn root() -> Schema {
     let tls = object(vec![
         ("caCertPath", optional(min_string())),
         ("caKeyPath", optional(min_string())),
+        ("caKeyDir", optional(path())),
         ("excludeDomains", optional(array(checked(Check::Domain)))),
         ("extraCaCertPaths", optional(array(min_string()))),
         (
@@ -158,6 +191,24 @@ fn root() -> Schema {
     let credentials = Schema::Object(
         vec![
             ("files", optional(array(credential(true)))),
+            (
+                "source",
+                optional(Schema::Object(
+                    vec![
+                        ("fd", Schema::Number(Some(3.), Some(i32::MAX as f64))),
+                        (
+                            "timeoutMs",
+                            optional(Schema::Number(Some(1.), Some(600000.))),
+                        ),
+                    ],
+                    true,
+                )),
+            ),
+            (
+                "entries",
+                optional(Schema::Array(Box::new(source_entry()), 1)),
+            ),
+            ("hosts", optional(Schema::Record(Box::new(host_rule())))),
             ("envVars", optional(array(credential(false)))),
             ("allowPlaintextInject", optional(Schema::Bool)),
             (

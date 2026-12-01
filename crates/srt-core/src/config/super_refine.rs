@@ -90,7 +90,294 @@ fn masked(
     }
     true
 }
+fn source_rules(cfg: &Value, issues: &mut Vec<Issue>) {
+    let tls = &cfg["network"]["tlsTerminate"];
+    if let Some(dir) = tls["caKeyDir"].as_str() {
+        let path = std::path::Path::new(dir);
+        let forbidden = [
+            std::env::temp_dir(),
+            "/tmp".into(),
+            "/var/tmp".into(),
+            "/dev/shm".into(),
+        ];
+        let unsafe_path = !path.is_absolute()
+            || path == std::path::Path::new("/")
+            || path
+                .components()
+                .any(|c| c == std::path::Component::ParentDir)
+            || forbidden
+                .iter()
+                .any(|p| path.starts_with(p) || p.starts_with(path));
+        if unsafe_path {
+            issue(
+                issues,
+                &[json!("network"), json!("tlsTerminate"), json!("caKeyDir")],
+                "caKeyDir must be an absolute private directory outside temporary roots",
+            );
+        }
+        if tls.get("caCertPath").is_some() || tls.get("caKeyPath").is_some() {
+            issue(
+                issues,
+                &[json!("network"), json!("tlsTerminate")],
+                "caKeyDir cannot be combined with caCertPath/caKeyPath",
+            );
+        }
+        if cfg["filesystem"]["disabled"] == true {
+            issue(
+                issues,
+                &[json!("filesystem"), json!("disabled")],
+                "caKeyDir requires filesystem isolation",
+            );
+        }
+    }
+    let creds = &cfg["credentials"];
+    let present = ["source", "entries", "hosts"].map(|k| creds.get(k).is_some());
+    if !present.iter().any(|v| *v) {
+        return;
+    }
+    let root = [json!("credentials")];
+    if !present.iter().all(|v| *v) {
+        issue(
+            issues,
+            &root,
+            "credentials.source, entries and hosts must be supplied together",
+        );
+    }
+    if !tls.is_object() {
+        issue(
+            issues,
+            &root,
+            "credentials.source requires network.tlsTerminate; allowPlaintextInject is not an exemption",
+        );
+    }
+    if tls.get("caKeyDir").is_none()
+        && !(tls["caCertPath"].is_string() && tls["caKeyPath"].is_string())
+    {
+        issue(
+            issues,
+            &root,
+            "credentials.source requires caKeyDir or explicit caCertPath and caKeyPath",
+        );
+    }
+    if cfg["filesystem"]["disabled"] == true {
+        issue(
+            issues,
+            &root,
+            "credentials.source requires filesystem isolation",
+        );
+    }
+    if cfg["network"]["refuseOpaqueTunnels"] == false {
+        issue(
+            issues,
+            &root,
+            "credentials.source requires refuseOpaqueTunnels",
+        );
+    }
+    for key in ["httpProxyPort", "socksProxyPort"] {
+        if cfg["network"].get(key).is_some() {
+            issue(
+                issues,
+                &root,
+                "credentials.source requires the local proxy, not external proxy ports",
+            );
+        }
+    }
+    for key in ["fd", "timeoutMs"] {
+        if creds["source"]
+            .get(key)
+            .is_some_and(|v| v.as_u64().is_none())
+        {
+            issue(
+                issues,
+                &child(&child(&root, "source"), key),
+                "credentials.source requires integer fd and timeoutMs",
+            );
+        }
+    }
+    let implicit_aws = ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"]
+        .iter()
+        .all(|name| {
+            entries(&creds["envVars"])
+                .iter()
+                .any(|e| e["name"] == *name && e["mode"] == "mask")
+        });
+    if !entries(&creds["awsPairs"]).is_empty() || creds.get("sigv4").is_some() || implicit_aws {
+        issue(
+            issues,
+            &root,
+            "credentials.source cannot be combined with AWS pairs or sigv4",
+        );
+    }
+    let mut ids = std::collections::HashMap::new();
+    let mut envs: HashSet<&str> = entries(&creds["envVars"])
+        .iter()
+        .filter_map(|e| e["name"].as_str())
+        .collect();
+    if entries(&creds["entries"]).len() > 64 {
+        issue(
+            issues,
+            &child(&root, "entries"),
+            "credentials.entries supports at most 64 entries",
+        );
+    }
+    for (i, e) in entries(&creds["entries"]).iter().enumerate() {
+        let p = child(&child(&root, "entries"), i);
+        let id = e["id"].as_str().unwrap_or("");
+        if id.is_empty()
+            || id.len() > 64
+            || !id.as_bytes()[0].is_ascii_alphabetic()
+            || !id
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+        {
+            issue(
+                issues,
+                &child(&p, "id"),
+                "credentials entry id must match ^[A-Za-z][A-Za-z0-9._-]{0,63}$",
+            );
+        }
+        if ids.insert(id, e).is_some() {
+            issue(issues, &child(&p, "id"), "duplicate credentials entry id");
+        }
+        match (e["mode"].as_str(), e["envVar"].as_str()) {
+            (Some("mask"), None) => issue(issues, &p, "mask requires envVar"),
+            (Some("inject"), Some(_)) => issue(issues, &p, "inject forbids envVar"),
+            (_, Some(name)) if !envs.insert(name) => {
+                issue(issues, &p, "envVar conflicts with another credential")
+            }
+            _ => (),
+        }
+        for key in [
+            "extract",
+            "onExtractNoMatch",
+            "decode",
+            "maskClaims",
+            "maskDuplicates",
+        ] {
+            if e.get(key).is_some() {
+                issue(
+                    issues,
+                    &child(&p, key),
+                    "static credential fields are forbidden for source entries",
+                );
+            }
+        }
+        let h = e["sendAs"]["header"]
+            .as_str()
+            .unwrap_or("")
+            .to_ascii_lowercase();
+        if h.is_empty()
+            || !h
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"!#$%&'*+-.^_`|~".contains(&b))
+            || h.starts_with("proxy-")
+            || [
+                "host",
+                "content-length",
+                "transfer-encoding",
+                "connection",
+                "keep-alive",
+                "te",
+                "trailer",
+                "upgrade",
+                "expect",
+            ]
+            .contains(&h.as_str())
+        {
+            issue(
+                issues,
+                &child(&p, "sendAs"),
+                "source header must be a non-routing, non-hop HTTP token",
+            );
+        }
+        let template = e["sendAs"]["template"].as_str().unwrap_or("{{value}}");
+        if template.matches("{{value}}").count() != 1
+            || template.replacen("{{value}}", "", 1).contains("{{")
+            || !template.bytes().all(|b| (0x20..=0x7e).contains(&b))
+            || template.len() > 8192
+        {
+            issue(
+                issues,
+                &child(&p, "sendAs"),
+                "template must be visible ASCII with exactly one {{value}} and no other {{; rendered length is limited to 8192",
+            );
+        }
+    }
+    let allowed = strings(&cfg["network"]["allowedDomains"]);
+    let exclude = strings(&tls["excludeDomains"]);
+    let mut referenced = HashSet::new();
+    if let Some(hosts) = creds["hosts"].as_object() {
+        if hosts.is_empty() {
+            issue(
+                issues,
+                &child(&root, "hosts"),
+                "credentials.hosts must not be empty",
+            );
+        }
+        for (host, rule) in hosts {
+            let p = child(&child(&root, "hosts"), host.as_str());
+            let exact = host.parse::<std::net::IpAddr>().is_ok()
+                || (domain::valid_host(host)
+                    && !host.contains(['*', ':', '[', ']', '%', ' '])
+                    && host.is_ascii()
+                    && host.split('.').all(|s| {
+                        !s.is_empty()
+                            && !s.starts_with('-')
+                            && !s.ends_with('-')
+                            && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+                    }));
+            if !exact || host != &host.to_ascii_lowercase() {
+                issue(
+                    issues,
+                    &p,
+                    "source host must be a normalized lowercase exact hostname or IP literal without a port",
+                );
+            }
+            if !domain::covered(host, &allowed) || domain::covered(host, &exclude) {
+                issue(
+                    issues,
+                    &p,
+                    "source host must be covered by allowedDomains and not by excludeDomains",
+                );
+            }
+            let mut headers = HashSet::new();
+            for id in entries(&rule["entries"]).iter().filter_map(Value::as_str) {
+                if let Some(e) = ids.get(id) {
+                    referenced.insert(id);
+                    let header = e["sendAs"]["header"]
+                        .as_str()
+                        .unwrap_or("")
+                        .to_ascii_lowercase();
+                    if !headers.insert(header) {
+                        issue(
+                            issues,
+                            &p,
+                            "each source host/header may have exactly one entry",
+                        );
+                    }
+                } else {
+                    issue(
+                        issues,
+                        &p,
+                        "host references an unknown credentials entry id",
+                    );
+                }
+            }
+        }
+    }
+    for id in ids.keys() {
+        if !referenced.contains(id) {
+            issue(
+                issues,
+                &child(&root, "entries"),
+                "every credentials entry must be referenced by a host",
+            );
+        }
+    }
+}
+
 pub fn validate(cfg: &Value, issues: &mut Vec<Issue>) {
+    source_rules(cfg, issues);
     let fs_enforced = cfg["filesystem"]["disabled"] != true;
     if fs_enforced {
         for list in ["denyRead", "denyWrite"] {
