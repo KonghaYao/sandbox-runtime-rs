@@ -96,6 +96,7 @@ fn cli_golden() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn home_boundaries() {
     let passwd_home = nix::unistd::User::from_uid(nix::unistd::Uid::current())
