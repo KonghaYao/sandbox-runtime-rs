@@ -156,7 +156,19 @@ fn check_crl(ca: &MitmCa) {
     let dir = ca.trust_bundle_path.parent().unwrap();
     let crl_path = dir.join("verify.crl");
     let leaf_path = dir.join("leaf.pem");
-    fs::write(&crl_path, &ca.crl_der).unwrap();
+    // LibreSSL's `openssl verify -CRLfile` (macOS system openssl) only reads
+    // PEM CRLs, while OpenSSL also accepts DER. Write PEM so both work.
+    {
+        use base64::{engine::general_purpose::STANDARD, Engine as _};
+        let encoded = STANDARD.encode(&ca.crl_der);
+        let mut pem = String::from("-----BEGIN X509 CRL-----\n");
+        for chunk in encoded.as_bytes().chunks(64) {
+            pem.push_str(std::str::from_utf8(chunk).unwrap());
+            pem.push('\n');
+        }
+        pem.push_str("-----END X509 CRL-----\n");
+        fs::write(&crl_path, pem).unwrap();
+    }
     let issuer = rcgen::CertificateParams::from_ca_cert_der(&ca.cert_der).unwrap();
     let key = rcgen::KeyPair::from_pem(&fs::read_to_string(&ca.key_path).unwrap()).unwrap();
     let issuer = issuer.self_signed(&key).unwrap();
