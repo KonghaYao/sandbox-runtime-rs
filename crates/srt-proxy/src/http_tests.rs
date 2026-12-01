@@ -10,6 +10,7 @@ async fn guarded_responses_are_bounded_identity_only_and_scan_decoded_chunks() {
         (b"HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nfixture-token", false),
         (b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n7\r\nfixture\r\n6\r\n-token\r\n0\r\n\r\n", false),
         (b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\nContent-Length: 0\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\nContent-Encoding: identity\r\nContent-Encoding: gzip\r\nContent-Length: 0\r\n\r\n", false),
         (b"HTTP/1.1 200 OK\r\nTrailer: x-end\r\nContent-Length: 0\r\n\r\n", false),
         (b"HTTP/1.1 200 OK\r\nContent-Length: 16777217\r\n\r\n", false),
         (b"HTTP/1.1 101 Switching Protocols\r\n\r\n", false),

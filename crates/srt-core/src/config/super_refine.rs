@@ -326,7 +326,21 @@ fn source_rules(cfg: &Value, issues: &mut Vec<Issue>) {
                             && !s.ends_with('-')
                             && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
                     }));
-            if !exact || host != &host.to_ascii_lowercase() {
+            let normalized = host
+                .parse::<std::net::IpAddr>()
+                .map(|ip| match ip {
+                    std::net::IpAddr::V6(v) => v
+                        .to_ipv4_mapped()
+                        .map_or_else(|| v.to_string(), |v| v.to_string()),
+                    ip => ip.to_string(),
+                })
+                .ok()
+                .or_else(|| {
+                    url::Url::parse(&format!("http://{host}/"))
+                        .ok()
+                        .and_then(|u| u.host_str().map(str::to_owned))
+                });
+            if !exact || normalized.as_deref() != Some(host) || host != &host.to_ascii_lowercase() {
                 issue(
                     issues,
                     &p,

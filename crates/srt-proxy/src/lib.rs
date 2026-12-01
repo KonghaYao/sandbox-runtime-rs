@@ -42,6 +42,15 @@ impl Proxy {
         config: serde_json::Value,
         source: Option<source::SourcePolicy>,
     ) -> io::Result<Self> {
+        if (config.pointer("/credentials/source").is_some()
+            || config.pointer("/network/tlsTerminate/caKeyDir").is_some())
+            && srt_core::config::validate(&config).is_err()
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "credentials.source invalid configuration",
+            ));
+        }
         let source = match (source, config.pointer("/credentials/source")) {
             (Some(source), _) => source,
             (None, Some(options)) => source::read_fd(
@@ -52,6 +61,14 @@ impl Proxy {
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, e))?,
             (None, None) => source::SourcePolicy::default(),
         };
+        if (!source.is_empty() || config.pointer("/credentials/source").is_some())
+            && !source.matches_config(&config)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "credentials.source policy/config mismatch",
+            ));
+        }
         let mut policy = PolicyState::new(config.clone());
         let mut credentials = credential::Credentials::build(&config, &std::env::vars().collect())
             .map_err(|message| io::Error::new(io::ErrorKind::InvalidInput, message))?;

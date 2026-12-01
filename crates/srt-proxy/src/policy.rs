@@ -119,9 +119,11 @@ impl PolicyState {
     }
     pub fn register_command(&self, command: &str, command_id: Option<&str>) -> String {
         use base64::Engine;
-        let key = base64::engine::general_purpose::STANDARD.encode(
-            srt_core::attribution::cut_utf16(command_id.unwrap_or(command), 100),
-        );
+        let key =
+            base64::engine::general_purpose::STANDARD.encode(srt_core::attribution::cut_utf16(
+                &self.source.redact(command_id.unwrap_or(command)),
+                100,
+            ));
         self.commands.lock().expect("命令锁").insert(
             key.clone(),
             self.source.redact(&self.credentials.redact(command)),

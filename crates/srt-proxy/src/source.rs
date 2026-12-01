@@ -259,6 +259,7 @@ struct Host {
 pub struct SourcePolicy {
     entries: Vec<Entry>,
     hosts: BTreeMap<String, Host>,
+    declarations: Vec<Value>,
 }
 fn compile(
     mut values: BTreeMap<String, Secret>,
@@ -267,7 +268,13 @@ fn compile(
     if srt_core::config::validate(config).is_err() {
         return Err(frame(0, "invalid source configuration"));
     }
-    let mut out = SourcePolicy::default();
+    let mut out = SourcePolicy {
+        declarations: ["source", "entries", "hosts"]
+            .iter()
+            .map(|key| config["credentials"][key].clone())
+            .collect(),
+        ..SourcePolicy::default()
+    };
     for declaration in config["credentials"]["entries"]
         .as_array()
         .into_iter()
@@ -329,6 +336,13 @@ fn compile(
     Ok(out)
 }
 impl SourcePolicy {
+    pub(crate) fn matches_config(&self, config: &Value) -> bool {
+        self.declarations
+            == ["source", "entries", "hosts"]
+                .iter()
+                .map(|key| config["credentials"][key].clone())
+                .collect::<Vec<_>>()
+    }
     pub fn is_empty(&self) -> bool {
         self.entries.is_empty()
     }

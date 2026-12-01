@@ -554,6 +554,7 @@ impl MountPlan {
                 mounts.insert(
                     real.clone(),
                     if Path::new(&real).is_dir() {
+                        plan.read_only_tmpfs.insert(real.clone());
                         Mount::hidden(&real)
                     } else {
                         Mount::bind("/dev/null", &real, false)

@@ -16,6 +16,16 @@ fn config() -> Value {
 }
 
 #[test]
+fn source_hosts_reject_noncanonical_ip_spellings() {
+    for host in ["127.1", "0x7f.0.0.1", "::ffff:127.0.0.1", "2001:0db8::1"] {
+        let mut c = config();
+        c["network"]["allowedDomains"] = json!([host]);
+        c["credentials"]["hosts"] = json!({host: {"entries": ["broker-token"]}});
+        assert!(validate(&c).is_err(), "accepted noncanonical host");
+    }
+}
+
+#[test]
 fn valid_source_and_static_coexistence() {
     let mut c = config();
     assert!(validate(&c).is_ok());

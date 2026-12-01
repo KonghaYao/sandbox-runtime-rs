@@ -1655,8 +1655,11 @@ async fn forward_response_guarded<R: AsyncBufRead + Unpin>(
         let mut h = headers(parsed.headers);
         let no_body = method == "HEAD" || matches!(code, 204 | 304);
         if !no_body
-            && (get(&h, "trailer").is_some()
-                || get(&h, "content-encoding").is_some_and(|v| !v.eq_ignore_ascii_case("identity")))
+            && parsed.headers.iter().any(|header| {
+                header.name.eq_ignore_ascii_case("trailer")
+                    || header.name.eq_ignore_ascii_case("content-encoding")
+                        && !header.value.eq_ignore_ascii_case(b"identity")
+            })
         {
             return Err(invalid());
         }

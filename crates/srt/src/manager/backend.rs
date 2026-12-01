@@ -179,9 +179,9 @@ pub fn run(
             return Err("Error: parent proxy environment is not supported in this build\n".into());
         }
         Some(srt_proxy::Proxy::start(config.clone()).map_err(|e| {
-            if e.kind() == std::io::ErrorKind::InvalidInput
-                && (e.to_string().starts_with("credentials.")
-                    || e.to_string().starts_with("extract pattern /"))
+            if e.to_string().starts_with("credentials.")
+                || e.kind() == std::io::ErrorKind::InvalidInput
+                    && e.to_string().starts_with("extract pattern /")
             {
                 return format!("Error: {e}\n");
             }
@@ -353,11 +353,12 @@ pub fn run(
         })
         .collect::<BTreeMap<_, _>>();
     use base64::Engine;
-    let encoded_command = base64::engine::general_purpose::STANDARD
-        .encode(srt_core::attribution::cut_utf16(command, 100));
-    if let Some(proxy) = &proxy {
-        proxy.state.register_command(command, None);
-    }
+    let encoded_command = if let Some(proxy) = &proxy {
+        proxy.state.register_command(command, None)
+    } else {
+        base64::engine::general_purpose::STANDARD
+            .encode(srt_core::attribution::cut_utf16(command, 100))
+    };
     let mut env = generate_proxy_env(
         &ProxyEnv {
             http_port: Some(if cfg!(target_os = "linux") {

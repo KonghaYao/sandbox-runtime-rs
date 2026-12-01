@@ -215,6 +215,17 @@ impl MitmCa {
         self.key_directory.as_deref()
     }
     pub fn create_checked(config: &Value) -> io::Result<Self> {
+        Self::create_checked_inner(config).map_err(|e| {
+            if config.pointer("/credentials/source").is_some()
+                || config.pointer("/network/tlsTerminate/caKeyDir").is_some()
+            {
+                io::Error::new(e.kind(), format!("credentials.ca: {e}"))
+            } else {
+                e
+            }
+        })
+    }
+    fn create_checked_inner(config: &Value) -> io::Result<Self> {
         let options = &config["network"]["tlsTerminate"];
         let source = config.pointer("/credentials/source").is_some();
         if options.get("caKeyDir").is_some()
