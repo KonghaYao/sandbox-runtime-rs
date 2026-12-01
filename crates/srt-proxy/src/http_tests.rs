@@ -4,6 +4,34 @@ use std::collections::BTreeMap;
 use tokio::net::TcpListener;
 
 #[tokio::test]
+async fn guarded_responses_are_bounded_identity_only_and_scan_decoded_chunks() {
+    let cases: &[(&[u8], bool)] = &[
+        (b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok", true),
+        (b"HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nfixture-token", false),
+        (b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n7\r\nfixture\r\n6\r\n-token\r\n0\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\nContent-Encoding: gzip\r\nContent-Length: 0\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\nTrailer: x-end\r\nContent-Length: 0\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\nContent-Length: 16777217\r\n\r\n", false),
+        (b"HTTP/1.1 101 Switching Protocols\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\nX-Echo: fixture-token\r\nContent-Length: 0\r\n\r\n", false),
+        (b"HTTP/1.1 200 OK\r\n\r\nok", true),
+        (b"HTTP/1.1 204 No Content\r\n\r\n", true),
+        (b"HTTP/1.1 304 Not Modified\r\n\r\n", true),
+    ];
+    for (bytes, accepted) in cases {
+        let mut read = BufReader::new(*bytes);
+        let result = forward_response_guarded(&mut read, "GET", &[], &[b"fixture-token"]).await;
+        assert_eq!(result.is_ok(), *accepted);
+    }
+    let mut read = BufReader::new(b"HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n".as_slice());
+    assert!(
+        forward_response_guarded(&mut read, "HEAD", &[], &[b"fixture-token"])
+            .await
+            .is_ok()
+    );
+}
+
+#[tokio::test]
 async fn replay_releases_storage_and_budget_before_next_request() {
     let budget = crate::budget::Budget::default();
     let _held = budget.reserve(crate::budget::MAX_BUFFERED - 3).unwrap();

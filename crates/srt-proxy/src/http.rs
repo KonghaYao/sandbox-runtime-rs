@@ -765,7 +765,7 @@ async fn serve_inner_with_watchdog(
             };
             if prefix[0] != 0x16 || prefix[1] != 3 || prefix[2] > 3 {
                 drop(slot);
-                if state.flag("refuseOpaqueTunnels") {
+                if state.refuses_opaque_tunnels() {
                     return Ok(());
                 }
                 if let Ok(mut upstream) = state.dial(&host, port).await {
@@ -812,7 +812,7 @@ async fn serve_inner_with_watchdog(
             _slot = Some(slot);
             continue;
         }
-        if tunnel && state.flag("refuseOpaqueTunnels") {
+        if tunnel && state.refuses_opaque_tunnels() {
             let reason = "this proxy does not tunnel CONNECTs it cannot inspect";
             if only {
                 return only_response(&mut write, 403, reason, "opaque_tunnel", true).await;
@@ -954,6 +954,9 @@ async fn serve_inner_with_watchdog(
                     return only_response(&mut write, code, &why, mark, false).await;
                 }
             }
+        }
+        if !tunnel && terminated.is_none() && state.source.contains_host(&host) {
+            return write.write_all(b"HTTP/1.1 403 Forbidden\r\nContent-Type: text/plain\r\nConnection: close\r\nX-Proxy-Error: credential_requires_tls\r\nContent-Length: 23\r\n\r\ncredential_requires_tls").await;
         }
         // HTTPS absolute-form 需要 TLS 客户端；未实现时拒绝，绝不能明文转发到 TLS 端口。
         if !tunnel && default == 443 && terminated.is_none() {
@@ -1099,6 +1102,14 @@ async fn serve_inner_with_watchdog(
         for (_, value) in &mut forward {
             *value = crate::credential::substitute(value, &pairs);
         }
+        let guarded = state.source.guard(&host);
+        if guarded.is_some() {
+            forward.retain(|(name, _)| name != "accept-encoding");
+        }
+        let injected = state
+            .source
+            .inject(&host, &mut forward)
+            .map_err(|_| io::Error::other("credential injection failed"))?;
         // 注入后必须拒绝换行，避免宿主凭证中的控制字符改变 HTTP framing。
         if forward
             .iter()
@@ -1197,14 +1208,18 @@ async fn serve_inner_with_watchdog(
         {
             return response(&mut write, 502, "Bad Gateway", "Bad Gateway", false, None).await;
         }
-        write_headers(
+        let header_result = write_headers(
             &mut upstream,
             &format!("{method} {path} HTTP/1.1\r\n"),
             &forward,
             out_mode,
             !(only && terminated.is_some()),
         )
-        .await?;
+        .await;
+        for index in injected {
+            zeroize::Zeroize::zeroize(&mut forward[index].1);
+        }
+        header_result?;
         if !plan.as_ref().is_some_and(|p| p.buffers())
             && get(&h, "expect").is_some_and(|v| v.eq_ignore_ascii_case("100-continue"))
         {
@@ -1212,48 +1227,75 @@ async fn serve_inner_with_watchdog(
         }
         let (ur, mut uw) = tokio::io::split(&mut upstream);
         let mut ur = BufReader::new(ur);
-        let (_, eof) = tokio::try_join!(
-            async {
-                if let Some(data) = buffered {
-                    crate::substitution::emit(&mut uw, &data, matches!(out_mode, Body::Chunked))
-                        .await?;
-                    if matches!(out_mode, Body::Chunked) {
-                        uw.write_all(b"0\r\n\r\n").await?;
-                    }
-                    Ok(())
-                } else if body_pairs.is_empty() || matches!(mode, Body::Empty) {
-                    body(&mut read, &mut uw, mode).await
-                } else {
-                    let (mut writer, mut reader) = tokio::io::duplex(32768);
-                    let decoded = if matches!(mode, Body::Chunked) {
-                        Body::DecodedChunked
-                    } else {
-                        mode
-                    };
-                    tokio::try_join!(
-                        async {
-                            body(&mut read, &mut writer, decoded).await?;
-                            writer.shutdown().await
-                        },
-                        crate::substitution::transform(
-                            &mut reader,
-                            &mut uw,
-                            &body_pairs,
-                            matches!(out_mode, Body::Chunked)
-                        )
-                    )?;
-                    Ok(())
+        let send_body = async {
+            if let Some(data) = buffered {
+                crate::substitution::emit(&mut uw, &data, matches!(out_mode, Body::Chunked))
+                    .await?;
+                if matches!(out_mode, Body::Chunked) {
+                    uw.write_all(b"0\r\n\r\n").await?;
                 }
-            },
-            forward_response(
-                &mut ur,
-                &mut write,
-                &method,
-                close,
-                http10,
-                &state.strip_response_headers
-            )
-        )?;
+                Ok(())
+            } else if body_pairs.is_empty() || matches!(mode, Body::Empty) {
+                body(&mut read, &mut uw, mode).await
+            } else {
+                let (mut writer, mut reader) = tokio::io::duplex(32768);
+                let decoded = if matches!(mode, Body::Chunked) {
+                    Body::DecodedChunked
+                } else {
+                    mode
+                };
+                tokio::try_join!(
+                    async {
+                        body(&mut read, &mut writer, decoded).await?;
+                        writer.shutdown().await
+                    },
+                    crate::substitution::transform(
+                        &mut reader,
+                        &mut uw,
+                        &body_pairs,
+                        matches!(out_mode, Body::Chunked)
+                    )
+                )?;
+                Ok(())
+            }
+        };
+        let eof = if let Some(mut needles) = guarded {
+            needles.extend(state.credentials.reals_for_host(&host));
+            let guarded_result = tokio::time::timeout(GUARD_TIMEOUT, async {
+                send_body.await?;
+                forward_response_guarded(&mut ur, &method, &state.strip_response_headers, &needles)
+                    .await
+            })
+            .await;
+            match guarded_result {
+                Ok(Ok((headers, data))) => {
+                    write.write_all(&headers).await?;
+                    write.write_all(&data).await?;
+                    write.flush().await?;
+                    true
+                }
+                _ => {
+                    state.record(format!(
+                        "deny response-guard {host}:{port} (credential echo blocked)"
+                    ));
+                    write.write_all(b"HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\nConnection: close\r\nX-Proxy-Error: response_guard_blocked\r\nContent-Length: 22\r\n\r\nresponse_guard_blocked").await?;
+                    true
+                }
+            }
+        } else {
+            let (_, eof) = tokio::try_join!(
+                send_body,
+                forward_response(
+                    &mut ur,
+                    &mut write,
+                    &method,
+                    close,
+                    http10,
+                    &state.strip_response_headers
+                )
+            )?;
+            eof
+        };
         if close || eof {
             return Ok(());
         }
@@ -1524,6 +1566,139 @@ fn status_phrase(code: u16) -> &'static str {
         _ => "unknown",
     }
 }
+const GUARD_MAX_BODY: usize = 16 << 20;
+const GUARD_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
+async fn guard_body<R: AsyncBufRead + Unpin>(
+    read: &mut R,
+    mode: Body,
+) -> io::Result<zeroize::Zeroizing<Vec<u8>>> {
+    let mut out = zeroize::Zeroizing::new(Vec::new());
+    match mode {
+        Body::Empty => (),
+        Body::Length(n) => {
+            if n > GUARD_MAX_BODY as u64 {
+                return Err(invalid());
+            }
+            out.resize(n as usize, 0);
+            read.read_exact(&mut out).await?;
+        }
+        Body::Chunked | Body::DecodedChunked => loop {
+            let size = line(read, 8192).await?;
+            let text = std::str::from_utf8(&size).map_err(|_| invalid())?;
+            let size = text.strip_suffix("\r\n").ok_or_else(invalid)?;
+            let n = usize::from_str_radix(size.split(';').next().unwrap_or(""), 16)
+                .map_err(|_| invalid())?;
+            if n == 0 {
+                if line(read, 8192).await? != b"\r\n" {
+                    return Err(invalid());
+                }
+                break;
+            }
+            if n > GUARD_MAX_BODY - out.len() {
+                return Err(invalid());
+            }
+            let start = out.len();
+            out.resize(start + n, 0);
+            read.read_exact(&mut out[start..]).await?;
+            let mut end = [0; 2];
+            read.read_exact(&mut end).await?;
+            if end != *b"\r\n" {
+                return Err(invalid());
+            }
+        },
+        Body::Eof => loop {
+            let mut chunk = zeroize::Zeroizing::new([0; 8192]);
+            let n = read.read(chunk.as_mut()).await?;
+            if n == 0 {
+                break;
+            }
+            if n > GUARD_MAX_BODY - out.len() {
+                return Err(invalid());
+            }
+            out.extend_from_slice(&chunk[..n]);
+        },
+    }
+    Ok(out)
+}
+async fn forward_response_guarded<R: AsyncBufRead + Unpin>(
+    read: &mut R,
+    method: &str,
+    strip: &[String],
+    needles: &[&[u8]],
+) -> io::Result<(zeroize::Zeroizing<Vec<u8>>, zeroize::Zeroizing<Vec<u8>>)> {
+    loop {
+        let bytes = zeroize::Zeroizing::new(head(read).await?);
+        let mut slots = [httparse::EMPTY_HEADER; 128];
+        let mut parsed = httparse::Response::new(&mut slots);
+        if !matches!(parsed.parse(&bytes), Ok(httparse::Status::Complete(_))) {
+            return Err(invalid());
+        }
+        let code = parsed.code.ok_or_else(invalid)?;
+        if code < 100 || code == 101 {
+            return Err(invalid());
+        }
+        if code < 200 {
+            continue;
+        }
+        let mut h = headers(parsed.headers);
+        let no_body = method == "HEAD" || matches!(code, 204 | 304);
+        if !no_body
+            && (get(&h, "trailer").is_some()
+                || get(&h, "content-encoding").is_some_and(|v| !v.eq_ignore_ascii_case("identity")))
+        {
+            return Err(invalid());
+        }
+        let raw = parsed
+            .headers
+            .iter()
+            .map(|h| (h.name.to_ascii_lowercase(), h.value.to_vec()))
+            .collect();
+        let mode = if no_body {
+            Body::Empty
+        } else {
+            framing(&raw, true)?
+        };
+        let data = guard_body(read, mode).await?;
+        h = clean(&h);
+        h.retain(|(name, _)| {
+            !strip.iter().any(|s| s.eq_ignore_ascii_case(name))
+                && !["transfer-encoding", "trailer"].contains(&name.as_str())
+        });
+        let mut output = zeroize::Zeroizing::new(
+            format!("HTTP/1.1 {code} {}\r\n", status_phrase(code)).into_bytes(),
+        );
+        for (name, value) in &h {
+            if !no_body && name == "content-length" {
+                continue;
+            }
+            output.extend_from_slice(name.as_bytes());
+            output.extend_from_slice(b": ");
+            output.extend_from_slice(value);
+            output.extend_from_slice(b"\r\n");
+        }
+        if !h.iter().any(|(name, _)| name == "date") {
+            output.extend_from_slice(
+                format!(
+                    "Date: {}\r\n",
+                    httpdate::fmt_http_date(std::time::SystemTime::now())
+                )
+                .as_bytes(),
+            );
+        }
+        if !no_body {
+            output.extend_from_slice(format!("Content-Length: {}\r\n", data.len()).as_bytes());
+        }
+        // 关闭 guarded 连接，避免 HEAD 的上游违约响应影响后续请求。
+        output.extend_from_slice(b"Connection: close\r\n\r\n");
+        if needles.iter().filter(|n| !n.is_empty()).any(|n| {
+            output.windows(n.len()).any(|w| w == *n) || data.windows(n.len()).any(|w| w == *n)
+        }) {
+            return Err(invalid());
+        }
+        return Ok((output, data));
+    }
+}
+
 async fn forward_response<R: AsyncBufRead + Unpin, W: AsyncWrite + Unpin>(
     read: &mut R,
     write: &mut W,

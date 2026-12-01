@@ -10,6 +10,17 @@ pub fn unsupported(config: &Value) -> Option<String> {
         }
     }
     let mut keys = std::collections::BTreeSet::new();
+    #[cfg(windows)]
+    for pointer in [
+        "/credentials/source",
+        "/credentials/entries",
+        "/credentials/hosts",
+        "/network/tlsTerminate/caKeyDir",
+    ] {
+        if config.pointer(pointer).is_some() {
+            keys.insert(pointer.trim_start_matches('/').replace('/', "."));
+        }
+    }
     if config
         .pointer("/git/safeDirectories")
         .and_then(Value::as_array)

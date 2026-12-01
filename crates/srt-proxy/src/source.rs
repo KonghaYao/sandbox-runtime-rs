@@ -328,6 +328,74 @@ fn compile(
     }
     Ok(out)
 }
+impl SourcePolicy {
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+    pub fn contains_host(&self, host: &str) -> bool {
+        self.hosts.contains_key(host)
+    }
+    pub fn guard(&self, host: &str) -> Option<Vec<&[u8]>> {
+        self.hosts.get(host).filter(|h| h.guarded).map(|h| {
+            h.entries
+                .iter()
+                .map(|&i| self.entries[i].value.bytes())
+                .collect()
+        })
+    }
+    pub fn redact(&self, text: &str) -> String {
+        let mut out = text.to_owned();
+        for e in &self.entries {
+            out = out.replace(e.value.0.as_str(), "[REDACTED]");
+        }
+        out
+    }
+    pub fn mask_env(&self) -> BTreeMap<String, String> {
+        self.entries
+            .iter()
+            .filter_map(|e| {
+                e.env.as_ref().map(|name| {
+                    (
+                        name.clone(),
+                        crate::credential::fake_value(e.value.bytes().len()),
+                    )
+                })
+            })
+            .collect()
+    }
+    pub fn inject(
+        &self,
+        host: &str,
+        headers: &mut Vec<(String, Vec<u8>)>,
+    ) -> Result<Vec<usize>, SourceError> {
+        let mut indices = Vec::new();
+        if let Some(h) = self.hosts.get(host) {
+            for &i in &h.entries {
+                let e = &self.entries[i];
+                let mut value = Zeroizing::new(Vec::with_capacity(
+                    e.before.len() + e.value.bytes().len() + e.after.len(),
+                ));
+                value.extend_from_slice(e.before.as_bytes());
+                value.extend_from_slice(e.value.bytes());
+                value.extend_from_slice(e.after.as_bytes());
+                if value.len() > 8192 || !value.iter().all(|b| (0x20..=0x7e).contains(b)) {
+                    return Err(SourceError::Value {
+                        id: e.id.clone(),
+                        reason: "invalid rendered header",
+                    });
+                }
+                headers.retain(|(name, _)| !name.eq_ignore_ascii_case(&e.header));
+                headers.push((e.header.clone(), value.to_vec()));
+            }
+            for (i, (name, _)) in headers.iter().enumerate() {
+                if h.entries.iter().any(|&j| self.entries[j].header == *name) {
+                    indices.push(i);
+                }
+            }
+        }
+        Ok(indices)
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -419,74 +487,5 @@ mod tests {
         assert!(err.to_string().contains("token"));
         assert_eq!(fcntl(r, FcntlArg::F_GETFD), Err(Errno::EBADF));
         close(w).unwrap();
-    }
-}
-
-impl SourcePolicy {
-    pub fn is_empty(&self) -> bool {
-        self.entries.is_empty()
-    }
-    pub fn contains_host(&self, host: &str) -> bool {
-        self.hosts.contains_key(host)
-    }
-    pub fn guard(&self, host: &str) -> Option<Vec<&[u8]>> {
-        self.hosts.get(host).filter(|h| h.guarded).map(|h| {
-            h.entries
-                .iter()
-                .map(|&i| self.entries[i].value.bytes())
-                .collect()
-        })
-    }
-    pub fn redact(&self, text: &str) -> String {
-        let mut out = text.to_owned();
-        for e in &self.entries {
-            out = out.replace(e.value.0.as_str(), "[REDACTED]");
-        }
-        out
-    }
-    pub fn mask_env(&self) -> BTreeMap<String, String> {
-        self.entries
-            .iter()
-            .filter_map(|e| {
-                e.env.as_ref().map(|name| {
-                    (
-                        name.clone(),
-                        crate::credential::fake_value(e.value.bytes().len()),
-                    )
-                })
-            })
-            .collect()
-    }
-    pub fn inject(
-        &self,
-        host: &str,
-        headers: &mut Vec<(String, Vec<u8>)>,
-    ) -> Result<Vec<usize>, SourceError> {
-        let mut indices = Vec::new();
-        if let Some(h) = self.hosts.get(host) {
-            for &i in &h.entries {
-                let e = &self.entries[i];
-                let mut value = Zeroizing::new(Vec::with_capacity(
-                    e.before.len() + e.value.bytes().len() + e.after.len(),
-                ));
-                value.extend_from_slice(e.before.as_bytes());
-                value.extend_from_slice(e.value.bytes());
-                value.extend_from_slice(e.after.as_bytes());
-                if value.len() > 8192 || !value.iter().all(|b| (0x20..=0x7e).contains(b)) {
-                    return Err(SourceError::Value {
-                        id: e.id.clone(),
-                        reason: "invalid rendered header",
-                    });
-                }
-                headers.retain(|(name, _)| !name.eq_ignore_ascii_case(&e.header));
-                headers.push((e.header.clone(), value.to_vec()));
-            }
-            for (i, (name, _)) in headers.iter().enumerate() {
-                if h.entries.iter().any(|&j| self.entries[j].header == *name) {
-                    indices.push(i);
-                }
-            }
-        }
-        Ok(indices)
     }
 }
