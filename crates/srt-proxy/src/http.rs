@@ -1102,6 +1102,7 @@ async fn serve_inner_with_watchdog(
         for (_, value) in &mut forward {
             *value = crate::credential::substitute(value, &pairs);
         }
+        let mut forward = zeroize::Zeroizing::new(forward);
         let guarded = state.source.guard(&host);
         if guarded.is_some() {
             forward.retain(|(name, _)| name != "accept-encoding");
@@ -1263,16 +1264,22 @@ async fn serve_inner_with_watchdog(
             needles.extend(state.credentials.reals_for_host(&host));
             let guarded_result = tokio::time::timeout(GUARD_TIMEOUT, async {
                 send_body.await?;
-                forward_response_guarded(&mut ur, &method, &state.strip_response_headers, &needles)
-                    .await
+                forward_response_guarded(
+                    &mut ur,
+                    &method,
+                    close,
+                    &state.strip_response_headers,
+                    &needles,
+                )
+                .await
             })
             .await;
             match guarded_result {
-                Ok(Ok((headers, data))) => {
+                Ok(Ok((headers, data, eof))) => {
                     write.write_all(&headers).await?;
                     write.write_all(&data).await?;
                     write.flush().await?;
-                    true
+                    eof
                 }
                 _ => {
                     state.record(format!(
@@ -1623,9 +1630,14 @@ async fn guard_body<R: AsyncBufRead + Unpin>(
 async fn forward_response_guarded<R: AsyncBufRead + Unpin>(
     read: &mut R,
     method: &str,
+    close: bool,
     strip: &[String],
     needles: &[&[u8]],
-) -> io::Result<(zeroize::Zeroizing<Vec<u8>>, zeroize::Zeroizing<Vec<u8>>)> {
+) -> io::Result<(
+    zeroize::Zeroizing<Vec<u8>>,
+    zeroize::Zeroizing<Vec<u8>>,
+    bool,
+)> {
     loop {
         let bytes = zeroize::Zeroizing::new(head(read).await?);
         let mut slots = [httparse::EMPTY_HEADER; 128];
@@ -1688,14 +1700,20 @@ async fn forward_response_guarded<R: AsyncBufRead + Unpin>(
         if !no_body {
             output.extend_from_slice(format!("Content-Length: {}\r\n", data.len()).as_bytes());
         }
-        // 关闭 guarded 连接，避免 HEAD 的上游违约响应影响后续请求。
-        output.extend_from_slice(b"Connection: close\r\n\r\n");
+        let eof = close
+            || matches!(mode, Body::Eof)
+            || method == "HEAD" && get(&h, "content-length").is_some();
+        output.extend_from_slice(if eof {
+            b"Connection: close\r\n\r\n"
+        } else {
+            b"Connection: keep-alive\r\nKeep-Alive: timeout=5\r\n\r\n"
+        });
         if needles.iter().filter(|n| !n.is_empty()).any(|n| {
             output.windows(n.len()).any(|w| w == *n) || data.windows(n.len()).any(|w| w == *n)
         }) {
             return Err(invalid());
         }
-        return Ok((output, data));
+        return Ok((output, data, eof));
     }
 }
 

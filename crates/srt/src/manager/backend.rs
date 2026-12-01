@@ -200,7 +200,7 @@ pub fn run(
     let external_ca = if external.is_some() {
         config
             .pointer("/network/tlsTerminate")
-            .map(srt_proxy::mitm::MitmCa::create)
+            .map(|_| srt_proxy::mitm::MitmCa::create_checked(config))
             .transpose()
             .map_err(|e| format!("Error: {e}\n"))?
     } else {
@@ -282,7 +282,9 @@ pub fn run(
             protected_read: both_spellings(
                 ca.map(|ca| {
                     [&ca.cert_path, &ca.key_path]
-                        .iter()
+                        .into_iter()
+                        .map(std::path::PathBuf::as_path)
+                        .chain(ca.key_dir())
                         .map(|p| {
                             srt_platform::macos::Entry::literal(path::normalize(
                                 &p.to_string_lossy(),
@@ -294,6 +296,16 @@ pub fn run(
                         .collect()
                 })
                 .unwrap_or_default(),
+                ListKind::Deny,
+            ),
+            protected_write: both_spellings(
+                ca.and_then(|ca| ca.key_dir())
+                    .map(|p| {
+                        vec![srt_platform::macos::Entry::literal(
+                            p.to_string_lossy().into_owned(),
+                        )]
+                    })
+                    .unwrap_or_default(),
                 ListKind::Deny,
             ),
             write_roots: entries(&writes, ListKind::Allow, home, &cwd),
@@ -420,6 +432,9 @@ pub fn run(
             );
         }
         if let Some(ca) = ca {
+            if let Some(dir) = ca.key_dir() {
+                protected.push(dir.to_string_lossy().into_owned());
+            }
             protected.extend([
                 ca.cert_path.to_string_lossy().into_owned(),
                 ca.key_path.to_string_lossy().into_owned(),

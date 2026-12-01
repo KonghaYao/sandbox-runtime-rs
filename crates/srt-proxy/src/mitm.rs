@@ -31,6 +31,108 @@ fn error(message: &str) -> io::Error {
         format!("tlsTerminate: {message}"),
     )
 }
+fn checked_key_directory(path: &Path, config: &Value, create: bool) -> io::Result<PathBuf> {
+    use std::os::unix::fs::{DirBuilderExt, MetadataExt};
+    if !path.is_absolute()
+        || path
+            .components()
+            .any(|c| c == std::path::Component::ParentDir)
+    {
+        return Err(error(
+            "credentials.caKeyDir must be absolute without parent components",
+        ));
+    }
+    // 逐段拒绝符号链接，避免 canonicalize 隐藏了不安全的原始路径。
+    for ancestor in path.ancestors() {
+        match fs::symlink_metadata(ancestor) {
+            Ok(m) if m.file_type().is_symlink() => {
+                return Err(error("credentials.caKeyDir cannot contain symbolic links"));
+            }
+            Ok(_) => (),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => (),
+            Err(e) => return Err(e),
+        }
+    }
+    let overlap = |a: &Path, b: &Path| a.starts_with(b) || b.starts_with(a);
+    let resolve = |path: &Path| -> io::Result<PathBuf> {
+        let way = srt_core::util::real_path::way_to(
+            path.to_str()
+                .ok_or_else(|| error("credentials.caKeyDir requires UTF-8 paths"))?,
+        )?;
+        if way
+            .not_there
+            .as_ref()
+            .is_some_and(|e| e.kind() != io::ErrorKind::NotFound)
+        {
+            return Err(error("credentials.caKeyDir cannot resolve path"));
+        }
+        let mut out = PathBuf::from(if way.real.is_empty() { "/" } else { &way.real });
+        for part in way.rest {
+            out.push(part);
+        }
+        Ok(out)
+    };
+    let candidate = resolve(path)?;
+    let mut roots = vec![
+        PathBuf::from("/tmp"),
+        PathBuf::from("/var/tmp"),
+        PathBuf::from("/dev/shm"),
+        std::env::temp_dir(),
+    ];
+    if let Some(tmp) = std::env::var_os("TMPDIR") {
+        roots.push(tmp.into());
+    }
+    for root in roots {
+        let canonical = fs::canonicalize(&root).unwrap_or(root);
+        if overlap(&candidate, &canonical) {
+            return Err(error("credentials.caKeyDir overlaps a temporary root"));
+        }
+    }
+    let cwd = std::env::current_dir()?;
+    if cwd.starts_with(&candidate)
+        || std::env::var_os("HOME").is_some_and(|h| Path::new(&h).starts_with(&candidate))
+    {
+        return Err(error("credentials.caKeyDir cannot contain cwd or home"));
+    }
+    for entry in config["filesystem"]["allowWrite"]
+        .as_array()
+        .into_iter()
+        .flatten()
+    {
+        let raw = entry
+            .as_str()
+            .or_else(|| entry["path"].as_str())
+            .ok_or_else(|| error("credentials.caKeyDir cannot check allowWrite"))?;
+        if raw.contains(['*', '?', '[']) {
+            return Err(error(
+                "credentials.caKeyDir cannot prove isolation from allowWrite glob",
+            ));
+        }
+        let home = std::env::var("HOME").unwrap_or_default();
+        let normalized = srt_core::path::normalize(raw, true, &home, &cwd);
+        let root = resolve(Path::new(&normalized))?;
+        if overlap(&candidate, &root) {
+            return Err(error("credentials.caKeyDir overlaps allowWrite"));
+        }
+    }
+    if !path.exists() && create {
+        fs::DirBuilder::new()
+            .recursive(true)
+            .mode(0o700)
+            .create(path)?;
+    }
+    let meta = fs::symlink_metadata(path)?;
+    if !meta.is_dir()
+        || meta.uid() != nix::unistd::geteuid().as_raw()
+        || meta.mode() & 0o777 != 0o700
+    {
+        return Err(error(
+            "credentials.caKeyDir must be an euid-owned directory with mode 0700",
+        ));
+    }
+    fs::canonicalize(path)
+}
+
 fn crypto_error(_: impl std::fmt::Display) -> io::Error {
     error("invalid CA certificate or RSA private key")
 }
@@ -71,6 +173,8 @@ fn write_file(path: &Path, bytes: &[u8], mode: u32) -> io::Result<()> {
 // 不派生 Debug：私钥仅保留在进程内或权限为 0600 的 CA 文件中。
 pub struct MitmCa {
     _directory: TempDir,
+    _key_run: Option<TempDir>,
+    key_directory: Option<PathBuf>,
     pub cert_path: PathBuf,
     pub key_path: PathBuf,
     pub trust_bundle_path: PathBuf,
@@ -107,10 +211,72 @@ impl MitmCa {
         }
         Self::create_inner(&serde_json::json!({}), Some(pem))
     }
+    pub fn key_dir(&self) -> Option<&Path> {
+        self.key_directory.as_deref()
+    }
+    pub fn create_checked(config: &Value) -> io::Result<Self> {
+        let options = &config["network"]["tlsTerminate"];
+        let source = config.pointer("/credentials/source").is_some();
+        if options.get("caKeyDir").is_some()
+            && (options.get("caKeyPath").is_some() || options.get("caCertPath").is_some())
+        {
+            return Err(error(
+                "credentials.caKeyDir cannot be combined with explicit CA paths",
+            ));
+        }
+        let checked = options["caKeyDir"]
+            .as_str()
+            .map(|p| (Path::new(p), true))
+            .or_else(|| {
+                source
+                    .then(|| {
+                        options["caKeyPath"]
+                            .as_str()
+                            .and_then(|p| Path::new(p).parent())
+                    })
+                    .flatten()
+                    .map(|p| (p, false))
+            });
+        let Some((directory, create)) = checked else {
+            if source {
+                return Err(error("credentials.source requires a private CA directory"));
+            }
+            return Self::create(options);
+        };
+        if config["filesystem"]["disabled"] == true {
+            return Err(error("credentials.source requires filesystem isolation"));
+        }
+        let directory = checked_key_directory(directory, config, create)?;
+        if !create {
+            let key = fs::symlink_metadata(options["caKeyPath"].as_str().unwrap_or(""))?;
+            use std::os::unix::fs::MetadataExt;
+            if !key.is_file()
+                || key.uid() != nix::unistd::geteuid().as_raw()
+                || ![0o600, 0o400].contains(&(key.mode() & 0o777))
+            {
+                return Err(error(
+                    "credentials.source caKeyPath must be owned by euid and mode 0600 or 0400",
+                ));
+            }
+        }
+        let mut ca = Self::create_inner(options, None)?;
+        ca.key_directory = Some(directory);
+        Ok(ca)
+    }
     pub fn create(options: &Value) -> io::Result<Self> {
         Self::create_inner(options, None)
     }
     fn create_inner(options: &Value, pem: Option<&str>) -> io::Result<Self> {
+        let key_run = options["caKeyDir"]
+            .as_str()
+            .map(|p| {
+                let run = tempfile::Builder::new()
+                    .prefix("srt-ca-run-")
+                    .tempdir_in(p)?;
+                fs::set_permissions(run.path(), fs::Permissions::from_mode(0o700))?;
+                Ok::<_, io::Error>(run)
+            })
+            .transpose()?;
         let directory = tempfile::Builder::new()
             .prefix("srt-ca-")
             .tempdir_in(std::env::var_os("TMPDIR").unwrap_or_else(|| "/tmp".into()))?;
@@ -143,9 +309,14 @@ impl MitmCa {
                 ];
                 let cert = params.clone().self_signed(&key).map_err(crypto_error)?;
                 let cert_path = directory.path().join("ca.crt");
-                let key_path = directory.path().join("ca.key");
+                let key_path = key_run
+                    .as_ref()
+                    .map_or(directory.path(), TempDir::path)
+                    .join("ca.key");
                 write_file(&cert_path, cert.pem().as_bytes(), 0o644)?;
-                write_file(&key_path, key.serialize_pem().as_bytes(), 0o600)?;
+                let serialized = zeroize::Zeroizing::new(key.serialize_pem());
+                write_file(&key_path, serialized.as_bytes(), 0o600)?;
+                fs::set_permissions(&key_path, fs::Permissions::from_mode(0o600))?;
                 (params, key, cert.der().clone(), cert_path, key_path)
             }
             (Some(cert_path), Some(key_path)) => {
@@ -263,6 +434,8 @@ impl MitmCa {
             .collect();
         Ok(Self {
             _directory: directory,
+            _key_run: key_run,
+            key_directory: None,
             cert_path,
             key_path,
             trust_bundle_path,

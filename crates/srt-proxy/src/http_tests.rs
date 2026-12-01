@@ -20,12 +20,13 @@ async fn guarded_responses_are_bounded_identity_only_and_scan_decoded_chunks() {
     ];
     for (bytes, accepted) in cases {
         let mut read = BufReader::new(*bytes);
-        let result = forward_response_guarded(&mut read, "GET", &[], &[b"fixture-token"]).await;
+        let result =
+            forward_response_guarded(&mut read, "GET", false, &[], &[b"fixture-token"]).await;
         assert_eq!(result.is_ok(), *accepted);
     }
     let mut read = BufReader::new(b"HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n".as_slice());
     assert!(
-        forward_response_guarded(&mut read, "HEAD", &[], &[b"fixture-token"])
+        forward_response_guarded(&mut read, "HEAD", false, &[], &[b"fixture-token"])
             .await
             .is_ok()
     );

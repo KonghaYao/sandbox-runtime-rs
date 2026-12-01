@@ -59,9 +59,7 @@ impl Proxy {
         policy.credentials = Arc::new(credentials);
         policy.source = Arc::new(source);
         if config.pointer("/network/tlsTerminate").is_some() {
-            policy.ca = Some(Arc::new(mitm::MitmCa::create(
-                &config["network"]["tlsTerminate"],
-            )?));
+            policy.ca = Some(Arc::new(mitm::MitmCa::create_checked(&config)?));
         }
         let mut random = [0; 16];
         fs::File::open("/dev/urandom")?.read_exact(&mut random)?;

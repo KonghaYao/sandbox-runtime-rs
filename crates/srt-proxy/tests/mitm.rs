@@ -3,6 +3,62 @@ use srt_proxy::mitm::MitmCa;
 use std::{fs, os::unix::fs::PermissionsExt, process::Command, sync::Arc};
 
 #[test]
+fn private_key_directory_permissions_and_cleanup() {
+    let root = tempfile::Builder::new()
+        .prefix("srt-private-ca-test-")
+        .tempdir_in(std::env::current_dir().unwrap())
+        .unwrap();
+    let key_dir = root.path().join("private/keys");
+    let config =
+        json!({"network":{"tlsTerminate":{"caKeyDir":key_dir}},"filesystem":{"allowWrite":[]}});
+    let ca = MitmCa::create_checked(&config).unwrap();
+    assert_eq!(ca.key_dir(), Some(key_dir.as_path()));
+    assert_eq!(
+        fs::metadata(&key_dir).unwrap().permissions().mode() & 0o777,
+        0o700
+    );
+    assert_eq!(
+        fs::metadata(ca.key_path.parent().unwrap())
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o777,
+        0o700
+    );
+    assert_eq!(
+        fs::metadata(&ca.key_path).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(
+        !ca.key_path
+            .starts_with(ca.trust_bundle_path.parent().unwrap())
+    );
+    let run = ca.key_path.parent().unwrap().to_owned();
+    drop(ca);
+    assert!(!run.exists());
+    assert!(key_dir.exists());
+    fs::set_permissions(&key_dir, fs::Permissions::from_mode(0o755)).unwrap();
+    assert!(MitmCa::create_checked(&config).is_err());
+    fs::set_permissions(&key_dir, fs::Permissions::from_mode(0o700)).unwrap();
+    let link = root.path().join("link");
+    std::os::unix::fs::symlink(&key_dir, &link).unwrap();
+    assert!(
+        MitmCa::create_checked(&json!({"network":{"tlsTerminate":{"caKeyDir":link}}})).is_err()
+    );
+    for dir in ["/tmp/ca", "/var/tmp/ca", "/dev/shm/ca", "/", "relative"] {
+        assert!(
+            MitmCa::create_checked(&json!({"network":{"tlsTerminate":{"caKeyDir":dir}}})).is_err()
+        );
+    }
+    let mut disabled = config.clone();
+    disabled["filesystem"]["disabled"] = json!(true);
+    assert!(MitmCa::create_checked(&disabled).is_err());
+    let mut writable = config;
+    writable["filesystem"]["allowWrite"] = json!([root.path()]);
+    assert!(MitmCa::create_checked(&writable).is_err());
+}
+
+#[test]
 fn ca_properties_bundle_crl_cache_and_cleanup() {
     let ca = MitmCa::create(&json!({})).unwrap();
     let dir = ca.trust_bundle_path.parent().unwrap().to_owned();
