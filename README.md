@@ -16,7 +16,7 @@ srt --version
 Pin a specific release:
 
 ```sh
-mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.1'
+mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.2'
 ```
 
 `exe=srt` is required because the archive's executable is named `srt`, while the ubi backend looks for the repository name by default.
