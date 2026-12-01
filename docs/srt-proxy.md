@@ -1,7 +1,8 @@
 # srt-proxy: SRT's HTTP proxy with an external decider
 
-`srt proxy` 内置于 Rust 单二进制 `srt`，无需 Node 或 Bun；同时兼容
-`argv[0]=srt-proxy`（例如通过同名符号链接启动）。它独立运行 HTTP 代理，不启动沙箱子进程。
+`srt proxy` is built into the Rust single binary `srt` and needs neither Node nor Bun. It
+also honors `argv[0]=srt-proxy` (for example, when launched through a symlink of that name).
+It runs the HTTP proxy on its own and does not start a sandboxed child process.
 
 The proxy runs without a sandboxed child. An embedding host runs the workload elsewhere (a VM, a
 container, another sandbox) and points the workload's traffic at the proxy.
@@ -39,18 +40,18 @@ srt-proxy --lifeline-fd 3 --listen-fd 4 --decider-fd 5 --ca-fd 6 \
   --strip-response-header set-cookie set-cookie2
 ```
 
-从源码构建整个二进制即可，无需单独构建代理：
+Building the whole binary from source is enough; no separate proxy build is needed:
 
 ```sh
 cargo build -p srt --release --locked
 target/release/srt proxy --help
 ```
 
-上例也可直接使用 `srt proxy --lifeline-fd 3 ...`，不要求安装独立的
-`srt-proxy` 文件。原有 decider 协议 **version 1** 保持不变。
-`--decider-fd` 接收双向 socket；`--decider-in` / `--decider-out` 支持独立管道。
-未提供 `--ca-fd` 时仅服务明文 HTTP，拒绝所有 CONNECT。
-Windows 运行能力仍为 **UNVERIFIED**；继承文件描述符的集成方式不能视为已在 Windows 验收。
+The example above can also be run directly as `srt proxy --lifeline-fd 3 ...`; a separate
+`srt-proxy` file does not need to be installed. The existing decider protocol **version 1** is unchanged.
+`--decider-fd` takes a bidirectional socket; `--decider-in` / `--decider-out` support separate pipes.
+Without `--ca-fd`, only plaintext HTTP is served and every CONNECT is refused.
+Windows runtime capability remains **UNVERIFIED**; inherited-file-descriptor integration should not be considered validated on Windows.
 
 The proxy serves the listener only after the decider's hello has arrived.
 It exits when the lifeline ends, when the decider's stream ends or breaks
@@ -61,7 +62,7 @@ N makes the proxy write a line `srt-proxy rss <bytes>`, its resident set
 size, to stderr every N milliseconds, for hosts that cannot read another
 process's memory use.
 
-代理直接以 `405`（deny code `method_refused`）拒绝 `TRACE` 和 `TRACK`，无论是明文 HTTP 还是 TLS 终止后的请求，都不询问 decider，以免回显 decider 注入的凭证。对于带请求体（非零 `Content-Length` 或 chunked）的 `GET`、`HEAD`、`OPTIONS`，若 decider 返回 `need_body`，则以 `403`（deny code `bodyless_method_body`）拒绝，不向上游发送请求，避免 decider 检查空请求体后实际转发非空请求体。
+The proxy refuses `TRACE` and `TRACK` directly with `405` (deny code `method_refused`), whether the request is plaintext HTTP or arrives after TLS termination, and does not ask the decider, so that credentials injected by the decider are never echoed back. For `GET`, `HEAD` and `OPTIONS` with a request body (non-zero `Content-Length` or chunked), if the decider returns `need_body`, the request is refused with `403` (deny code `bodyless_method_body`) without being sent upstream, so the decider cannot inspect an empty request body while a non-empty one is actually forwarded.
 
 ## Decider protocol, version 1
 
@@ -303,15 +304,15 @@ service only to itself.
 | Request bodies held for the decider at once                        | 64 MiB, counting each at its Content-Length or else at `max`; past it, 503 `decider_unavailable`            |
 | Frames written to the decider and not yet read by it               | About 117 MiB; past it the decider counts as dead                                                           |
 | Buffered request bodies and response queues across all connections | 256 MiB together                                                                                            |
-| Per connection                                                     | 客户端发送队列上限 1 MiB；请求体通过有界缓冲与背压传输 |
+| Per connection                                                     | Client send queue capped at 1 MiB; request bodies travel through bounded buffers with backpressure |
 | Leaf certificates                                                  | the 256 most recently used names; all share one key, so a new name costs a signature, not a key generation  |
 
 These are fixed in srt-proxy. SRT's full sandbox mode sets the tunnel cap and
 the handshake deadline with `network.tlsTerminate.maxTunnels` and
-`handshakeTimeoutMs`（安全模型概述见 [README](../README.md#安全模型)）。
+`handshakeTimeoutMs` (for an overview of the security model, see [README](../README.md#security-model)).
 
-上游读取缓慢时，对客户端上传施加背压；客户端读取缓慢时，对上游响应施加背压，
-避免无界缓冲。Rust 内置代理不依赖 Node/Bun 的 HTTP server 或队列行为。
+When the upstream reads slowly, backpressure is applied to the client's upload; when the client reads slowly, backpressure is applied to the upstream response,
+avoiding unbounded buffering. The built-in Rust proxy does not depend on the Node/Bun HTTP server or queue behavior.
 
 Known limitation: a `body` frame is not chunked. One frame carries the whole
 body, up to the largest `max` of 32 MiB (about 43 MiB as base64), and the
