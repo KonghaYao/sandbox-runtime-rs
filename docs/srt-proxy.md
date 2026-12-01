@@ -51,6 +51,8 @@ The example above can also be run directly as `srt proxy --lifeline-fd 3 ...`; a
 `srt-proxy` file does not need to be installed. The existing decider protocol **version 1** is unchanged.
 `--decider-fd` takes a bidirectional socket; `--decider-in` / `--decider-out` support separate pipes.
 Without `--ca-fd`, only plaintext HTTP is served and every CONNECT is refused.
+
+`--ca-fd` 仅是 proxy-only 模式的 CA PEM 输入，不是 workload secret-source。`credentials.source/entries/hosts` 和 `network.tlsTerminate.caKeyDir` 属于 `srt run` 的 settings，不能用来配置此 decider 代理；独立代理的宿主仍负责保护 CA 与所有继承描述符。
 Windows runtime capability remains **UNVERIFIED**; inherited-file-descriptor integration should not be considered validated on Windows.
 
 The proxy serves the listener only after the decider's hello has arrived.
