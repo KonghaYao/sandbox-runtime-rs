@@ -1,0 +1,12 @@
+sandbox-runtime-rs
+
+This product includes software developed at Anthropic PBC (https://github.com/anthropics/sandbox-runtime), licensed under the Apache License, Version 2.0.
+
+Copyright 2025 Anthropic
+
+本项目派生自 Anthropic sandbox-runtime v0.0.83，对原 TypeScript 源码进行了修改与 Rust 重实现，将命令行、平台沙箱、网络代理与相关功能整合为单个 srt 可执行文件。上述上游版权声明保留自原项目 LICENSE。
+
+Rust 移植及修改部分：
+Copyright 2026 KonghaYao and contributors
+
+本项目按照 Apache License, Version 2.0 分发；完整许可条款见随附的 LICENSE 文件。

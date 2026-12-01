@@ -1,6 +1,0 @@
-warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
-package:   /tmp/srt-phase6-ry0q6fkc/source/vendor/srt-win-src/Cargo.toml
-workspace: /tmp/srt-phase6-ry0q6fkc/source/Cargo.toml
-    Updating crates.io index
-error: cannot update the lock file /tmp/srt-phase6-ry0q6fkc/source/Cargo.lock because --locked was passed to prevent this
-help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.

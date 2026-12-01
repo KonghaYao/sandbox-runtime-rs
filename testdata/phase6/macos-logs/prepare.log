@@ -1,8 +1,0 @@
-warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
-package:   /private/tmp/srt-phase6-ive7eoja/source/vendor/srt-win-src/Cargo.toml
-workspace: /private/tmp/srt-phase6-ive7eoja/source/Cargo.toml
-    Checking srt-core v0.0.83 (/private/tmp/srt-phase6-ive7eoja/source/crates/srt-core)
-    Checking srt-proxy v0.0.83 (/private/tmp/srt-phase6-ive7eoja/source/crates/srt-proxy)
-    Checking srt-platform v0.0.83 (/private/tmp/srt-phase6-ive7eoja/source/crates/srt-platform)
-    Checking srt v0.0.83 (/private/tmp/srt-phase6-ive7eoja/source/crates/srt)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.39s

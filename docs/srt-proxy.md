@@ -1,7 +1,9 @@
 # srt-proxy: SRT's HTTP proxy with an external decider
 
-`srt-proxy` (also `srt proxy`) runs SRT's HTTP proxy on its own, with no
-sandboxed child. An embedding host runs the workload elsewhere (a VM, a
+`srt proxy` 内置于 Rust 单二进制 `srt`，无需 Node 或 Bun；同时兼容
+`argv[0]=srt-proxy`（例如通过同名符号链接启动）。它独立运行 HTTP 代理，不启动沙箱子进程。
+
+The proxy runs without a sandboxed child. An embedding host runs the workload elsewhere (a VM, a
 container, another sandbox) and points the workload's traffic at the proxy.
 Every request the proxy would forward is first decided by a separate
 process, the **decider**, which the host also runs. The proxy holds no
@@ -37,21 +39,18 @@ srt-proxy --lifeline-fd 3 --listen-fd 4 --decider-fd 5 --ca-fd 6 \
   --strip-response-header set-cookie set-cookie2
 ```
 
-`bun run build:srt-proxy` compiles a single executable (with `.env`,
-`bunfig.toml`, `tsconfig.json` and `package.json` autoloading off), and
-`bun run build:srt-proxy-node` a single-file Node bundle. The proxy needs
-Node 22.12 or later (the package's `engines` floor), or Bun 1.4 or
-later: an older Bun cannot take a handed listening socket
-and cannot terminate TLS in-process. Given `--ca-fd`, the proxy refuses to
-start there, with
-`srt proxy: tlsTerminate needs Node, or Bun 1.4 or later (this is Bun <version>)`
-on stderr and exit code 2. Without `--ca-fd`, on a loopback `--listen`, it
-serves plain HTTP only and refuses every CONNECT.
-Under Node, the two-stream form (`--decider-in`/`--decider-out`) fails at
-start on pipes, anonymous or named, with
-`decider unavailable: write error: read ENOTCONN` and exit code 2; hand Node
-a socket pair, or use the single-descriptor `--decider-fd` form. Bun and the
-compiled binary take pipes in either form.
+从源码构建整个二进制即可，无需单独构建代理：
+
+```sh
+cargo build -p srt --release --locked
+target/release/srt proxy --help
+```
+
+上例也可直接使用 `srt proxy --lifeline-fd 3 ...`，不要求安装独立的
+`srt-proxy` 文件。原有 decider 协议 **version 1** 保持不变。
+`--decider-fd` 接收双向 socket；`--decider-in` / `--decider-out` 支持独立管道。
+未提供 `--ca-fd` 时仅服务明文 HTTP，拒绝所有 CONNECT。
+Windows 运行能力仍为 **UNVERIFIED**；继承文件描述符的集成方式不能视为已在 Windows 验收。
 
 The proxy serves the listener only after the decider's hello has arrived.
 It exits when the lifeline ends, when the decider's stream ends or breaks
@@ -62,7 +61,7 @@ N makes the proxy write a line `srt-proxy rss <bytes>`, its resident set
 size, to stderr every N milliseconds, for hosts that cannot read another
 process's memory use.
 
-The proxy refuses `TRACE` and `TRACK` requests itself with `405` (deny code `method_refused`), on plain HTTP and inside a terminated tunnel, without asking the decider: their response echoes the request, which would return a decider-supplied credential to the client. In practice a `TRACK` request does not get that far: the HTTP parser of Node and of Bun 1.4 rejects it as an unknown method and answers `400` with no deny code before any proxy code runs (under Bun 1.3 the connection is closed without an answer), so the `405` is what a `TRACE` gets, and what a `TRACK` would get on a runtime whose parser let it through. A `need_body` for a `GET`, `HEAD` or `OPTIONS` request that carries a body (a non-zero `Content-Length`, or any chunked content) is refused with `403` (deny code `bodyless_method_body`) and nothing is sent upstream: those methods are judged without their body, so the proxy will not show the decider an empty one and then forward the real one.
+代理直接以 `405`（deny code `method_refused`）拒绝 `TRACE` 和 `TRACK`，无论是明文 HTTP 还是 TLS 终止后的请求，都不询问 decider，以免回显 decider 注入的凭证。对于带请求体（非零 `Content-Length` 或 chunked）的 `GET`、`HEAD`、`OPTIONS`，若 decider 返回 `need_body`，则以 `403`（deny code `bodyless_method_body`）拒绝，不向上游发送请求，避免 decider 检查空请求体后实际转发非空请求体。
 
 ## Decider protocol, version 1
 
@@ -304,18 +303,15 @@ service only to itself.
 | Request bodies held for the decider at once                        | 64 MiB, counting each at its Content-Length or else at `max`; past it, 503 `decider_unavailable`            |
 | Frames written to the decider and not yet read by it               | About 117 MiB; past it the decider counts as dead                                                           |
 | Buffered request bodies and response queues across all connections | 256 MiB together                                                                                            |
-| Per connection                                                     | 1 MiB queued for the client; under Bun, 4 MiB of request body (Node's own backpressure bounds it otherwise) |
+| Per connection                                                     | 客户端发送队列上限 1 MiB；请求体通过有界缓冲与背压传输 |
 | Leaf certificates                                                  | the 256 most recently used names; all share one key, so a new name costs a signature, not a key generation  |
 
 These are fixed in srt-proxy. SRT's full sandbox mode sets the tunnel cap and
 the handshake deadline with `network.tlsTerminate.maxTunnels` and
-`handshakeTimeoutMs` (see the [README](../README.md#tls-termination)).
+`handshakeTimeoutMs`（安全模型概述见 [README](../README.md#安全模型)）。
 
-A slow upstream holds back the client's upload, and a slow client holds back
-the upstream's response, rather than the proxy buffering either. Under Bun,
-whose HTTP server for a handed-in connection keeps reading a paused request
-and reports room to write while its socket's queue grows, the proxy pauses
-the socket and watches the queue itself.
+上游读取缓慢时，对客户端上传施加背压；客户端读取缓慢时，对上游响应施加背压，
+避免无界缓冲。Rust 内置代理不依赖 Node/Bun 的 HTTP server 或队列行为。
 
 Known limitation: a `body` frame is not chunked. One frame carries the whole
 body, up to the largest `max` of 32 MiB (about 43 MiB as base64), and the

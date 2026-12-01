@@ -1,2 +1,0 @@
-ts SIGINT sleep3 code 0 dt 3.01 out 'READY\nDONE\n' err ''
-rs SIGINT sleep3 code 0 dt 0.0 out 'READY\n' err ''

@@ -1,6 +1,0 @@
-PASS cleanup normal exit {"code": 0, "stdout": "READY\n", "stderr": "", "new_procs": {}, "new_tmp": [], "placeholder_exists": false}
-PASS cleanup SIGTERM {"ready": "READY\n", "code": 0, "stdout": "", "stderr": "", "new_procs": {}, "new_tmp": []}
-PASS cleanup SIGINT {"code": 0, "stdout": "", "stderr": "", "new_procs": {}, "new_tmp": []}
-PASS cleanup mount-plan refusal {"code": 1, "stdout": "", "stderr": "Error: Linux deny glob expansion is not implemented in Phase 5a: **/.env\n", "new_procs": {}, "new_tmp": []}
-PASS cleanup bwrap exec failure {"code": 42, "stdout": "", "stderr": "", "new_procs": {}, "new_tmp": []}
-TOTAL 5 PASS 5
