@@ -24,10 +24,9 @@ impl FdStream {
                 nix::fcntl::OFlag::from_bits_truncate(flags) | nix::fcntl::OFlag::O_NONBLOCK,
             ),
         )?;
-        // SAFETY: OwnedFd 独占复制的 fd，注册期间不会关闭或替换它。
-        #[allow(unsafe_code)]
-        let registered =
-            unsafe { AsyncFd::register(fd) }.map_err(|e| io::Error::other(e.to_string()))?;
+        // `AsyncFd::register` is absent in the tokio 1.53 line that Peri pins;
+        // `try_new` is the portable safe registration path on both versions.
+        let registered = AsyncFd::try_new(fd).map_err(|e| io::Error::other(e.to_string()))?;
         Ok(Self(registered))
     }
 }
