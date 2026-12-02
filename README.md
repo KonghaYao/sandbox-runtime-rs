@@ -28,7 +28,7 @@ srt --version
 Pin a specific release for reproducible deployments:
 
 ```sh
-mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.2'
+mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.3'
 ```
 
 `exe=srt` is required: the archive contains an executable named `srt`, whereas the ubi backend
@@ -43,7 +43,7 @@ and retry the desired version:
 
 ```sh
 mise cache clear
-mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.2'
+mise use -g 'ubi:KonghaYao/sandbox-runtime-rs[exe=srt]@v0.0.83-rs.3'
 ```
 
 ### Release assets
