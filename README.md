@@ -330,7 +330,8 @@ crates/
 - `srt` loads settings, starts proxies and bridges, runs the command, and reports its status.
 
 These crate boundaries describe the implementation, not a supported Node embedding interface.
-See [Implementation Details](#implementation-details) for the relevant Rust modules.
+See [Embedding the library (Rust)](#embedding-the-library-rust) for the supported Rust entry points
+and [Implementation Details](#implementation-details) for the relevant Rust modules.
 
 ## Usage
 
@@ -426,7 +427,48 @@ See [docs/srt-proxy.md](docs/srt-proxy.md) for flags, framing, protocol version 
 limits, and the standalone security model. This mode is distinct from configuring an external
 forwarding proxy for a sandboxed command.
 
-This port does not provide a Node library API; use the CLI or `srt proxy`.
+### Embedding the library (Rust)
+
+The `srt` crate exposes a library target next to the binary. The library does not initialize an
+async runtime and never terminates the calling process: embedders own writing the returned output
+and choosing the exit status.
+
+```toml
+[dependencies]
+srt = { git = "https://github.com/KonghaYao/sandbox-runtime-rs.git", rev = "<SHA>" }
+```
+
+```rust
+use std::ffi::OsString;
+
+let out = srt::run_os(std::env::args_os());
+// Write out.stdout and out.stderr to inherited stdio, then exit with out.code.
+
+let cli = srt::run_cli(&["--version".to_owned()]);
+let helper = srt::apply_seccomp(&[OsString::from("/bin/true")]);
+```
+
+- `run_os` performs the same dispatch as the `srt` binary: the Windows multicall helper,
+  `--srt-apply-seccomp`, the `srt-proxy` argv0 mode, then the ordinary CLI. Arguments are converted
+  with the binary's existing lossy UTF-8 rule.
+- `run_cli` runs only the ordinary CLI on the arguments after argv0; it performs no helper or proxy
+  argv0 dispatch.
+- `apply_seccomp` applies the Linux seccomp filter and returns the workload status. On other
+  platforms it prints `apply-seccomp: only supported on Linux` and returns 1.
+- `VERSION` and `Output` (`code`, `stdout`, `stderr`) are public.
+
+The library does not redirect, close, or capture standard streams or inherited descriptors.
+`run_os` buffers stdout/stderr for the ordinary CLI paths; the seccomp helper and the Windows
+multicall write to the inherited descriptors directly, because they run or isolate the workload
+before returning. CLIs that need the original descriptor topology, such as the proxy's CA and
+decider descriptors, must inherit them exactly as they would from the binary.
+
+`peri-sandbox` uses this entry point to dispatch internal SRT, Workspace, and a verbatim
+`--srt-apply-seccomp` before initializing Tokio for service mode. Embedders can stay synchronous on
+execution-only paths; `run_os` starts no runtime itself.
+
+This port does not provide a Node library API; use the CLI or `srt proxy`. Embedding that relies on
+the Windows multicall helper is **UNVERIFIED**, like the rest of the Windows runtime behavior.
 
 ## Configuration
 

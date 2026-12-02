@@ -24,10 +24,13 @@ impl FdStream {
                 nix::fcntl::OFlag::from_bits_truncate(flags) | nix::fcntl::OFlag::O_NONBLOCK,
             ),
         )?;
-        // SAFETY: OwnedFd 独占复制的 fd，注册期间不会关闭或替换它。
-        #[allow(unsafe_code)]
-        let registered =
-            unsafe { AsyncFd::register(fd) }.map_err(|e| io::Error::other(e.to_string()))?;
+        // tokio 1.53 has no `AsyncFd::register`, while 1.54 deprecates
+        // `try_new` in favour of the unsafe `register`. The fd is an owned,
+        // already non-blocking `OwnedFd` moved into `AsyncFd`, so nothing can
+        // close or reuse it while registered; the deprecated safe constructor
+        // is sound for this ownership model.
+        #[allow(deprecated)]
+        let registered = AsyncFd::try_new(fd).map_err(|e| io::Error::other(e.to_string()))?;
         Ok(Self(registered))
     }
 }
