@@ -24,8 +24,12 @@ impl FdStream {
                 nix::fcntl::OFlag::from_bits_truncate(flags) | nix::fcntl::OFlag::O_NONBLOCK,
             ),
         )?;
-        // `AsyncFd::register` is absent in the tokio 1.53 line that Peri pins;
-        // `try_new` is the portable safe registration path on both versions.
+        // tokio 1.53 has no `AsyncFd::register`, while 1.54 deprecates
+        // `try_new` in favour of the unsafe `register`. The fd is an owned,
+        // already non-blocking `OwnedFd` moved into `AsyncFd`, so nothing can
+        // close or reuse it while registered; the deprecated safe constructor
+        // is sound for this ownership model.
+        #[allow(deprecated)]
         let registered = AsyncFd::try_new(fd).map_err(|e| io::Error::other(e.to_string()))?;
         Ok(Self(registered))
     }
