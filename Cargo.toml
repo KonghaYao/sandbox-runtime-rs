@@ -12,5 +12,5 @@ license = "Apache-2.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 regress = { version = "0.10", features = ["utf16"] }
-url = "=2.4.1"
+url = "2"
 libc = "0.2"
